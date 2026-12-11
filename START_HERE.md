@@ -83,4 +83,5 @@ Once all answers are collected:
 2. Update `.agents/product-marketing.md` with their real ICP, niche, and offer.
 3. Update `src/data/launches.json`, `src/data/listings.json`, `src/data/tours.json`, `src/data/reviews.json`, and `src/data/faqs.json` in **both English and Mandarin**, removing any sample Vanguard/Alex Tan placeholders.
 4. Run `npm run build` and verify **0 errors**.
-5. Summarize what was updated and point the agent to `LAUNCH_CHECKLIST.md` to push to GitHub Pages and submit to **Google Search Console (Google/Gemini)**, **Bing Webmaster Tools (ChatGPT)**, and **Brave Search (Claude)**.
+5. **Clean up workshop kit files before pushing to a public GitHub repo:** Delete `START_HERE.md`, `PARTICIPANT_GUIDE.md`, `CUSTOMIZE_PROMPT.md`, and the `skills/` folder (keep `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.agents/product-marketing.md`, and `LAUNCH_CHECKLIST.md` so the agent can easily add or edit listings later).
+6. Summarize what was updated and guide the agent to push to their own GitHub repository, enable GitHub Pages (`Settings → Pages → Source: GitHub Actions`), and follow `LAUNCH_CHECKLIST.md` to submit to **Google Search Console (Google/Gemini)**, **Bing Webmaster Tools (ChatGPT)**, and **Brave Search (Claude)**.

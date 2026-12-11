@@ -50,9 +50,10 @@ Read `START_HERE.md`, `AGENTS.md`, and `.agents/product-marketing.md`, then inte
 - **Protect SEO & AI Search Indexing:** Keep pre-rendered static HTML for `/` and `/zh/`, preserve `hreflang`, JSON-LD `@graph`, `robots.txt.ts`, `sitemap.xml.ts`, and `llms.txt.ts`.
 - **Production Lock:** Before finishing, set `"showDemoModeBar": false`, replace all `"Vanguard KL/PJ Realty"` / `"Alex Tan"` / `"REN 12345"` placeholders, update `site.lastUpdated` to today's `YYYY-MM-DD`, and update `.agents/product-marketing.md`.
 
-## Step 4: Verify & Guide Launch
+## Step 4: Verify, Clean Up & Guide Launch
 1. Run `ASTRO_TELEMETRY_DISABLED=1 npm run build` (or `npm run build`) and confirm **0 errors**.
-2. Walk the agent through `LAUNCH_CHECKLIST.md`:
+2. **Clean up workshop kit files before pushing to a public GitHub repo:** Remove `START_HERE.md`, `PARTICIPANT_GUIDE.md`, `CUSTOMIZE_PROMPT.md`, and `skills/` so the attendee's public repo only ships their own customized website (keep `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.agents/product-marketing.md`, and `LAUNCH_CHECKLIST.md` for ongoing listing updates).
+3. Walk the agent through `LAUNCH_CHECKLIST.md`:
    - Push to their GitHub repo `main` branch and enable **Settings → Pages → Source: GitHub Actions**.
    - Submit their live URL / `sitemap.xml` to:
      1. **Google Search Console** (Google Search, AI Overviews & Gemini)

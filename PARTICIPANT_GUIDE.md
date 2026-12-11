@@ -1,76 +1,45 @@
-# Participant Quick-Start Guide / 学员快速上手指南
-
-- **Live Demo / 在线演示:** https://jayceyap.github.io/AI_Real_Estate_Site_JY/
-- **Master Template Repo / 模板仓库:** https://github.com/jayceyap/AI_Real_Estate_Site_JY
+# Build Your Own Property Website in 3 Simple Steps / 3 步拥有你的个人房产官网
 
 ---
 
-## English — Build & Launch Your Own Website in 4 Steps
+## English — 3 Simple Steps
 
-### Step 1: Copy the Template Into Your Own GitHub Account
-Choose **either** method:
-- **Option A (Easiest — No Terminal):** Open [github.com/jayceyap/AI_Real_Estate_Site_JY](https://github.com/jayceyap/AI_Real_Estate_Site_JY) → click the green **Use this template** → **Create a new repository** (set to **Public** so GitHub Pages is free).
-- **Option B (Install as an AI Skill):** In Cursor, Claude Code, Antigravity, Windsurf, or Codex terminal, run:
-  ```bash
-  npx skills add jayceyap/AI_Real_Estate_Site_JY -g -y
-  ```
-  Then open a new empty folder and tell your AI: *"Use the malaysia-real-estate-site skill to build my property website."*
+### Step 1: Unzip the Folder on Your Computer
+1. Download **`Malaysia-Real-Estate-Website-Kit.zip`** from our workshop group.
+2. Double-click it to unzip the folder onto your computer (for example, inside `Documents` or `Desktop`).
 
-### Step 2: Run Your First-Time AI Setup Interview
-Open your new repository in your preferred AI code maker and paste this **one line**:
-```text
-Read START_HERE.md and guide me through my first-time setup.
-```
-Your AI will interview you in 4 quick rounds:
-1. **Solo REN vs Team** + **New Launch Only / Subsale Only / Both** + **Show/Hide Results page**
-2. **Name, REN Tag, Agency Reg, WhatsApp, CRM Ref Tags, and Style Preset** (4 curated palettes or custom colors)
-3. **Focus Areas & Your Local Insights** (KL, PJ, or your focus area)
-4. **Pull Your Real Projects & Listings** (from your logged-in PropNex portal, public links, or WhatsApp copy-paste + photos in `public/images/`)
+### Step 2: Let Your AI Customize It for You
+1. Open that unzipped folder in your AI tool (Cursor, Claude, Antigravity, Copilot, or Windsurf).
+2. Send this message to your AI:
+   > `Read START_HERE.md and guide me through my first-time setup.`
+3. Answer the AI's simple questions (your name, REN number, WhatsApp number, Solo or Team, New Launch / Subsale / Both, colors, and your listings/photos). The AI will update both English and Mandarin pages for you automatically.
 
-### Step 3: Publish Free on GitHub Pages
-1. Push your customized project to your GitHub repo (`main` branch).
-2. In your GitHub repo, open **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions**.
-4. Wait ~60 seconds (check the **Actions** tab for a green checkmark ✅) — your live site is online!
+### Step 3: Put Your Website Live on GitHub (Free)
+1. Log in to [github.com/new](https://github.com/new), type a name for your website (for example: `my-property-site`), keep it **Public**, and click **Create repository**.
+2. Paste your new GitHub link to your AI and say: *"Push my website to this GitHub link."*
+3. On GitHub, click **Settings** → **Pages** (left menu) → under **Source**, choose **GitHub Actions**.
+4. Wait about 1 minute and refresh — your live website link will appear at the top of the page!
 
-### Step 4: Get Indexed in Google, ChatGPT, Claude & Gemini (10 Mins)
-Follow [`LAUNCH_CHECKLIST.md`](./LAUNCH_CHECKLIST.md) to submit your live site URL (free):
-1. **Google Search Console** → Google Search, AI Overviews & **Gemini** (submit `sitemap.xml`)
-2. **Bing Webmaster Tools** → **ChatGPT Search** & Copilot (1-click import from Google Search Console)
-3. **Brave Search** (`search.brave.com/submit-url`) → **Claude** Web Search
+*(After going live, open `LAUNCH_CHECKLIST.md` to submit your website link to Google, ChatGPT, and Claude in 10 minutes.)*
 
 ---
 
-## 中文 — 4 步打造并上线你的专属马来西亚房产网站
+## 中文版 — 3 步上线你的专属房产官网
 
-### 第 1 步：把模板复制到你自己的 GitHub 账号
-二选一即可：
-- **方式 A（最简单，免命令行）：** 打开 [github.com/jayceyap/AI_Real_Estate_Site_JY](https://github.com/jayceyap/AI_Real_Estate_Site_JY) → 点击绿色按钮 **Use this template** → **Create a new repository**（选择 **Public** 即可免费使用 GitHub Pages）。
-- **方式 B（一键安装成 AI Skill）：** 在 Antigravity、Claude Code、Cursor、Windsurf 或 Codex 终端运行：
-  ```bash
-  npx skills add jayceyap/AI_Real_Estate_Site_JY -g -y
-  ```
-  然后在空文件夹里直接告诉 AI：「用 `malaysia-real-estate-site` 技能帮我定制我的马来西亚房产网站」。
+### 第 1 步：把压缩包解压到电脑
+1. 从学员群下载 **`Malaysia-Real-Estate-Website-Kit.zip`**。
+2. 双击解压到电脑文件夹（例如桌面或文件目录）。
 
-### 第 2 步：让 AI 一对一采访并自动定制
-用你习惯的 AI 编程工具打开你的仓库，直接发送这一句：
-```text
-请阅读 START_HERE.md，一步步引导我完成首次网站定制。
-```
-AI 会分 4 轮简单提问，自动帮你完成中英文定制：
-1. **个人版 Solo / 团队版 Team** + **只做新盘 / 只做二手 / 两者兼做** + 是否开启**成交实绩页**
-2. **姓名、REN 编号、地产公司注册号、WhatsApp 号码、CRM 标签开关与蓝金/翠绿/炭黑配色风格**
-3. **主打区域（吉隆坡 KL、八打灵 PJ 或其他州属）与你的真实市场见解**
-4. **导入真实新盘与房源**（可直接读取你已登录的 PropNex Portal、公开链接，或直接粘贴 WhatsApp 文案 + 上传图片到 `public/images/`）
+### 第 2 步：让 AI 帮你自动改成你的资料
+1. 用你的 AI 工具（Cursor、Claude、Antigravity、Copilot 或 Windsurf）打开解压后的文件夹。
+2. 直接发送这一句给 AI：
+   > `请阅读 START_HERE.md，一步步引导我完成首次网站定制。`
+3. 跟着回答问题（名字、REN 编号、WhatsApp 号码、个人或团队、新盘/二手、配色、你的房源和照片），AI 会自动帮你改好中英文页面。
 
-### 第 3 步：免费发布到 GitHub Pages
-1. 把定制好的代码推送（Push）到你自己的 GitHub 仓库 `main` 分支。
-2. 打开仓库的 **Settings → Pages**。
-3. 在 **Source** 下拉菜单选择 **GitHub Actions**。
-4. 等待约 60 秒（在 **Actions** 页面看到绿色勾 ✅），你的专属官网就上线了！
+### 第 3 步：免费上线到你的 GitHub
+1. 登录 [github.com/new](https://github.com/new)，填写网站名字（例如 `my-property-site`），保持 **Public**，点击 **Create repository**。
+2. 把新建的 GitHub 链接贴给 AI，告诉它：「帮我把网站上传（Push）到这个 GitHub 链接」。
+3. 在 GitHub 打开你的项目 → 点 **Settings** → 点左边 **Pages** → 在 **Source** 下拉选择 **GitHub Actions**。
+4. 等大约 1 分钟刷新页面，页面最上方就会出现你的专属官网链接！
 
-### 第 4 步：提交到 Google、ChatGPT、Claude 与 Gemini（10 分钟）
-按 [`LAUNCH_CHECKLIST.md`](./LAUNCH_CHECKLIST.md) 免费提交你的网址：
-1. **Google Search Console** → 收录到 **Google 搜索与 Gemini**（提交 `sitemap.xml`）
-2. **Bing Webmaster Tools** → 收录到 **ChatGPT 搜索**（可一键从 Google Search Console 导入）
-3. **Brave Search**（`search.brave.com/submit-url`）→ 收录到 **Claude 搜索**
+*（上线后，按 `LAUNCH_CHECKLIST.md` 用 10 分钟提交给 Google、ChatGPT 和 Claude 收录。）*
