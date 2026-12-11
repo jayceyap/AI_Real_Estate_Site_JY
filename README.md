@@ -24,8 +24,27 @@ Designed so participants can fork/clone it into their own **GitHub account**, cu
 
 ---
 
+## Live Demo
+- **English:** https://jayceyap.github.io/AI_Real_Estate_Site_JY/
+- **Mandarin (中文):** https://jayceyap.github.io/AI_Real_Estate_Site_JY/zh/
+
+---
+
 ## Quick Start for Participants
-1. Click **Use this template** on GitHub to copy this repository into your own GitHub account.
-2. Open your repository in your preferred AI code maker (or run locally with `npm install && npm run dev`).
-3. Copy the prompt from [`CUSTOMIZE_PROMPT.md`](./CUSTOMIZE_PROMPT.md) and paste it into your AI code maker.
-4. Push your changes to `main` and follow [`LAUNCH_CHECKLIST.md`](./LAUNCH_CHECKLIST.md) to enable GitHub Pages and submit to Google, Bing (ChatGPT), and Brave (Claude).
+See [`PARTICIPANT_GUIDE.md`](./PARTICIPANT_GUIDE.md) for the shareable English + 中文 handout.
+
+### Method 1: 1-Click GitHub Template (Easiest)
+1. Click the green **Use this template** button on GitHub to copy this repository into your own GitHub account.
+2. Open your repository in your preferred AI code maker (Cursor, Claude Code, Antigravity, Windsurf, Bolt, Copilot).
+3. Send: **`Read START_HERE.md and guide me through my first-time setup.`**
+4. Push to `main` and follow [`LAUNCH_CHECKLIST.md`](./LAUNCH_CHECKLIST.md) to enable GitHub Pages and submit to Google, Bing (ChatGPT), and Brave (Claude).
+
+### Method 2: Install as an AI Agent Skill
+```bash
+npx skills add jayceyap/AI_Real_Estate_Site_JY -g -y
+```
+
+### Method 3: 1-Line Terminal Download
+```bash
+npx degit jayceyap/AI_Real_Estate_Site_JY my-property-site
+```
