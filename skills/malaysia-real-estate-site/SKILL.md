@@ -52,7 +52,7 @@ Read `START_HERE.md`, `AGENTS.md`, and `.agents/product-marketing.md`, then inte
 
 ## Step 4: Verify, Clean Up & Guide Launch
 1. Run `ASTRO_TELEMETRY_DISABLED=1 npm run build` (or `npm run build`) and confirm **0 errors**.
-2. **Clean up workshop kit files before pushing to a public GitHub repo:** Remove `START_HERE.md`, `PARTICIPANT_GUIDE.md`, `CUSTOMIZE_PROMPT.md`, and `skills/` so the attendee's public repo only ships their own customized website (keep `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.agents/product-marketing.md`, and `LAUNCH_CHECKLIST.md` for ongoing listing updates).
+2. **Clean up first-time setup files before pushing:** Delete only `START_HERE.md`, `PARTICIPANT_GUIDE.md`, and `CUSTOMIZE_PROMPT.md`. **Keep** `skills/`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.agents/product-marketing.md`, and `LAUNCH_CHECKLIST.md` so the attendee can keep using the skill for ongoing listing and content updates.
 3. Walk the agent through `LAUNCH_CHECKLIST.md`:
    - Push to their GitHub repo `main` branch and enable **Settings → Pages → Source: GitHub Actions**.
    - Submit their live URL / `sitemap.xml` to:
