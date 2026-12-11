@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, waLink, type Lang } from '../lib/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+const brand = siteConfig.brand[lang];
+
+const intents = [
+  {
+    ref: 'BUY',
+    enT: 'Buy / Upgrade in KL or PJ',
+    enD: 'Get a DSR check and shortlist matched to your budget and commute.',
+    enMsg: 'Hi, I am looking to buy or upgrade in KL/PJ and would like a numbers-led shortlist.',
+    zhT: '吉隆坡 / 八打灵买房或换屋',
+    zhD: '先帮您测算 DSR，再按预算与通勤整理高性价比清单。',
+    zhMsg: '你好，我计划在吉隆坡/八打灵买房或换屋，想预约一次免费数据规划。',
+  },
+  {
+    ref: 'SELL',
+    enT: 'Sell My Property',
+    enD: 'Free bank valuation check + 9:16 video tour selling strategy.',
+    enMsg: 'Hi, I would like to sell my KL/PJ property and check its current bank valuation.',
+    zhT: '委托出售吉隆坡 / 八打灵房产',
+    zhD: '免费核对银行估价 + 竖屏短视频营销与买家预审方案。',
+    zhMsg: '你好，我计划出售我在吉隆坡/八打灵的房产，想先了解免费估价与营销方案。',
+  },
+  {
+    ref: 'INVEST',
+    enT: 'KL / PJ Rental Investment',
+    enD: 'Compare net yields after maintenance fees, assessment, and loan instalments.',
+    enMsg: 'Hi, I am looking for a KL/PJ investment property with strong rental yield.',
+    zhT: '吉隆坡 / 八打灵收租投资配置',
+    zhD: '对比扣除管理费与月供后的真实净租金回报与抗跌潜力。',
+    zhMsg: '你好，我想物色吉隆坡/八打灵高租金回报的投资盘，请推荐合适项目。',
+  },
+  {
+    ref: 'LOAN',
+    enT: 'Loan / MOT / RPGT Question',
+    enD: 'Quick 15-minute clarity call before paying any earnest deposit.',
+    enMsg: 'Hi, I have a quick question about Malaysia home loan DSR / MOT stamp duty / RPGT.',
+    zhT: '房贷 / MOT 印花税 / RPGT 咨询',
+    zhD: '下定前 15 分钟快速答疑，帮您避开常见贷款与税务盲点。',
+    zhMsg: '你好，我有一些关于马来西亚房贷 DSR、MOT 印花税或 RPGT 的问题想咨询。',
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isZh ? `联系我们 — ${brand.name}` : `Contact — ${brand.name}`}
+  description={isZh ? '直接通过 WhatsApp 预约吉隆坡与八打灵免费 30 分钟房产与贷款规划咨询。' : 'Message us on WhatsApp for a free 30-minute Kuala Lumpur & Petaling Jaya property and loan consultation.'}
+  currentPath="/contact/"
+  breadcrumbs={[
+    { name: isZh ? '首页' : 'Home', path: isZh ? '/zh/' : '/' },
+    { name: isZh ? '联系咨询' : 'Contact', path: isZh ? '/zh/contact/' : '/contact/' },
+  ]}
+>
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
+    <div class="container-site max-w-4xl">
+      <p class="eyebrow">{isZh ? '联系咨询' : 'GET IN TOUCH'}</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">
+        {isZh ? '选择您的需求，一键开启 WhatsApp 对话' : 'Pick your topic and start a direct WhatsApp chat'}
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-[var(--muted)]">
+        {isZh
+          ? '我们偏好高效透明的沟通——没有冗长表格，直接与持牌吉隆坡/八打灵顾问对话。'
+          : 'No slow contact forms—choose what you need below and message our KL & PJ advisor directly on WhatsApp.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="container-site max-w-4xl space-y-10">
+      <div class="grid gap-4 sm:grid-cols-2">
+        {intents.map((i) => (
+          <a
+            href={waLink(isZh ? i.zhMsg : i.enMsg, i.ref)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card-editorial p-6 flex flex-col justify-between gap-4 group"
+          >
+            <div>
+              <h2 class="font-display text-lg font-bold text-[var(--navy)] group-hover:text-[var(--gold)] transition-colors">
+                {isZh ? i.zhT : i.enT}
+              </h2>
+              <p class="mt-1.5 text-sm text-[var(--muted)]">{isZh ? i.zhD : i.enD}</p>
+            </div>
+            <span class="text-xs font-bold text-[var(--gold)]">
+              {isZh ? 'WhatsApp 立即咨询 →' : 'Chat on WhatsApp →'}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <!-- Direct Office & Compliance Box -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 grid sm:grid-cols-2 gap-5 text-sm">
+        <div class="space-y-1.5">
+          <p class="eyebrow">{isZh ? '直接联系方式' : 'DIRECT DETAILS'}</p>
+          <p><strong>WhatsApp / Call:</strong> <a href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, '')}`} class="text-[var(--royal)] hover:underline">{siteConfig.contact.phoneDisplay}</a></p>
+          <p><strong>Email:</strong> <a href={`mailto:${siteConfig.contact.email}`} class="text-[var(--royal)] hover:underline">{siteConfig.contact.email}</a></p>
+        </div>
+        <div class="space-y-1.5">
+          <p class="eyebrow">{isZh ? '办公地点与注册信息' : 'OFFICE & LICENSING'}</p>
+          <p class="text-[var(--ink)]">{brand.agencyName} ({brand.agencyReg})</p>
+          <p class="text-xs text-[var(--muted)]">{brand.officeAddress}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, url, waLink, formatRM, type Lang } from '../lib/config';
+import listings from '../data/listings.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+
+const pageTitle = isZh ? '吉隆坡与八打灵精选二手房源' : 'Featured KL & PJ Property Listings';
+const pageDesc = isZh
+  ? '精选吉隆坡与八打灵高性价比自住公寓、有地排屋与高租金投资单位，一键 WhatsApp 预约看房。'
+  : 'Curated Kuala Lumpur and Petaling Jaya condos, landed homes, and tenanted investment units alongside our live PropertyGuru and iProperty profiles.';
+---
+
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  currentPath="/listings/"
+  breadcrumbs={[
+    { name: isZh ? '首页' : 'Home', path: isZh ? '/zh/' : '/' },
+    { name: isZh ? '精选房源' : 'Listings', path: isZh ? '/zh/listings/' : '/listings/' },
+  ]}
+>
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-14">
+    <div class="container-site flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div class="space-y-3 max-w-2xl">
+        <p class="kicker">{isZh ? '吉隆坡与八打灵精选房源' : 'Curated Kuala Lumpur & Petaling Jaya inventory'}</p>
+        <h1 class="text-4xl sm:text-[2.75rem] leading-tight text-[var(--navy)]">
+          {isZh ? '精选吉隆坡与八打灵在售优质单位' : 'Hand-picked subsale homes and tenanted units'}
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+          {isZh
+            ? '这里展示我们最具银行估价与地段优势的代表房源；完整实时在售库存同步于 PropertyGuru 与 iProperty 主页。'
+            : 'Our strongest value-for-money KL and PJ listings are highlighted here. Full live inventory stays synced on PropertyGuru Malaysia and iProperty.'}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 shrink-0">
+        {siteConfig.contact.socials.propertyGuru && (
+          <a href={siteConfig.contact.socials.propertyGuru} target="_blank" rel="noopener noreferrer" class="btn-navy-outline text-xs">
+            {isZh ? 'PropertyGuru 全部房源' : 'All live listings on PropertyGuru'}
+          </a>
+        )}
+        {siteConfig.contact.socials.iProperty && (
+          <a href={siteConfig.contact.socials.iProperty} target="_blank" rel="noopener noreferrer" class="btn-navy-outline text-xs">
+            {isZh ? 'iProperty 主页' : 'iProperty profile'}
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container-site">
+      <div class="flex flex-wrap gap-2 mb-10 pb-6 border-b border-[var(--border)]">
+        <button type="button" data-list-city="ALL" class="list-pill min-h-[42px] rounded-[3px] px-5 py-2 text-xs font-semibold border bg-[var(--navy)] text-white border-[var(--navy)] cursor-pointer transition-colors">
+          {isZh ? '全部 (KL 与 PJ)' : 'All (KL & PJ)'}
+        </button>
+        <button type="button" data-list-city="KL" class="list-pill min-h-[42px] rounded-[3px] px-5 py-2 text-xs font-semibold border bg-white text-[var(--navy)] border-[var(--border)] hover:border-[var(--navy)] cursor-pointer transition-colors">
+          {isZh ? '吉隆坡 KL' : 'Kuala Lumpur'}
+        </button>
+        <button type="button" data-list-city="PJ" class="list-pill min-h-[42px] rounded-[3px] px-5 py-2 text-xs font-semibold border bg-white text-[var(--navy)] border-[var(--border)] hover:border-[var(--navy)] cursor-pointer transition-colors">
+          {isZh ? '八打灵再也 PJ' : 'Petaling Jaya'}
+        </button>
+      </div>
+
+      <!-- Clean Architectural Property Gallery (Un-cluttered Photographs) -->
+      <div class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {listings.map((item) => {
+          const waMsg = isZh
+            ? `你好，我想预约看房：${item.titleZh} (${formatRM(item.price)}，${item.subArea})。请问这周末有空档吗？`
+            : `Hi, I'd like to arrange a viewing for ${item.titleEn} (${formatRM(item.price)}, ${item.subArea}). Is it still available?`;
+          return (
+            <article data-list-card data-city={item.city} class="group flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <!-- Clean Photo Plate (zero floating badges covering the architecture) -->
+                <div class="aspect-[16/10] rounded-[4px] border border-[var(--border)] photo-frame">
+                  <img
+                    src={url(item.image)}
+                    alt={isZh ? item.titleZh : item.titleEn}
+                    loading="lazy"
+                  />
+                </div>
+
+                <!-- Structured Editorial Listing Specs -->
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="font-semibold text-[var(--gold-ink)]">
+                      {isZh ? item.tagZh : item.tagEn}
+                    </span>
+                    <span class="text-[var(--muted)]">{item.subArea}, {item.tenure}</span>
+                  </div>
+
+                  <div class="flex items-baseline justify-between gap-2">
+                    <p class="font-serif-display text-2xl text-[var(--navy)] num-tabular">
+                      {formatRM(item.price)}
+                    </p>
+                    <span class="text-xs text-[var(--muted)] num-tabular">RM {item.psf} psf</span>
+                  </div>
+
+                  <h2 class="text-base font-semibold text-[var(--navy)] leading-snug">
+                    {isZh ? item.titleZh : item.titleEn}
+                  </h2>
+
+                  <p class="text-xs text-[var(--ink)] num-tabular py-2 border-y border-[var(--border)]">
+                    {item.sizeSqft.toLocaleString('en-MY')} sqft &nbsp;|&nbsp; {item.beds} {isZh ? '房' : 'Bed'} &nbsp;|&nbsp; {item.baths} {isZh ? '卫' : 'Bath'} &nbsp;|&nbsp; {item.type}
+                  </p>
+
+                  <p class="text-xs text-[var(--muted)] leading-relaxed">
+                    {isZh ? item.highlightsZh : item.highlightsEn}
+                  </p>
+                </div>
+              </div>
+
+              <a href={waLink(waMsg, 'SUBSALE')} target="_blank" rel="noopener noreferrer" class="btn-primary w-full text-xs">
+                {isZh ? 'WhatsApp 预约看房' : 'Arrange viewing on WhatsApp'}
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const pills = document.querySelectorAll('[data-list-city]');
+      const cards = document.querySelectorAll('[data-list-card]');
+      pills.forEach((p) => {
+        p.addEventListener('click', () => {
+          const city = p.getAttribute('data-list-city');
+          pills.forEach((b) => {
+            const active = b.getAttribute('data-list-city') === city;
+            b.classList.toggle('bg-[var(--navy)]', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border-[var(--navy)]', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-[var(--navy)]', !active);
+            b.classList.toggle('border-[var(--border)]', !active);
+          });
+          cards.forEach((c) => {
+            c.classList.toggle('hidden', city !== 'ALL' && c.getAttribute('data-city') !== city);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

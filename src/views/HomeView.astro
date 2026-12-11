@@ -1,0 +1,571 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, langUrl, url, waLink, isTeamMode, getFeatures, type Lang } from '../lib/config';
+import { t } from '../lib/i18n';
+import tours from '../data/tours.json';
+import faqs from '../data/faqs.json';
+import reviewsData from '../data/reviews.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+const copy = t(lang);
+const brand = siteConfig.brand[lang];
+const showTeamBlock = siteConfig.showDemoModeBar || isTeamMode();
+const features = getFeatures();
+const showResults = features.showResultsPage;
+const featuredReviews = reviewsData.reviews.slice(0, 3);
+
+// Strip curly braces so headline renders in one cohesive editorial voice (no single-word highlight tell)
+const cleanTitle = (s: string) => s.replace(/[{}]/g, '');
+const soloHeadline = cleanTitle(siteConfig.solo.heroTitle[lang]);
+const teamHeadline = cleanTitle(siteConfig.team.heroTitle[lang]);
+
+const faqList = faqs.map((f) => f[lang]);
+
+const directoryLinks = [
+  ...(showResults
+    ? [
+        {
+          href: '/results/',
+          titleEn: 'Completed sales and reviews',
+          titleZh: '成交实绩与客户好评',
+          descEn: 'KL and PJ closed deals, days to sell, agency milestones, and 5.0-star Google reviews.',
+          descZh: '吉隆坡与八打灵真实成交价、成交天数、奖项及 5.0★ Google 评价。',
+        },
+      ]
+    : []),
+  {
+    href: '/kl/',
+    titleEn: 'Kuala Lumpur area guide',
+    titleZh: '吉隆坡买房与投资指南',
+    descEn: 'Indicative PSF, rental yields, and MRT/LRT access across KLCC, Mont Kiara, Bangsar, and Bukit Jalil.',
+    descZh: 'KLCC、满家乐、孟沙与武吉加里尔方尺价、租金回报与捷运解析。',
+  },
+  {
+    href: '/pj/',
+    titleEn: 'Petaling Jaya area guide',
+    titleZh: '八打灵再也买房与换屋指南',
+    descEn: 'Landed prices, school zones, and transit options in Bandar Utama, Damansara Utama, SS2, and Ara Damansara.',
+    descZh: '万达镇、白沙罗乌达玛、SS2 与阿拉白沙罗有地及捷运住宅解析。',
+  },
+  ...(features.showNewLaunches
+    ? [
+        {
+          href: '/new-launches/',
+          titleEn: 'New launches directory',
+          titleZh: '吉隆坡与八打灵精选新盘',
+          descEn: 'Filter projects by city, RM budget, freehold tenure, and walking distance to rail stations.',
+          descZh: '按城市、马币预算、永久地契与捷运步行距离即时筛选。',
+        },
+      ]
+    : []),
+  ...(features.showListings
+    ? [
+        {
+          href: '/listings/',
+          titleEn: 'Featured subsale listings',
+          titleZh: '独家精选二手房源',
+          descEn: 'Curated own-stay homes and tenanted units alongside our live PropertyGuru and iProperty profiles.',
+          descZh: '精选自住与带租约单位，附 PropertyGuru 与 iProperty 实时房源入口。',
+        },
+      ]
+    : []),
+  {
+    href: '/tools/',
+    titleEn: 'Malaysia property calculators',
+    titleZh: '马来西亚房产计算器',
+    descEn: 'Calculate bank DSR, MOT stamp duty, SRO 2023 legal fees, RPGT, and net rental cashflow.',
+    descZh: '实时试算银行 DSR、MOT 印花税、SRO 律师费、RPGT 与净租金现金流。',
+  },
+  ...(features.showValuationPage
+    ? [
+        {
+          href: '/valuation/',
+          titleEn: 'Indicative home valuation',
+          titleZh: '免费房产银行估价查询',
+          descEn: 'Request a panel bank valuation check and recent transacted PSF benchmark for your KL or PJ unit.',
+          descZh: '获取吉隆坡或八打灵房产的合作银行参考估价与近期真实成交价。',
+        },
+      ]
+    : []),
+];
+
+const callSteps = [
+  {
+    n: '1',
+    enT: 'Map your bank DSR and entry cost',
+    enD: 'We check net income, existing commitments, EPF Account 2, MOT stamp duty, and a safe cash buffer.',
+    zhT: '算清银行 DSR 与真实入场费',
+    zhD: '核对税后净收入、现有供款、EPF 第二户头、MOT 印花税与安全现金缓冲。',
+  },
+  {
+    n: '2',
+    enT: 'Compare three shortlisted options',
+    enD: 'Review transacted PSF, freehold versus leasehold trade-offs, transit walk times, and bank values side by side.',
+    zhT: '横向对比 3 个精选房源或新盘',
+    zhD: '逐项比对成交方尺价、地契年限、捷运步行距离与合作银行估价。',
+  },
+  {
+    n: '3',
+    enT: 'Keep your one-page roadmap',
+    enD: 'Take the written numbers home, discuss them with family, and move forward only when the timing fits.',
+    zhT: '带走专属 1 页购房或换屋蓝图',
+    zhD: '零强迫下定，把清晰数字带回家与家人商量，准备好了再行动。',
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isZh ? `${brand.name} — 吉隆坡与八打灵数据化房产顾问` : `${brand.name} — KL & PJ Numbers-Led Property Advisory`}
+  description={isZh ? siteConfig.team.heroSubtitle.zh : siteConfig.team.heroSubtitle.en}
+  currentPath="/"
+  faqs={faqList}
+>
+  <!-- 1. ARCHITECTURAL SPLIT HERO (One Memorable Editorial Moment) -->
+  <section class="bg-white border-b border-[var(--border)]">
+    <div class="container-site py-14 md:py-20 lg:py-24 grid gap-12 lg:grid-cols-12 items-center">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-7 space-y-6 hero-enter">
+        <p class="text-sm font-medium text-[var(--gold-ink)]">
+          <span class="mode-solo-only">
+            {isZh ? `${siteConfig.solo.zhName}，${siteConfig.solo.renNumber}` : `${siteConfig.solo.name}, ${siteConfig.solo.renNumber} (${brand.agencyName})`}
+          </span>
+          <span class="mode-team-only">
+            {isZh ? `${brand.name}，吉隆坡与八打灵持牌团队` : `${brand.name}, Kuala Lumpur & Petaling Jaya`}
+          </span>
+        </p>
+
+        <h1 class="text-[2.6rem] sm:text-[3.35rem] lg:text-[3.75rem] leading-[1.06] text-[var(--navy)] max-w-[18ch]">
+          <span class="mode-solo-only">{soloHeadline}</span>
+          <span class="mode-team-only">{teamHeadline}</span>
+        </h1>
+
+        <p class="text-[1.06rem] text-[var(--muted)] leading-[1.7] max-w-[56ch]">
+          <span class="mode-solo-only">{siteConfig.solo.heroSubtitle[lang]}</span>
+          <span class="mode-team-only">{siteConfig.team.heroSubtitle[lang]}</span>
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a
+            href={waLink(copy.cta.waHeroMsg, 'ROADMAP')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            {copy.cta.bookChat}
+          </a>
+          <a href={langUrl(lang, '/tools/')} class="btn-navy-outline">
+            {copy.cta.tryCalculators}
+          </a>
+        </div>
+
+        <p class="text-xs text-[var(--muted)] pt-1">
+          {isZh
+            ? '免费 30 分钟线上或 WhatsApp 规划，零强迫推销，通常 15 分钟内回复。'
+            : 'Free 30-minute Zoom or WhatsApp session. Zero booking pressure; replies usually within 15 minutes.'}
+        </p>
+
+        <!-- Clean Inline Focus Area Links -->
+        <div class="pt-5 border-t border-[var(--border)] flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <span class="text-[var(--muted)]">{isZh ? '核心深耕区域：' : 'Primary markets:'}</span>
+          <a href={langUrl(lang, '/kl/')} class="link-editorial font-semibold text-[var(--navy)]">
+            {isZh ? '吉隆坡 Kuala Lumpur' : 'Kuala Lumpur'}
+          </a>
+          <a href={langUrl(lang, '/pj/')} class="link-editorial font-semibold text-[var(--navy)]">
+            {isZh ? '八打灵再也 Petaling Jaya' : 'Petaling Jaya'}
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Studio Portrait with Offset Architectural Brass Rule -->
+      <div class="lg:col-span-5">
+        <div class="relative max-w-md mx-auto lg:ml-auto lg:mr-0">
+          <div class="hidden sm:block absolute inset-0 translate-x-3 translate-y-3 border border-[var(--gold)] rounded-[4px] pointer-events-none"></div>
+          <figure class="relative bg-white border border-[var(--border)] rounded-[4px] overflow-hidden">
+            <div class="aspect-[4/5] photo-frame">
+              <img
+                src={url('/images/hero-solo.jpg')}
+                alt={`${siteConfig.solo.name}, ${siteConfig.solo.role.en}`}
+                width="800"
+                height="1000"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="px-5 py-4 bg-white border-t border-[var(--border)] flex items-center justify-between gap-4">
+              <div>
+                <p class="mode-solo-only font-semibold text-sm text-[var(--navy)]">
+                  {isZh ? siteConfig.solo.zhName : siteConfig.solo.name}
+                </p>
+                <p class="mode-team-only font-semibold text-sm text-[var(--navy)]">
+                  {isZh ? siteConfig.team.zhName : siteConfig.team.name}
+                </p>
+                <p class="mode-solo-only text-xs text-[var(--muted)] mt-0.5">
+                  {siteConfig.solo.renNumber}, {brand.agencyReg}
+                </p>
+                <p class="mode-team-only text-xs text-[var(--muted)] mt-0.5">
+                  {siteConfig.team.leadRenNumbers} ({brand.agencyReg})
+                </p>
+              </div>
+              <span class="text-xs font-semibold text-[var(--gold-ink)] shrink-0">LPPEH</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. OPEN ARCHITECTURAL METRICS LEDGER (No Cards, Clean Vertical Rules) -->
+  <section class="bg-[var(--surface)] border-b border-[var(--border)]">
+    <div class="container-site py-10">
+      <div class="mode-solo-only grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-6 lg:divide-x divide-[var(--border)]">
+        {siteConfig.solo.stats.map((stat) => (
+          <div class="lg:px-6 first:lg:pl-0 last:lg:pr-0">
+            <p class="font-serif-display text-3xl sm:text-[2.25rem] text-[var(--navy)] leading-none num-tabular">
+              {stat.value}{stat.accent}
+            </p>
+            <p class="mt-2 text-xs text-[var(--muted)] leading-snug">{stat[lang]}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mode-team-only grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-6 lg:divide-x divide-[var(--border)]">
+        {siteConfig.team.stats.map((stat) => (
+          <div class="lg:px-6 first:lg:pl-0 last:lg:pr-0">
+            <p class="font-serif-display text-3xl sm:text-[2.25rem] text-[var(--navy)] leading-none num-tabular">
+              {stat.value}{stat.accent}
+            </p>
+            <p class="mt-2 text-xs text-[var(--muted)] leading-snug">{stat[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HOME TOURS FILMSTRIP (Clean Photography, Specs Below Frame) -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-site">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-3xl sm:text-[2.25rem] leading-tight">{copy.home.toursTitle}</h2>
+          <p class="mt-2 text-sm text-[var(--muted)] max-w-xl">{copy.home.toursSub}</p>
+        </div>
+        <a
+          href={siteConfig.contact.socials.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-editorial text-sm font-semibold text-[var(--navy)] shrink-0"
+        >
+          {copy.home.followMore}
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 grid-cols-2 lg:grid-cols-4">
+        {tours.map((tour) => (
+          <a
+            href={tour.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block"
+          >
+            <div class="relative aspect-[9/13] rounded-[4px] photo-frame border border-[var(--border)]">
+              <img
+                src={url(tour.image)}
+                alt={isZh ? tour.titleZh : tour.titleEn}
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0C2240]/60 via-transparent to-transparent"></div>
+              <span class="absolute bottom-3 left-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[var(--navy)] shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 ml-0.5" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span class="absolute bottom-3 right-3 text-xs font-semibold text-white bg-[#0C2240]/75 px-2 py-0.5 rounded-[2px] num-tabular">
+                {tour.duration}
+              </span>
+            </div>
+            <div class="pt-3 space-y-1">
+              <p class="text-xs font-medium text-[var(--gold-ink)]">
+                {tour.area}, {tour.platform}
+              </p>
+              <h3 class="text-sm sm:text-[0.95rem] font-semibold text-[var(--navy)] leading-snug group-hover:text-[var(--royal)] transition-colors">
+                {isZh ? tour.titleZh : tour.titleEn}
+              </h3>
+              <p class="text-xs text-[var(--muted)]">{isZh ? tour.metricZh : tour.metricEn}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ADVISORY SERVICES: ASYMMETRIC MONOGRAPH + OPEN LEDGER ROWS (No SaaS Bento Grid) -->
+  <section class="py-16 md:py-24 bg-[var(--surface)] border-y border-[var(--border)]">
+    <div class="container-site grid gap-12 lg:grid-cols-12 items-start">
+      <!-- Left Dark Navy Roadmap Monograph -->
+      <div class="lg:col-span-5 bg-[var(--navy)] text-white p-8 sm:p-10 rounded-[4px] border-t-4 border-[var(--gold)] space-y-6">
+        <div class="space-y-3">
+          <p class="text-sm font-medium text-[var(--gold-bright)]">
+            {isZh ? '核心规划服务' : 'Flagship advisory'}
+          </p>
+          <h2 class="text-3xl text-white leading-tight">{copy.home.roadmapTitle}</h2>
+          <p class="text-sm text-white/80 leading-relaxed">
+            <span class="mode-solo-only">{copy.home.roadmapDescSolo}</span>
+            <span class="mode-team-only">{copy.home.roadmapDesc}</span>
+          </p>
+        </div>
+
+        <ol class="border-t border-white/15 pt-5 space-y-3 text-sm">
+          {copy.home.milestones.map((m, i) => (
+            <li class="flex items-baseline gap-3 text-white/90">
+              <span class="text-xs font-semibold text-[var(--gold-bright)] num-tabular">0{i + 1}</span>
+              <span>{m.replace(/\s*·\s*/g, ' — ')}</span>
+            </li>
+          ))}
+        </ol>
+
+        <div class="pt-2">
+          <a
+            href={waLink(copy.cta.waHeroMsg, 'ROADMAP')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gold w-full"
+          >
+            {copy.home.getMyPlan}
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Open Service Ledger -->
+      <div class="lg:col-span-7">
+        <h2 class="text-3xl sm:text-[2.25rem] leading-tight mb-6">{copy.home.whatWeDoTitle}</h2>
+        <div class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+          {copy.home.services
+            .filter((svc) => {
+              if (svc.href === '/new-launches/' && !features.showNewLaunches && !features.showListings) return false;
+              if (svc.href === '/selling/' && !features.showSellingPage) return false;
+              return true;
+            })
+            .map((svc) => {
+              const resolvedHref = svc.href === '/new-launches/' && !features.showNewLaunches ? '/listings/' : svc.href;
+              return (
+                <a href={langUrl(lang, resolvedHref)} class="group py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+                  <div class="space-y-1.5 max-w-lg">
+                    <h3 class="text-lg font-semibold text-[var(--navy)] group-hover:text-[var(--royal)] transition-colors">
+                      {svc.title}
+                    </h3>
+                    <p class="text-sm text-[var(--muted)] leading-relaxed">{svc.desc}</p>
+                  </div>
+                  <span class="link-editorial text-sm font-semibold text-[var(--gold-ink)] shrink-0">
+                    {svc.cta}
+                  </span>
+                </a>
+              );
+            })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. THREE-STEP CONSULTATION SEQUENCE (Open Horizontal Timeline) -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="container-site">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="text-3xl sm:text-[2.25rem] leading-tight">
+            {isZh ? '30 分钟免费规划会怎么进行' : 'What happens on your 30-minute call'}
+          </h2>
+          <p class="mt-2 text-sm text-[var(--muted)]">
+            {isZh ? '三个透明步骤，没有硬销话术。' : 'Three transparent steps with zero sales pressure.'}
+          </p>
+        </div>
+        <a href={waLink(copy.cta.waHeroMsg, 'ROADMAP')} target="_blank" rel="noopener noreferrer" class="link-editorial text-sm font-semibold text-[var(--navy)] shrink-0">
+          {isZh ? '预约免费 30 分钟规划' : 'Book your 30-minute session'}
+        </a>
+      </div>
+
+      <ol class="grid gap-8 md:grid-cols-3 border-t border-[var(--border)] pt-8">
+        {callSteps.map((step) => (
+          <li class="space-y-2.5">
+            <span class="inline-block font-serif-display text-2xl text-[var(--gold-ink)] num-tabular">
+              {step.n}.
+            </span>
+            <h3 class="text-base font-semibold text-[var(--navy)]">{isZh ? step.zhT : step.enT}</h3>
+            <p class="text-sm text-[var(--muted)] leading-relaxed">{isZh ? step.zhD : step.enD}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. KUALA LUMPUR & PETALING JAYA: ALTERNATING EDITORIAL MAGAZINE PLATES -->
+  <section class="py-16 md:py-24 bg-[var(--surface)] border-y border-[var(--border)]">
+    <div class="container-site space-y-16">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-[2.4rem] leading-tight">{copy.home.focusTitle}</h2>
+        <p class="mt-3 text-sm sm:text-base text-[var(--muted)]">{copy.home.focusDesc}</p>
+      </div>
+
+      <div class="space-y-14">
+        {siteConfig.locations.primary.map((loc, idx) => {
+          const areaImg = loc.slug === 'kl' ? '/images/kl-skyline.jpg' : '/images/pj-landed.jpg';
+          const reversed = idx % 2 === 1;
+          return (
+            <article class="grid gap-8 lg:grid-cols-12 items-center pt-10 border-t border-[var(--border)] first:pt-0 first:border-t-0">
+              <div class:list={['lg:col-span-6', reversed && 'lg:order-2']}>
+                <div class="aspect-[16/10] rounded-[4px] overflow-hidden border border-[var(--border)] photo-frame">
+                  <img src={url(areaImg)} alt={loc[lang].name} loading="lazy" />
+                </div>
+              </div>
+
+              <div class:list={['lg:col-span-6 space-y-5', reversed ? 'lg:order-1 lg:pr-6' : 'lg:pl-6']}>
+                <div class="space-y-2">
+                  <h3 class="font-serif-display text-3xl text-[var(--navy)]">{loc[lang].name}</h3>
+                  <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">{loc[lang].headline}</p>
+                </div>
+
+                <!-- Clean Spec Ledger -->
+                <dl class="grid grid-cols-2 gap-4 py-4 border-y border-[var(--border)] text-sm num-tabular">
+                  <div>
+                    <dt class="text-xs text-[var(--muted)]">{isZh ? '参考方尺价' : 'Indicative PSF'}</dt>
+                    <dd class="font-semibold text-[var(--navy)] mt-0.5">{loc[lang].typicalPsf}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs text-[var(--muted)]">{isZh ? '参考毛租金回报' : 'Indicative gross yield'}</dt>
+                    <dd class="font-semibold text-[var(--navy)] mt-0.5">{loc[lang].avgYield}</dd>
+                  </div>
+                </dl>
+
+                <p class="text-xs text-[var(--muted)] leading-relaxed">
+                  <strong class="text-[var(--navy)] font-semibold">{isZh ? '重点子区域：' : 'Key neighbourhoods: '}</strong>
+                  {loc[lang].subAreas.join(', ')}
+                </p>
+
+                <div class="flex flex-wrap items-center gap-6 pt-1 text-sm">
+                  <a href={langUrl(lang, `/${loc.slug}/`)} class="link-editorial font-semibold text-[var(--navy)]">
+                    {copy.home.exploreArea}
+                  </a>
+                  {features.showNewLaunches ? (
+                    <a href={langUrl(lang, `/new-launches/?city=${loc.code}`)} class="link-editorial font-semibold text-[var(--gold-ink)]">
+                      {copy.home.viewLaunches}
+                    </a>
+                  ) : features.showListings ? (
+                    <a href={langUrl(lang, '/listings/')} class="link-editorial font-semibold text-[var(--gold-ink)]">
+                      {isZh ? '查看精选房源' : 'View featured listings'}
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CLIENT OUTCOMES: EDITORIAL SERIF PULL-QUOTES -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="container-site">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-3xl sm:text-[2.25rem] leading-tight">
+            {isZh ? '买家与业主的真实成交反馈' : 'Client outcomes across KL and Petaling Jaya'}
+          </h2>
+          <p class="mt-2 text-sm text-[var(--muted)]">
+            {isZh ? '5.0★ Google 评价精选' : 'Verified 5.0-star Google reviews from recent buyers and sellers.'}
+          </p>
+        </div>
+        {showResults && (
+          <a href={langUrl(lang, '/results/')} class="link-editorial text-sm font-semibold text-[var(--navy)] shrink-0">
+            {isZh ? '查看完整成交实绩与评价' : 'Read all sold deals and reviews'}
+          </a>
+        )}
+      </div>
+
+      <div class="mt-10 grid gap-10 md:grid-cols-3 md:divide-x divide-[var(--border)]">
+        {featuredReviews.map((rev) => (
+          <blockquote class="md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-5">
+            <p class="font-serif-display text-[1.08rem] leading-[1.65] text-[var(--ink)]">
+              “{rev[lang]}”
+            </p>
+            <footer class="text-xs text-[var(--muted)] space-y-0.5">
+              <p class="font-semibold text-[var(--navy)]">{rev.author}</p>
+              <p>{rev.area}</p>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ARCHITECTURAL SITE INDEX & MALAYSIA PROPERTY FAQs -->
+  <section class="py-16 md:py-20 bg-[var(--surface)] border-t border-[var(--border)]">
+    <div class="container-site grid gap-16 lg:grid-cols-12">
+      <!-- Left: Compact 1-Column Index -->
+      <div class="lg:col-span-5 space-y-6">
+        <h2 class="text-3xl leading-tight">{copy.home.exploreTitle}</h2>
+        <ul class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+          {directoryLinks.map((item) => (
+            <li>
+              <a href={langUrl(lang, item.href)} class="group block py-4">
+                <p class="text-sm font-semibold text-[var(--navy)] group-hover:text-[var(--gold-ink)] transition-colors">
+                  {isZh ? item.titleZh : item.titleEn}
+                </p>
+                <p class="mt-1 text-xs text-[var(--muted)] leading-relaxed">
+                  {isZh ? item.descZh : item.descEn}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Right: Extractable Malaysia FAQs -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-3xl leading-tight">{copy.home.faqTitle}</h2>
+          <p class="text-xs text-[var(--muted)]">
+            {isZh ? `更新于 ${siteConfig.site.lastUpdated}` : `Updated ${siteConfig.site.lastUpdated}`}
+          </p>
+        </div>
+
+        <div class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+          {faqList.map((item, idx) => (
+            <details open={idx === 0} class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.98rem] font-semibold text-[var(--navy)] min-h-[32px]">
+                <span>{item.q}</span>
+                <span class="text-[var(--gold-ink)] text-xl font-normal group-open:rotate-45 transition-transform shrink-0">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-[var(--muted)] leading-relaxed max-w-[64ch]">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. TEAM MODE ONLY: CLEAN RECRUITMENT BAND -->
+  {showTeamBlock && (
+    <section class="mode-team-only bg-[var(--navy)] text-white border-t border-[var(--gold)]/40">
+      <div class="container-site py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="space-y-3 max-w-2xl">
+          <p class="text-sm font-medium text-[var(--gold-bright)]">
+            {isZh ? '房产顾问招募' : 'Careers with Vanguard'}
+          </p>
+          <h2 class="text-3xl text-white leading-tight">{copy.home.joinTitle}</h2>
+          <p class="text-sm sm:text-base text-white/75 leading-relaxed">{copy.home.joinDesc}</p>
+        </div>
+        <div class="shrink-0">
+          <a href={langUrl(lang, '/join/')} class="btn-gold">
+            {copy.home.joinCta}
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

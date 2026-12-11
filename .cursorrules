@@ -1,0 +1,7 @@
+Follow AGENTS.md strictly when customizing this Malaysia Real Estate Astro template.
+- Edit site.config.json and src/data/*.json first.
+- Keep both English and Mandarin (zh) content in sync.
+- Set mode ("solo" or "team") and set showDemoModeBar: false for production.
+- Never hardcode root paths; always use url() or langUrl() from src/lib/config.ts.
+- Preserve pre-rendered static HTML, hreflang, JSON-LD, robots.txt.ts, sitemap.xml.ts, and llms.txt.ts.
+- Run `npm run build` to verify before finishing.

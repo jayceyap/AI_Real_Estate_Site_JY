@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, getCrmConfig, type Lang } from '../lib/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+const waNumber = siteConfig.contact.whatsappNumber.replace(/[^0-9]/g, '');
+const crm = getCrmConfig();
+const brand = siteConfig.brand[lang];
+
+const pageTitle = isZh ? `加入 ${brand.name} — 打造 AI 赋能的马来西亚房产事业` : `Join ${brand.name} — Build an AI-Powered Real Estate Career in KL & PJ`;
+const pageDesc = isZh
+  ? '适合新人考取 REN 执照或资深经纪升级：提供 AI 网站与短视频模板、KL/PJ 客资系统、收入目标反推计算器与每周实战带教。'
+  : 'Join our KL & PJ real estate team: NCC / REN onboarding, AI marketing playbooks, Meta/TikTok lead systems, and a Malaysia commission goal reverse-engineer calculator.';
+---
+
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  currentPath="/join/"
+  breadcrumbs={[
+    { name: isZh ? '首页' : 'Home', path: isZh ? '/zh/' : '/' },
+    { name: isZh ? '加入团队' : 'Join Team', path: isZh ? '/zh/join/' : '/join/' },
+  ]}
+>
+  <!-- Dark Navy & Gold Recruitment Hero -->
+  <section class="bg-gradient-to-b from-[#0B1F3A] to-[#132E55] text-white py-16 border-b border-[var(--gold)]/30">
+    <div class="container-site max-w-4xl space-y-5">
+      <p class="eyebrow-dark">{isZh ? '团队版专属 · 房产经纪招募' : 'FOR ASPIRING & EXPERIENCED RENs'}</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+        {isZh ? '用 AI 与系统化打法，在吉隆坡与八打灵建立真正可持续的房产事业' : 'Build a real, system-driven real estate business in KL & PJ'}
+      </h1>
+      <p class="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
+        {isZh
+          ? '不再单打独斗发冷传单。加入我们即享 AI 个人网站模板、短视频脚本库、精准广告获客训练、每周银行与新盘实战课，以及全程 NCC / REN 持牌辅导。'
+          : 'Stop relying on cold flyers and guesswork. We equip our negotiators with AI-ready personal websites, short-form video playbooks, Meta/TikTok lead systems, weekly KL/PJ project clinics, and full NCC/REN onboarding.'}
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Tools: Commission Reverse-Engineer Calculator + 1-Minute Readiness Quiz -->
+  <section class="py-14 bg-[var(--surface)]">
+    <div class="container-site max-w-5xl grid gap-8 lg:grid-cols-2">
+      <!-- 1. Malaysia Income Goal Reverse-Engineer Calculator -->
+      <div class="rounded-2xl border border-[var(--border)] bg-white p-6 sm:p-7 space-y-5 shadow-xs">
+        <div>
+          <p class="eyebrow">{isZh ? '收入反推工具' : 'COMMISSION REVERSE-ENGINEER'}</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-[var(--navy)]">
+            {isZh ? '你的年度佣金目标，需要多少成交？' : 'Map your annual RM income goal to weekly activity'}
+          </h2>
+        </div>
+
+        <div class="space-y-3.5 text-sm">
+          <div>
+            <label for="j-goal" class="block text-xs font-semibold text-[var(--navy)] mb-1">
+              {isZh ? '目标年净佣金收入 (RM)' : 'Target Annual Income (RM)'}
+            </label>
+            <input id="j-goal" type="number" value="180000" min="36000" step="12000" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="j-price" class="block text-xs font-semibold text-[var(--navy)] mb-1">
+                {isZh ? '平均成交房价 (RM)' : 'Avg. Property Price (RM)'}
+              </label>
+              <input id="j-price" type="number" value="750000" min="250000" step="50000" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2" />
+            </div>
+            <div>
+              <label for="j-comm" class="block text-xs font-semibold text-[var(--navy)] mb-1">
+                {isZh ? '单笔净佣金比例 (%)' : 'Net Take-Home Comm (%)'}
+              </label>
+              <input id="j-comm" type="number" value="2.0" min="0.5" max="5.0" step="0.2" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2" />
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--navy)] text-white p-5 grid grid-cols-3 gap-3 text-center">
+          <div>
+            <p class="text-[0.68rem] uppercase text-white/65">{isZh ? '每年需成交' : 'Deals / Year'}</p>
+            <p id="j-out-deals" class="font-display text-2xl font-extrabold text-[var(--gold)] mt-1">12</p>
+          </div>
+          <div>
+            <p class="text-[0.68rem] uppercase text-white/65">{isZh ? '每月成交' : 'Deals / Mo'}</p>
+            <p id="j-out-mo" class="font-display text-2xl font-extrabold text-white mt-1">1.0</p>
+          </div>
+          <div>
+            <p class="text-[0.68rem] uppercase text-white/65">{isZh ? '每周约看数' : 'Viewings / Wk'}</p>
+            <p id="j-out-view" class="font-display text-2xl font-extrabold text-white mt-1">2–3</p>
+          </div>
+        </div>
+
+        <a id="j-calc-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold w-full text-xs sm:text-sm">
+          {isZh ? 'WhatsApp 聊聊如何达成这个目标 →' : 'Walk through this target with our leaders →'}
+        </a>
+      </div>
+
+      <!-- 2. 1-Minute REN Readiness Quiz -->
+      <div class="rounded-2xl border border-[var(--border)] bg-white p-6 sm:p-7 space-y-5 shadow-xs">
+        <div>
+          <p class="eyebrow">{isZh ? '1 分钟适配测试' : '1-MINUTE FIT CHECK'}</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-[var(--navy)]">
+            {isZh ? '找到最适合你的发展跑道' : 'Find your best-fit track with us'}
+          </h2>
+        </div>
+
+        <form id="join-quiz" class="space-y-3.5 text-sm">
+          <div>
+            <label for="q-exp" class="block text-xs font-semibold text-[var(--navy)] mb-1">
+              {isZh ? '1. 你目前的房产经验？' : '1. Current real estate experience?'}
+            </label>
+            <select id="q-exp" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 bg-white">
+              <option value="Brand new (need NCC & REN tag)">{isZh ? '全新新人（需要考取 NCC 与 REN 证）' : 'Brand new (need NCC course & REN tag)'}</option>
+              <option value="Active REN (<2 years)">{isZh ? '持牌 REN（2 年以内，想突破获客）' : 'Active REN (<2 yrs, want consistent leads)'}</option>
+              <option value="Experienced REN / Leader (2+ years)">{isZh ? '资深经纪 / 团队长（2 年以上，想用 AI 放大）' : 'Experienced REN / Team Leader (2+ yrs)'}</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="q-commit" class="block text-xs font-semibold text-[var(--navy)] mb-1">
+              {isZh ? '2. 预计投入模式？' : '2. Preferred commitment?'}
+            </label>
+            <select id="q-commit" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 bg-white">
+              <option value="Full-time in KL/PJ">{isZh ? '全职深耕吉隆坡 / 八打灵' : 'Full-time in KL / PJ'}</option>
+              <option value="Transitioning from salaried job">{isZh ? '准备从上班族转型（先兼职过渡）' : 'Transitioning from salaried job'}</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="q-focus" class="block text-xs font-semibold text-[var(--navy)] mb-1">
+              {isZh ? '3. 最感兴趣的产品线？' : '3. Preferred segment?'}
+            </label>
+            <select id="q-focus" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 bg-white">
+              <option value="KL & PJ New Launches">{isZh ? 'KL & PJ 新盘项目' : 'KL & PJ New Launches'}</option>
+              <option value="Subsale (Condo & Landed)">{isZh ? '二手住宅（公寓与有地排屋）' : 'Subsale (Condos & Landed)'}</option>
+              <option value="Both New Launch & Subsale">{isZh ? '新盘 + 二手双线布局' : 'Both New Launch & Subsale'}</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="q-name" class="block text-xs font-semibold text-[var(--navy)] mb-1">
+              {isZh ? '4. 你的称呼' : '4. Your Name'}
+            </label>
+            <input id="q-name" type="text" required placeholder={isZh ? '例如：Kevin' : 'e.g., Kevin'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2" />
+          </div>
+
+          <button type="submit" class="btn-navy-outline w-full text-xs sm:text-sm cursor-pointer">
+            {isZh ? '通过 WhatsApp 预约 1 对 1 咖啡聊 →' : 'Send answers & book a 1-on-1 coffee chat →'}
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ waNumber, isZh, appendRefTags: crm.appendRefTags, tagPrefix: crm.tagPrefix }}>
+    (function () {
+      const rm = (n) => 'RM ' + Math.round(n).toLocaleString('en-MY');
+      const withRef = (msg, ref) => (appendRefTags ? `${msg}\n[Ref: ${tagPrefix}-${ref}]` : msg);
+      function updateJoinCalc() {
+        const goal = Number(document.getElementById('j-goal').value) || 0;
+        const price = Number(document.getElementById('j-price').value) || 1;
+        const comm = (Number(document.getElementById('j-comm').value) || 1) / 100;
+        const perDeal = Math.max(1, price * comm);
+        const dealsYr = Math.ceil(goal / perDeal);
+        const dealsMo = (dealsYr / 12).toFixed(1);
+        const viewingsWk = Math.max(1, Math.ceil((dealsYr * 8) / 48));
+
+        document.getElementById('j-out-deals').textContent = String(dealsYr);
+        document.getElementById('j-out-mo').textContent = dealsMo;
+        document.getElementById('j-out-view').textContent = `${viewingsWk}–${viewingsWk + 1}`;
+
+        const msg = isZh
+          ? `你好，我用你们的收入反推工具算了年度目标 ${rm(goal)}（约每年 ${dealsYr} 单，均价 ${rm(price)}）。想了解加入团队的培训与客资支持！`
+          : `Hi, I tried your REN income calculator targeting ${rm(goal)}/yr (~${dealsYr} deals/yr at avg ${rm(price)}). I'd like to learn more about joining your KL/PJ team.`;
+        document.getElementById('j-calc-wa').setAttribute('href', `https://wa.me/${waNumber}?text=${encodeURIComponent(withRef(msg, 'JOIN-CALC'))}`);
+      }
+
+      ['j-goal', 'j-price', 'j-comm'].forEach((id) => document.getElementById(id).addEventListener('input', updateJoinCalc));
+      updateJoinCalc();
+
+      document.getElementById('join-quiz').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('q-name').value.trim();
+        const exp = document.getElementById('q-exp').value;
+        const commit = document.getElementById('q-commit').value;
+        const focus = document.getElementById('q-focus').value;
+
+        const msg = isZh
+          ? `你好，我是 ${name}，刚完成了团队 1 分钟测试：\n• 经验：${exp}\n• 模式：${commit}\n• 兴趣：${focus}\n想预约聊聊加入团队！`
+          : `Hi, I'm ${name} and completed the 1-minute team fit check:\n• Experience: ${exp}\n• Commitment: ${commit}\n• Focus: ${focus}\nWould love to book a quick coffee chat!`;
+        window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(withRef(msg, 'JOIN-QUIZ'))}`, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</BaseLayout>

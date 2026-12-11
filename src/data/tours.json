@@ -1,0 +1,54 @@
+[
+  {
+    "id": "tour-klcc",
+    "city": "KL",
+    "area": "KLCC",
+    "image": "/images/kl-skyline.jpg",
+    "titleEn": "RM1.15M Freehold Condo vs New Launch in KLCC",
+    "titleZh": "KLCC RM115万二手大户 vs 新盘实测对比",
+    "platform": "Instagram Reels",
+    "duration": "0:58",
+    "url": "https://instagram.com/vanguardklpj",
+    "metricEn": "1,428 sqft · Freehold",
+    "metricZh": "1,428 方尺 · 永久地契"
+  },
+  {
+    "id": "tour-pj-ss2",
+    "city": "PJ",
+    "area": "SS2, PJ",
+    "image": "/images/pj-landed.jpg",
+    "titleEn": "Inside a Renovated RM1.38M SS2 Terrace Home",
+    "titleZh": "开箱八打灵 SS2 RM138万翻新双层排屋",
+    "platform": "TikTok",
+    "duration": "1:12",
+    "url": "https://tiktok.com/@vanguardklpj",
+    "metricEn": "22×75 · 4 Bedrooms",
+    "metricZh": "22×75 · 4房3卫"
+  },
+  {
+    "id": "tour-mont-kiara",
+    "city": "KL",
+    "area": "Mont Kiara",
+    "image": "/images/interior-condo.jpg",
+    "titleEn": "5.7% Rental Yield Breakdown in Mont Kiara",
+    "titleZh": "满家乐 5.7% 租金回报真实账本拆解",
+    "platform": "小红书 XHS",
+    "duration": "1:24",
+    "url": "https://www.xiaohongshu.com/",
+    "metricEn": "Dual-Key · RM4.1k Rent",
+    "metricZh": "双钥匙 · 月租 RM4,100"
+  },
+  {
+    "id": "tour-bandar-utama",
+    "city": "PJ",
+    "area": "Bandar Utama",
+    "image": "/images/interior-kitchen.jpg",
+    "titleEn": "Upgrading from Condo to BU Landed: Full Maths",
+    "titleZh": "从公寓换万达镇有地住宅：全套资金算账",
+    "platform": "YouTube Shorts",
+    "duration": "0:54",
+    "url": "https://youtube.com/@vanguardklpj",
+    "metricEn": "DSR + MOT + RPGT",
+    "metricZh": "DSR + 印花税 + 产业盈利税"
+  }
+]

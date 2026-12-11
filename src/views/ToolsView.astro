@@ -1,0 +1,545 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, getCrmConfig, type Lang } from '../lib/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+const waNumber = siteConfig.contact.whatsappNumber.replace(/[^0-9]/g, '');
+const crm = getCrmConfig();
+
+const pageTitle = isZh
+  ? '马来西亚房贷 DSR、MOT 印花税、RPGT 与租金回报计算器'
+  : 'Malaysia Property Calculators: DSR, MOT Stamp Duty, RPGT & Rental Yield';
+const pageDesc = isZh
+  ? '免费计算马来西亚买房 DSR 贷款上限、MOT 割名印花税、SRO 律师费、RPGT 产业盈利税与 KL/PJ 净租金回报，支持一键发送 WhatsApp 与打印 PDF。'
+  : 'Free Malaysia property calculators for DSR max home loan, progressive MOT stamp duty, SRO 2023 legal fees, RPGT net proceeds, and KL/PJ rental yield—with WhatsApp handoff and 1-page PDF print.';
+---
+
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  currentPath="/tools/"
+  breadcrumbs={[
+    { name: isZh ? '首页' : 'Home', path: isZh ? '/zh/' : '/' },
+    { name: isZh ? '房产计算器' : 'Calculators', path: isZh ? '/zh/tools/' : '/tools/' },
+  ]}
+>
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
+    <div class="container-site max-w-4xl">
+      <p class="eyebrow">{isZh ? '马来西亚免费房产工具' : 'FREE MALAYSIA PROPERTY TOOLS'}</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">
+        {isZh ? '出手前，先把吉隆坡与八打灵买房卖房账算清' : 'Run your Malaysia property numbers before you commit'}
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-[var(--muted)]">
+        {isZh
+          ? '依据马来西亚银行 DSR、90%/70% 贷款成数、阶梯式 MOT 印花税、SRO 2023 律师费与 RPGT 规则即时试算。计算后可一键发送到 WhatsApp 或打印一页规划摘要。'
+          : 'Built on Malaysian bank DSR guidelines, 90%/70% LTV limits, progressive MOT stamp duty tiers, SRO 2023 legal fee scale, and RPGT rules. Send your exact figures to WhatsApp or print a 1-page PDF summary.'}
+      </p>
+      <p class="mt-2 text-xs text-[var(--muted)]">
+        {isZh ? `数据规则更新于：${siteConfig.site.lastUpdated}` : `Rules reviewed: ${siteConfig.site.lastUpdated}`}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="container-site max-w-4xl">
+      <!-- Tab Buttons -->
+      <div class="no-print flex flex-wrap gap-2 mb-8 pb-5 border-b border-[var(--border)]" role="tablist" aria-label="Malaysia Calculators">
+        <button type="button" data-calc-tab="dsr" class="calc-tab min-h-[42px] rounded-[3px] px-4 py-2 text-xs sm:text-sm font-semibold border cursor-pointer bg-[var(--navy)] text-white border-[var(--navy)] transition-colors">
+          {isZh ? '1. DSR 与最高贷款' : '1. DSR & Max Loan'}
+        </button>
+        <button type="button" data-calc-tab="mot" class="calc-tab min-h-[42px] rounded-[3px] px-4 py-2 text-xs sm:text-sm font-semibold border cursor-pointer bg-white text-[var(--navy)] border-[var(--border)] hover:border-[var(--navy)] transition-colors">
+          {isZh ? '2. MOT 印花税与入场费' : '2. MOT Stamp Duty & Entry Cost'}
+        </button>
+        <button type="button" data-calc-tab="rpgt" class="calc-tab min-h-[42px] rounded-[3px] px-4 py-2 text-xs sm:text-sm font-semibold border cursor-pointer bg-white text-[var(--navy)] border-[var(--border)] hover:border-[var(--navy)] transition-colors">
+          {isZh ? '3. 卖房 / 换屋 & RPGT' : '3. Sell / Upgrade & RPGT'}
+        </button>
+        <button type="button" data-calc-tab="yield" class="calc-tab min-h-[42px] rounded-[3px] px-4 py-2 text-xs sm:text-sm font-semibold border cursor-pointer bg-white text-[var(--navy)] border-[var(--border)] hover:border-[var(--navy)] transition-colors">
+          {isZh ? '4. 租金回报与现金流' : '4. Rental Yield & Cashflow'}
+        </button>
+      </div>
+
+      <!-- TAB 1: DSR & MAX LOAN -->
+      <div data-calc-panel="dsr" class="print-card grid gap-6 md:grid-cols-12 rounded-[4px] border border-[var(--border)] bg-white p-6 sm:p-8">
+        <div class="md:col-span-6 space-y-4">
+          <h2 class="text-xl font-bold">{isZh ? 'DSR 与最高贷款试算' : 'DSR & Max Home Loan Eligibility'}</h2>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="dsr-income">
+              {isZh ? '每月税后净收入 (RM)（可合并联名）' : 'Monthly Net Income (RM) (Solo or Joint)'}
+            </label>
+            <input id="dsr-income" type="number" value="9500" min="1500" step="500" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="dsr-commit">
+              {isZh ? '现有月供承诺总额 (车贷/PTPTN/信用卡等 RM)' : 'Existing Monthly Commitments (Car, PTPTN, Cards in RM)'}
+            </label>
+            <input id="dsr-commit" type="number" value="1600" min="0" step="100" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="dsr-age">
+                {isZh ? '借款人年龄' : 'Applicant Age'}
+              </label>
+              <input id="dsr-age" type="number" value="33" min="21" max="65" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="dsr-rate">
+                {isZh ? '参考房贷利率 (%)' : 'Interest Rate (%)'}
+              </label>
+              <input id="dsr-rate" type="number" value="4.0" min="2.5" max="7.0" step="0.1" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="dsr-limit">
+                {isZh ? '银行 DSR 上限 (%)' : 'Target Bank DSR (%)'}
+              </label>
+              <select id="dsr-limit" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
+                <option value="60">60% ({isZh ? '保守' : 'Conservative'})</option>
+                <option value="70" selected>70% ({isZh ? '常规标准' : 'Standard'})</option>
+                <option value="75">75% ({isZh ? '高收入档' : 'High-Income Tier'})</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="dsr-ltv">
+                {isZh ? '贷款成数 (LTV)' : 'Loan Margin (LTV)'}
+              </label>
+              <select id="dsr-ltv" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
+                <option value="0.90" selected>90% ({isZh ? '第1/2套房' : '1st / 2nd Property'})</option>
+                <option value="0.70">70% ({isZh ? '第3套及以上' : '3rd+ Property'})</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 rounded-xl bg-[var(--navy)] text-white p-6 flex flex-col justify-between gap-5 num-tabular">
+          <div class="space-y-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
+              {isZh ? '预估可负担购房上限' : 'ESTIMATED MAX PROPERTY PRICE'}
+            </p>
+            <p id="dsr-out-price" class="font-display text-4xl font-extrabold text-white">RM 0</p>
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/15 text-xs">
+              <div>
+                <p class="text-white/65">{isZh ? '最高贷款额' : 'Max Loan Amount'}</p>
+                <p id="dsr-out-loan" class="font-display text-base font-bold text-[var(--gold)] mt-0.5">RM 0</p>
+              </div>
+              <div>
+                <p class="text-white/65">{isZh ? '最长贷款年限' : 'Max Loan Tenure'}</p>
+                <p id="dsr-out-tenure" class="font-display text-base font-bold text-white mt-0.5">35 yrs</p>
+              </div>
+              <div>
+                <p class="text-white/65">{isZh ? '可用月供空间' : 'Max Monthly Instalment'}</p>
+                <p id="dsr-out-monthly" class="font-display text-base font-bold text-white mt-0.5">RM 0</p>
+              </div>
+              <div>
+                <p class="text-white/65">{isZh ? '最低首付' : 'Min Downpayment'}</p>
+                <p id="dsr-out-down" class="font-display text-base font-bold text-white mt-0.5">RM 0</p>
+              </div>
+            </div>
+          </div>
+          <div class="no-print space-y-2.5">
+            <a id="dsr-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold w-full text-sm">
+              {isZh ? 'WhatsApp 获取此预算 KL/PJ 精选清单 →' : 'WhatsApp me a KL/PJ shortlist in this budget →'}
+            </a>
+            <button type="button" data-print-btn class="w-full rounded-[3px] border border-white/25 py-2.5 text-xs font-semibold text-white/85 hover:bg-white/10 cursor-pointer">
+              {isZh ? '打印 / 保存 1 页规划 PDF' : 'Print / Save 1-Page PDF Summary'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MOT STAMP DUTY & ENTRY COST -->
+      <div data-calc-panel="mot" class="hidden print-card grid gap-6 md:grid-cols-12 rounded-[4px] border border-[var(--border)] bg-white p-6 sm:p-8">
+        <div class="md:col-span-6 space-y-4">
+          <h2 class="text-xl font-bold">{isZh ? 'MOT 印花税与买房总入场费' : 'MOT Stamp Duty & Total Entry Cost'}</h2>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="mot-price">
+              {isZh ? '房产买卖价 (RM)' : 'Property Purchase Price (RM)'}
+            </label>
+            <input id="mot-price" type="number" value="750000" min="100000" step="25000" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="mot-ltv">
+                {isZh ? '贷款成数 (%)' : 'Loan Margin (%)'}
+              </label>
+              <select id="mot-ltv" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
+                <option value="0.90" selected>90%</option>
+                <option value="0.80">80%</option>
+                <option value="0.70">70%</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="mot-rebate">
+                {isZh ? '发展商回扣/EPF2 (RM)' : 'Rebate / EPF Acc 2 (RM)'}
+              </label>
+              <input id="mot-rebate" type="number" value="0" min="0" step="5000" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+          <label class="flex items-start gap-2.5 text-xs text-[var(--ink)] pt-1 cursor-pointer">
+            <input id="mot-first-time" type="checkbox" class="mt-0.5 accent-[var(--gold)]" />
+            <span>
+              {isZh
+                ? '我是符合条件的马来西亚首购族（RM500,000 及以下住宅享 MOT 与贷款印花税豁免）'
+                : 'First-time Malaysian homebuyer (full MOT & loan stamp duty exemption for homes ≤ RM500,000)'}
+            </span>
+          </label>
+        </div>
+
+        <div class="md:col-span-6 rounded-xl bg-[var(--navy)] text-white p-6 flex flex-col justify-between gap-5 num-tabular">
+          <div class="space-y-3">
+            <p class="text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
+              {isZh ? '预估净现金入场费' : 'ESTIMATED NET CASH NEEDED'}
+            </p>
+            <p id="mot-out-total" class="font-display text-4xl font-extrabold text-white">RM 0</p>
+            <div class="space-y-1.5 pt-2 border-t border-white/15 text-xs">
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? '首付款' : 'Downpayment'}</span><strong id="mot-out-down" class="shrink-0">RM 0</strong></div>
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? 'MOT 割名印花税' : 'MOT Stamp Duty'}</span><strong id="mot-out-mot" class="text-[var(--gold)] shrink-0">RM 0</strong></div>
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? '贷款印花税 (0.5%)' : 'Loan Stamp Duty (0.5%)'}</span><strong id="mot-out-loan-sd" class="shrink-0">RM 0</strong></div>
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? 'SPA + 贷款律师费 (SRO 2023 估算)' : 'SPA + Loan Legal Fees (SRO 2023 est.)'}</span><strong id="mot-out-legal" class="shrink-0">RM 0</strong></div>
+            </div>
+          </div>
+          <div class="no-print space-y-2.5">
+            <a id="mot-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold w-full text-sm">
+              {isZh ? 'WhatsApp 核对准确费用与免印花税项目 →' : 'Check exact entry cost & zero-downpayment launches →'}
+            </a>
+            <button type="button" data-print-btn class="w-full rounded-[3px] border border-white/25 py-2.5 text-xs font-semibold text-white/85 hover:bg-white/10 cursor-pointer">
+              {isZh ? '打印 / 保存 1 页规划 PDF' : 'Print / Save 1-Page PDF Summary'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SELL / UPGRADE & RPGT -->
+      <div data-calc-panel="rpgt" class="hidden print-card grid gap-6 md:grid-cols-12 rounded-[4px] border border-[var(--border)] bg-white p-6 sm:p-8">
+        <div class="md:col-span-6 space-y-4">
+          <h2 class="text-xl font-bold">{isZh ? '卖房 / 换屋净现金与 RPGT 试算' : 'Sell / Upgrade Net Proceeds & RPGT'}</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="rpgt-sell">
+                {isZh ? '预计售价 (RM)' : 'Est. Selling Price (RM)'}
+              </label>
+              <input id="rpgt-sell" type="number" value="880000" min="100000" step="20000" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="rpgt-buy">
+                {isZh ? '当年买入价 (RM)' : 'Original Buy Price (RM)'}
+              </label>
+              <input id="rpgt-buy" type="number" value="650000" min="50000" step="20000" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="rpgt-loan">
+              {isZh ? '剩余房贷欠款 (RM)' : 'Outstanding Loan Redemption (RM)'}
+            </label>
+            <input id="rpgt-loan" type="number" value="460000" min="0" step="10000" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="rpgt-status">
+                {isZh ? '卖家身份' : 'Seller Status'}
+              </label>
+              <select id="rpgt-status" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
+                <option value="citizen" selected>{isZh ? '马来西亚公民 / PR' : 'Malaysian Citizen / PR'}</option>
+                <option value="foreigner">{isZh ? '外国人' : 'Foreigner'}</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="rpgt-year">
+                {isZh ? '持有年限' : 'Holding Period'}
+              </label>
+              <select id="rpgt-year" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
+                <option value="3">{isZh ? '1–3 年' : 'Within 3 years'}</option>
+                <option value="4">{isZh ? '第 4 年' : 'Year 4'}</option>
+                <option value="5">{isZh ? '第 5 年' : 'Year 5'}</option>
+                <option value="6" selected>{isZh ? '第 6 年及以上' : 'Year 6 & above'}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 rounded-xl bg-[var(--navy)] text-white p-6 flex flex-col justify-between gap-5 num-tabular">
+          <div class="space-y-3">
+            <p class="text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
+              {isZh ? '预估到手净现金（可用于换屋）' : 'ESTIMATED NET CASH PROCEEDS'}
+            </p>
+            <p id="rpgt-out-net" class="font-display text-4xl font-extrabold text-white">RM 0</p>
+            <div class="space-y-1.5 pt-2 border-t border-white/15 text-xs">
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? '账面增值' : 'Gross Capital Gain'}</span><strong id="rpgt-out-gain" class="shrink-0">RM 0</strong></div>
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? '预估 RPGT 税额' : 'Estimated RPGT'}</span><strong id="rpgt-out-tax" class="text-[var(--gold)] shrink-0">RM 0</strong></div>
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? '中介费 (3.18%) + 律师杂费估算' : 'Agency (3.18%) & Legal Est.'}</span><strong id="rpgt-out-fees" class="shrink-0">RM 0</strong></div>
+            </div>
+          </div>
+          <div class="no-print space-y-2.5">
+            <a id="rpgt-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold w-full text-sm">
+              {isZh ? 'WhatsApp 规划我的卖旧换新时间表 →' : 'Plan my sell-and-upgrade timeline on WhatsApp →'}
+            </a>
+            <button type="button" data-print-btn class="w-full rounded-[3px] border border-white/25 py-2.5 text-xs font-semibold text-white/85 hover:bg-white/10 cursor-pointer">
+              {isZh ? '打印 / 保存 1 页规划 PDF' : 'Print / Save 1-Page PDF Summary'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: RENTAL YIELD & CASHFLOW -->
+      <div data-calc-panel="yield" class="hidden print-card grid gap-6 md:grid-cols-12 rounded-[4px] border border-[var(--border)] bg-white p-6 sm:p-8">
+        <div class="md:col-span-6 space-y-4">
+          <h2 class="text-xl font-bold">{isZh ? 'KL / PJ 租金回报与月现金流试算' : 'KL / PJ Rental Yield & Monthly Cashflow'}</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="y-price">
+                {isZh ? '房产总价 (RM)' : 'Property Price (RM)'}
+              </label>
+              <input id="y-price" type="number" value="720000" min="150000" step="20000" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="y-rent">
+                {isZh ? '预计月租金 (RM)' : 'Est. Monthly Rent (RM)'}
+              </label>
+              <input id="y-rent" type="number" value="3400" min="500" step="100" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="y-maint">
+                {isZh ? '月管理费 + 维修基金 (RM)' : 'Maintenance + Sinking / mo (RM)'}
+              </label>
+              <input id="y-maint" type="number" value="380" min="0" step="20" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="y-tax">
+                {isZh ? '年门牌税 + 地税 + 保险 (RM)' : 'Annual Assessment, Quit Rent & Ins. (RM)'}
+              </label>
+              <input id="y-tax" type="number" value="1800" min="0" step="200" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--navy)] mb-1" for="y-mortgage">
+              {isZh ? '月房贷供款 (RM)（默认按 90% 贷 35 年 4% 自动估算）' : 'Monthly Mortgage Instalment (RM) (or override below)'}
+            </label>
+            <input id="y-mortgage" type="number" value="2870" min="0" step="100" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="md:col-span-6 rounded-xl bg-[var(--navy)] text-white p-6 flex flex-col justify-between gap-5 num-tabular">
+          <div class="space-y-3">
+            <p class="text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
+              {isZh ? '净租金回报与每月净现金流' : 'NET RENTAL YIELD & CASHFLOW'}
+            </p>
+            <p id="y-out-net-yield" class="font-display text-4xl font-extrabold text-white">0.00%</p>
+            <div class="space-y-1.5 pt-2 border-t border-white/15 text-xs">
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? '毛租金回报 (Gross Yield)' : 'Gross Rental Yield'}</span><strong id="y-out-gross" class="text-[var(--gold)] shrink-0">0.00%</strong></div>
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? '扣除费用后每月净现金流' : 'Est. Monthly Net Cashflow'}</span><strong id="y-out-cashflow" class="shrink-0">RM 0 / mo</strong></div>
+              <div class="flex justify-between gap-3"><span class="text-white/70">{isZh ? '年净租金收入 (未扣月供)' : 'Annual Net Operating Income'}</span><strong id="y-out-noi" class="shrink-0">RM 0 / yr</strong></div>
+            </div>
+          </div>
+          <div class="no-print space-y-2.5">
+            <a id="y-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold w-full text-sm">
+              {isZh ? 'WhatsApp 获取 KL/PJ 高租金投资盘对比 →' : 'Request KL/PJ high-yield investment shortlist →'}
+            </a>
+            <button type="button" data-print-btn class="w-full rounded-[3px] border border-white/25 py-2.5 text-xs font-semibold text-white/85 hover:bg-white/10 cursor-pointer">
+              {isZh ? '打印 / 保存 1 页规划 PDF' : 'Print / Save 1-Page PDF Summary'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs text-[var(--muted)]">
+        {isZh
+          ? '免责声明：以上结果仅供参考估算，实际贷款批准额、银行估价、印花税减免与律师费须以银行、LHDN 税收局与执业律师最终报价为准。'
+          : 'Disclaimer: Figures are indicative estimates for planning. Final loan approval, bank valuation, stamp duty exemptions, and legal fees are subject to bank underwriting, LHDN assessment, and your appointed solicitor.'}
+      </p>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ waNumber, isZh, appendRefTags: crm.appendRefTags, tagPrefix: crm.tagPrefix }}>
+    (function () {
+      const rm = (n) => 'RM ' + Math.round(n).toLocaleString('en-MY');
+      const wa = (msg, ref) => {
+        const finalMsg = appendRefTags && ref ? `${msg}\n[Ref: ${tagPrefix}-${ref}]` : msg;
+        return `https://wa.me/${waNumber}?text=${encodeURIComponent(finalMsg)}`;
+      };
+
+      // Tabs
+      const tabs = document.querySelectorAll('[data-calc-tab]');
+      const panels = document.querySelectorAll('[data-calc-panel]');
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-calc-tab');
+          tabs.forEach((b) => {
+            const active = b.getAttribute('data-calc-tab') === target;
+            b.classList.toggle('bg-[var(--navy)]', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border-[var(--navy)]', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-[var(--navy)]', !active);
+            b.classList.toggle('border-[var(--border)]', !active);
+          });
+          panels.forEach((p) => {
+            p.classList.toggle('hidden', p.getAttribute('data-calc-panel') !== target);
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-print-btn]').forEach((b) => {
+        b.addEventListener('click', () => window.print());
+      });
+
+      // 1. DSR Calculator
+      function calcDSR() {
+        const income = Number(document.getElementById('dsr-income').value) || 0;
+        const commit = Number(document.getElementById('dsr-commit').value) || 0;
+        const age = Number(document.getElementById('dsr-age').value) || 30;
+        const rate = (Number(document.getElementById('dsr-rate').value) || 4.0) / 100 / 12;
+        const dsrLimit = (Number(document.getElementById('dsr-limit').value) || 70) / 100;
+        const ltv = Number(document.getElementById('dsr-ltv').value) || 0.9;
+
+        const tenureYrs = Math.max(5, Math.min(35, 70 - age));
+        const months = tenureYrs * 12;
+        const maxMonthly = Math.max(0, income * dsrLimit - commit);
+        const factor = rate > 0 ? (Math.pow(1 + rate, months) - 1) / (rate * Math.pow(1 + rate, months)) : months;
+        const maxLoan = maxMonthly * factor;
+        const maxPrice = ltv > 0 ? maxLoan / ltv : 0;
+        const minDown = Math.max(0, maxPrice - maxLoan);
+
+        document.getElementById('dsr-out-price').textContent = rm(maxPrice);
+        document.getElementById('dsr-out-loan').textContent = rm(maxLoan);
+        document.getElementById('dsr-out-tenure').textContent = isZh ? `${tenureYrs} 年` : `${tenureYrs} yrs`;
+        document.getElementById('dsr-out-monthly').textContent = rm(maxMonthly);
+        document.getElementById('dsr-out-down').textContent = rm(minDown);
+
+        const msg = isZh
+          ? `你好，我刚在网站测算了马来西亚 DSR：净月收入 ${rm(income)}，现有月供 ${rm(commit)}，预估最高房价约 ${rm(maxPrice)}（贷款 ${rm(maxLoan)} / ${tenureYrs}年）。请发我吉隆坡/八打灵这个预算的精选清单！`
+          : `Hi, I ran the Malaysia DSR Calculator: Net income ${rm(income)}, existing commitments ${rm(commit)}, est. max property price ${rm(maxPrice)} (loan ${rm(maxLoan)} over ${tenureYrs} yrs). Could you send me a KL/PJ shortlist in this budget?`;
+        document.getElementById('dsr-wa-btn').setAttribute('href', wa(msg, 'CALC-DSR'));
+      }
+
+      // Progressive MOT Stamp Duty (Malaysia)
+      function calcMotDuty(price) {
+        let duty = 0;
+        if (price > 1000000) duty += (price - 1000000) * 0.04;
+        if (price > 500000) duty += (Math.min(price, 1000000) - 500000) * 0.03;
+        if (price > 100000) duty += (Math.min(price, 500000) - 100000) * 0.02;
+        duty += Math.min(price, 100000) * 0.01;
+        return duty;
+      }
+
+      // SRO 2023 Legal Fee Estimate (1.25% first 500k, 1% next 7M)
+      function calcSroLegal(amount) {
+        if (amount <= 0) return 0;
+        let fee = Math.min(amount, 500000) * 0.0125;
+        if (amount > 500000) fee += (Math.min(amount, 7500000) - 500000) * 0.01;
+        return Math.max(500, fee);
+      }
+
+      // 2. MOT & Entry Cost
+      function calcMOT() {
+        const price = Number(document.getElementById('mot-price').value) || 0;
+        const ltv = Number(document.getElementById('mot-ltv').value) || 0.9;
+        const rebate = Number(document.getElementById('mot-rebate').value) || 0;
+        const firstTime = document.getElementById('mot-first-time').checked;
+
+        const loan = price * ltv;
+        const down = price - loan;
+        const exempt = firstTime && price <= 500000;
+        const mot = exempt ? 0 : calcMotDuty(price);
+        const loanSd = exempt ? 0 : loan * 0.005;
+        const legal = calcSroLegal(price) + calcSroLegal(loan);
+        const netCash = Math.max(0, down + mot + loanSd + legal - rebate);
+
+        document.getElementById('mot-out-total').textContent = rm(netCash);
+        document.getElementById('mot-out-down').textContent = rm(down);
+        document.getElementById('mot-out-mot').textContent = rm(mot);
+        document.getElementById('mot-out-loan-sd').textContent = rm(loanSd);
+        document.getElementById('mot-out-legal').textContent = rm(legal);
+
+        const msg = isZh
+          ? `你好，我刚测算了 RM${price.toLocaleString('en-MY')} 房产入场费：MOT 印花税约 ${rm(mot)}，律师与贷款印花税约 ${rm(legal + loanSd)}，预计净现金需求 ${rm(netCash)}。想了解吉隆坡/八打灵低头期或免印花税项目。`
+          : `Hi, I ran the MOT Entry Cost Calculator for a ${rm(price)} property: MOT ${rm(mot)}, legal & loan duty ${rm(legal + loanSd)}, est. net cash ${rm(netCash)}. Could we review KL/PJ options with lower entry costs?`;
+        document.getElementById('mot-wa-btn').setAttribute('href', wa(msg, 'CALC-MOT'));
+      }
+
+      // 3. Sell / RPGT
+      function calcRPGT() {
+        const sell = Number(document.getElementById('rpgt-sell').value) || 0;
+        const buy = Number(document.getElementById('rpgt-buy').value) || 0;
+        const loan = Number(document.getElementById('rpgt-loan').value) || 0;
+        const status = document.getElementById('rpgt-status').value;
+        const yr = Number(document.getElementById('rpgt-year').value) || 6;
+
+        const gain = Math.max(0, sell - buy);
+        let rate = 0;
+        if (status === 'citizen') {
+          rate = yr <= 3 ? 0.30 : yr === 4 ? 0.20 : yr === 5 ? 0.15 : 0;
+        } else {
+          rate = yr <= 5 ? 0.30 : 0.10;
+        }
+        const exemption = status === 'citizen' ? Math.max(10000, gain * 0.10) : 0;
+        const taxableGain = Math.max(0, gain - exemption);
+        const rpgt = rate > 0 ? taxableGain * rate : 0;
+        const fees = sell * 0.0318 + 4500;
+        const net = sell - loan - rpgt - fees;
+
+        document.getElementById('rpgt-out-net').textContent = rm(net);
+        document.getElementById('rpgt-out-gain').textContent = rm(gain);
+        document.getElementById('rpgt-out-tax').textContent = `${rm(rpgt)} (${Math.round(rate * 100)}%)`;
+        document.getElementById('rpgt-out-fees').textContent = rm(fees);
+
+        const msg = isZh
+          ? `你好，我计划出售/换屋（估价 ${rm(sell)}，余贷 ${rm(loan)}，预计净现金 ${rm(net)}），想预约讨论 KL/PJ 卖旧换新方案。`
+          : `Hi, I ran the Sell & RPGT Calculator (est. sale ${rm(sell)}, loan redemption ${rm(loan)}, est. net proceeds ${rm(net)}). I'd like to plan my sell-and-upgrade timeline in KL/PJ.`;
+        document.getElementById('rpgt-wa-btn').setAttribute('href', wa(msg, 'CALC-RPGT'));
+      }
+
+      // 4. Rental Yield
+      function calcYield() {
+        const price = Number(document.getElementById('y-price').value) || 1;
+        const rent = Number(document.getElementById('y-rent').value) || 0;
+        const maint = Number(document.getElementById('y-maint').value) || 0;
+        const tax = Number(document.getElementById('y-tax').value) || 0;
+        const mortgage = Number(document.getElementById('y-mortgage').value) || 0;
+
+        const annualGross = rent * 12;
+        const annualExpenses = maint * 12 + tax;
+        const noi = annualGross - annualExpenses;
+        const grossYield = (annualGross / price) * 100;
+        const netYield = (noi / price) * 100;
+        const monthlyCashflow = rent - maint - tax / 12 - mortgage;
+
+        document.getElementById('y-out-net-yield').textContent = netYield.toFixed(2) + '%';
+        document.getElementById('y-out-gross').textContent = grossYield.toFixed(2) + '%';
+        document.getElementById('y-out-cashflow').textContent =
+          (monthlyCashflow >= 0 ? '+' : '-') + rm(Math.abs(monthlyCashflow)) + (isZh ? ' / 月' : ' / mo');
+        document.getElementById('y-out-noi').textContent = rm(noi) + (isZh ? ' / 年' : ' / yr');
+
+        const msg = isZh
+          ? `你好，我刚测算了投资回报：房价 ${rm(price)}，月租 ${rm(rent)}，净租金回报约 ${netYield.toFixed(2)}%。请推荐吉隆坡/八打灵高租金现金流项目。`
+          : `Hi, I ran the Rental Yield Calculator: Price ${rm(price)}, Rent ${rm(rent)}/mo, Net Yield ${netYield.toFixed(2)}%. Could you share your top KL/PJ high-yield options?`;
+        document.getElementById('y-wa-btn').setAttribute('href', wa(msg, 'CALC-YIELD'));
+      }
+
+      ['dsr-income', 'dsr-commit', 'dsr-age', 'dsr-rate', 'dsr-limit', 'dsr-ltv'].forEach((id) =>
+        document.getElementById(id).addEventListener('input', calcDSR)
+      );
+      ['mot-price', 'mot-ltv', 'mot-rebate', 'mot-first-time'].forEach((id) =>
+        document.getElementById(id).addEventListener('input', calcMOT)
+      );
+      ['rpgt-sell', 'rpgt-buy', 'rpgt-loan', 'rpgt-status', 'rpgt-year'].forEach((id) =>
+        document.getElementById(id).addEventListener('input', calcRPGT)
+      );
+      ['y-price', 'y-rent', 'y-maint', 'y-tax', 'y-mortgage'].forEach((id) =>
+        document.getElementById(id).addEventListener('input', calcYield)
+      );
+
+      calcDSR();
+      calcMOT();
+      calcRPGT();
+      calcYield();
+    })();
+  </script>
+</BaseLayout>

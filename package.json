@@ -1,0 +1,17 @@
+{
+  "name": "malaysia-real-estate-template",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Bilingual (EN/ZH) Malaysia Real Estate website template (Solo & Team modes) for KL & PJ agents — built for AI code makers, GitHub Pages, Google SEO, and AI search (ChatGPT, Claude, Gemini).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0"
+  }
+}

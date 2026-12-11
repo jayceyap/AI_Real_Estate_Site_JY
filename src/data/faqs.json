@@ -1,0 +1,57 @@
+[
+  {
+    "id": "dsr-malaysia",
+    "en": {
+      "q": "What Debt Service Ratio (DSR) do Malaysian banks require to buy property in KL or PJ?",
+      "a": "Most Malaysian banks approve residential home loans when total monthly debt commitments (including the new mortgage) stay within 60% to 70% of net monthly income. Buyers earning above RM10,000 net per month may qualify up to 75%–80% with selected banks, provided CCRIS and CTOS credit records are clean."
+    },
+    "zh": {
+      "q": "在吉隆坡或八打灵买房，马来西亚银行对偿债率（DSR）的要求是多少？",
+      "a": "大多数马来西亚银行要求每月总债务供款（含新房贷）不超过税后净月收入的 60% 至 70%。若净月收入超过 RM10,000 且 CCRIS/CTOS 信用记录良好，部分银行可放宽至 75%–80%。"
+    }
+  },
+  {
+    "id": "mot-stamp-duty",
+    "en": {
+      "q": "How is MOT Stamp Duty calculated in Malaysia for residential properties?",
+      "a": "Malaysia calculates Memorandum of Transfer (MOT) stamp duty in progressive tiers: 1% on the first RM100,000, 2% on RM100,001 to RM500,000, 3% on RM500,001 to RM1,000,000, and 4% on any amount above RM1,000,000. Eligible Malaysian first-time homebuyers can claim full stamp duty exemption on residential properties up to RM500,000."
+    },
+    "zh": {
+      "q": "马来西亚住宅房产的割名印花税（MOT Stamp Duty）如何计算？",
+      "a": "马来西亚割名印花税采用阶梯式计算：首 RM100,000 为 1%；RM100,001 至 RM500,000 为 2%；RM500,001 至 RM1,000,000 为 3%；超过 RM1,000,000 的部分为 4%。符合条件的马来西亚首购族购买 RM500,000 及以下住宅可申请全额印花税豁免。"
+    }
+  },
+  {
+    "id": "kl-vs-pj",
+    "en": {
+      "q": "Should I buy in Kuala Lumpur or Petaling Jaya for own stay vs investment?",
+      "a": "Kuala Lumpur (KLCC, Mont Kiara, Bangsar South, Bukit Jalil) typically offers higher condo liquidity and 4.5%–6.2% gross rental yields driven by corporate and expat demand. Petaling Jaya (Bandar Utama, Damansara Utama, SS2, Ara Damansara) stands out for freehold family landed homes, established schools, and steady long-term capital preservation."
+    },
+    "zh": {
+      "q": "自住与投资应该选吉隆坡（KL）还是八打灵再也（PJ）？",
+      "a": "吉隆坡（KLCC、满家乐、孟沙南城、武吉加里尔）通常具备更高的公寓流动性与 4.5%–6.2% 毛租金回报，受企业与外派租客带动；八打灵再也（万达镇、白沙罗乌达玛、SS2、阿拉白沙罗）则以永久地契家庭排屋、名校学区与稳健保值见长。"
+    }
+  },
+  {
+    "id": "rpgt-malaysia",
+    "en": {
+      "q": "How much RPGT do I pay when selling a house in Malaysia?",
+      "a": "For Malaysian citizens and permanent residents, Real Property Gains Tax (RPGT) is 30% if sold within 3 years, 20% in Year 4, 15% in Year 5, and 0% from Year 6 onwards. Citizens also receive a once-in-a-lifetime RPGT exemption on one private residential property. Foreigners pay 30% within 5 years and 10% from Year 6 onwards."
+    },
+    "zh": {
+      "q": "在马来西亚卖房需要缴纳多少产业盈利税（RPGT）？",
+      "a": "马来西亚公民与永久居民在 3 年内出售房产的 RPGT 税率为 30%，第 4 年为 20%，第 5 年为 15%，第 6 年起为 0%，且公民享有一生一次私人住宅豁免。外国人前 5 年为 30%，第 6 年起为 10%。"
+    }
+  },
+  {
+    "id": "verify-ren",
+    "en": {
+      "q": "How do I verify a Real Estate Negotiator (REN) in Malaysia before paying booking fees?",
+      "a": "Always verify the agent's REN tag number (e.g., REN 12345) and agency registration (E(1) / VEPM) on the official LPPEH / BOVAEP online search portal, and ensure all earnest deposits are payable only to the registered agency's client account—never to an individual's personal bank account."
+    },
+    "zh": {
+      "q": "在马来西亚支付定金前，如何核实房地产经纪（REN）的身份？",
+      "a": "请务必通过 LPPEH / BOVAEP 官方网站查询经纪的 REN 编号及所属公司注册号（E(1) / VEPM），并确保所有诚意金仅转入注册地产公司的官方客户信托账户，切勿转入个人银行账户。"
+    }
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "reviews": [
+    {
+      "author": "Jason & Rachel Lim",
+      "area": "Bandar Utama, PJ",
+      "rating": 5,
+      "date": "2026-10",
+      "en": "Instead of pushing us to view 15 random units, they mapped our DSR, EPF Account 2, and MOT stamp duty first. We upgraded from our PJ condo to a freehold terrace in Bandar Utama with RM65k cash buffer intact.",
+      "zh": "他们没有盲目带我们看十多间不合适的房子，而是先帮我们算清 DSR、公积金第二户头与 MOT 印花税。最后我们顺利从八打灵公寓换到万达镇永久地契排屋，还保留了 RM65,000 现金缓冲。"
+    },
+    {
+      "author": "Dr. Farah Nabilah",
+      "area": "Mont Kiara, KL",
+      "rating": 5,
+      "date": "2026-09",
+      "en": "Super clear numbers on net rental yield after maintenance fees and quit rent. Closed my Mont Kiara dual-key unit below bank valuation and secured an expatriate tenant within 18 days of key collection.",
+      "zh": "在扣除管理费与地税后的净租金回报算得非常透明。不仅以低于银行估价入手满家乐双钥匙单位，拿钥匙 18 天内就顺利租给外派租客。"
+    },
+    {
+      "author": "Kenneth Chong",
+      "area": "Damansara Utama, PJ",
+      "rating": 5,
+      "date": "2026-08",
+      "en": "Their video tour and targeted Facebook/IG campaign brought 19 qualified buyers in two weeks. Sold our Damansara Utama home RM40k above our initial expectation with smooth loan and lawyer coordination.",
+      "zh": "他们的看房短视频和精准广告在两周内带来 19 组高意向买家。我们在白沙罗乌达玛的房子最终高出预期 RM40,000 成交，全程贷款与律师衔接顺畅。"
+    },
+    {
+      "author": "Evelyn & Marcus Tan",
+      "area": "Bukit Jalil, KL",
+      "rating": 5,
+      "date": "2026-07",
+      "en": "As first-time buyers, we didn't know how first-home stamp duty exemptions and bank DSR rules worked. One 30-minute spreadsheet session saved us from applying to the wrong bank and getting rejected.",
+      "zh": "作为首购族，我们原本完全不懂首购印花税豁免和银行 DSR 规则。一次 30 分钟的数据规划会就帮我们避开了选错银行被拒贷的风险。"
+    }
+  ],
+  "awards": [
+    {
+      "year": "2026",
+      "titleEn": "Top KL & PJ Residential Advisory Group (Platinum)",
+      "titleZh": "吉隆坡与八打灵顶尖住宅顾问团队（白金奖）",
+      "org": "Vanguard Realty Annual Awards"
+    },
+    {
+      "year": "2025",
+      "titleEn": "Top Million-Dollar Producer · Subsale & New Launch",
+      "titleZh": "年度百万业绩顶尖经纪 · 二手与新盘双料奖",
+      "org": "Vanguard Realty Annual Awards"
+    },
+    {
+      "year": "2024",
+      "titleEn": "5.0★ Client Service Excellence Recognition",
+      "titleZh": "5.0★ 卓越客户口碑与服务荣誉奖",
+      "org": "Verified Google Reviews Milestone"
+    }
+  ],
+  "soldPortfolio": [
+    {
+      "project": "BU11 2-Storey Terrace",
+      "city": "PJ",
+      "area": "Bandar Utama, PJ",
+      "type": "Landed",
+      "price": "RM 1.52M",
+      "daysToSell": 24
+    },
+    {
+      "project": "Arcoris Residences",
+      "city": "KL",
+      "area": "Mont Kiara, KL",
+      "type": "Condo",
+      "price": "RM 1.18M",
+      "daysToSell": 19
+    },
+    {
+      "project": "SS2 Corner Link",
+      "city": "PJ",
+      "area": "SS2, PJ",
+      "type": "Landed",
+      "price": "RM 1.74M",
+      "daysToSell": 31
+    },
+    {
+      "project": "The Z Residence",
+      "city": "KL",
+      "area": "Bukit Jalil, KL",
+      "type": "Condo",
+      "price": "RM 615K",
+      "daysToSell": 16
+    },
+    {
+      "project": "South View Serviced Apt",
+      "city": "KL",
+      "area": "Bangsar South, KL",
+      "type": "Condo",
+      "price": "RM 680K",
+      "daysToSell": 22
+    },
+    {
+      "project": "AraTre' Residences",
+      "city": "PJ",
+      "area": "Ara Damansara, PJ",
+      "type": "Condo",
+      "price": "RM 745K",
+      "daysToSell": 27
+    }
+  ]
+}

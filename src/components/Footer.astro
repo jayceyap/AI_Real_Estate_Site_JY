@@ -1,0 +1,105 @@
+---
+import { siteConfig, langUrl, waLink, isTeamMode, getFeatures, type Lang } from '../lib/config';
+import { t } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = t(lang);
+const brand = siteConfig.brand[lang];
+const showJoin = siteConfig.showDemoModeBar || isTeamMode();
+const features = getFeatures();
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t-2 border-[var(--gold)] bg-[var(--navy)] text-white/80 mt-20">
+  <div class="container-site py-16">
+    <div class="grid gap-12 md:grid-cols-12">
+      <!-- Brand & Licensing -->
+      <div class="md:col-span-5 space-y-4">
+        <div>
+          <p class="font-serif-display text-2xl text-white">{brand.name}</p>
+          <p class="text-sm text-[var(--gold-bright)] mt-1">{brand.tagline}</p>
+        </div>
+        <p class="text-sm text-white/70 leading-relaxed max-w-md">
+          <span class="mode-solo-only">{siteConfig.solo.bio[lang]}</span>
+          <span class="mode-team-only">{siteConfig.team.bio[lang]}</span>
+        </p>
+        <div class="pt-3 border-t border-white/15 text-xs text-white/65 space-y-1.5">
+          <p>
+            <strong class="text-white/90">{copy.footer.compliancePrefix}:</strong> {brand.agencyName} ({brand.agencyReg})
+          </p>
+          <p class="mode-solo-only">
+            <strong class="text-[var(--gold-bright)]">LPPEH / BOVAEP:</strong> {siteConfig.solo.name}, {siteConfig.solo.renNumber}
+          </p>
+          <p class="mode-team-only">
+            <strong class="text-[var(--gold-bright)]">LPPEH / BOVAEP:</strong> {siteConfig.team.name} ({siteConfig.team.leadRenNumbers})
+          </p>
+          <p>{brand.officeAddress}</p>
+        </div>
+      </div>
+
+      <!-- Tools & Pages -->
+      <div class="md:col-span-3 space-y-3">
+        <p class="text-xs font-semibold text-[var(--gold-bright)]">
+          {copy.footer.quickTools}
+        </p>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href={langUrl(lang, '/tools/')} class="hover:text-white transition-colors">{lang === 'zh' ? 'DSR 与 MOT 印花税计算器' : 'DSR, MOT Stamp Duty & RPGT'}</a></li>
+          {features.showNewLaunches && <li><a href={langUrl(lang, '/new-launches/')} class="hover:text-white transition-colors">{copy.nav.launches}</a></li>}
+          {features.showListings && <li><a href={langUrl(lang, '/listings/')} class="hover:text-white transition-colors">{copy.nav.listings}</a></li>}
+          {features.showValuationPage && <li><a href={langUrl(lang, '/valuation/')} class="hover:text-white transition-colors">{copy.nav.valuation}</a></li>}
+          {features.showSellingPage && <li><a href={langUrl(lang, '/selling/')} class="hover:text-white transition-colors">{copy.nav.selling}</a></li>}
+          {showJoin && (
+            <li class="mode-team-only"><a href={langUrl(lang, '/join/')} class="hover:text-white transition-colors">{copy.nav.join}</a></li>
+          )}
+        </ul>
+      </div>
+
+      <!-- Focus Areas & Socials -->
+      <div class="md:col-span-4 space-y-3">
+        <p class="text-xs font-semibold text-[var(--gold-bright)]">
+          {copy.footer.areas}
+        </p>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href={langUrl(lang, '/kl/')} class="hover:text-white transition-colors">{lang === 'zh' ? '吉隆坡买房与投资指南' : 'Kuala Lumpur Property Guide'}</a></li>
+          <li><a href={langUrl(lang, '/pj/')} class="hover:text-white transition-colors">{lang === 'zh' ? '八打灵再也买房与换屋指南' : 'Petaling Jaya Property Guide'}</a></li>
+          <li><a href={langUrl(lang, '/about/')} class="hover:text-white transition-colors">{copy.nav.about}</a></li>
+          {features.showResultsPage && (
+            <li><a href={langUrl(lang, '/results/')} class="hover:text-white transition-colors">{copy.nav.results}</a></li>
+          )}
+          <li><a href={langUrl(lang, '/contact/')} class="hover:text-white transition-colors">{copy.nav.contact}</a></li>
+        </ul>
+
+        <div class="pt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-white/75">
+          {siteConfig.contact.socials.instagram && <a href={siteConfig.contact.socials.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--gold-bright)] transition-colors">Instagram</a>}
+          {siteConfig.contact.socials.tiktok && <a href={siteConfig.contact.socials.tiktok} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--gold-bright)] transition-colors">TikTok</a>}
+          {siteConfig.contact.socials.xiaohongshu && <a href={siteConfig.contact.socials.xiaohongshu} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--gold-bright)] transition-colors">小红书</a>}
+          {siteConfig.contact.socials.youtube && <a href={siteConfig.contact.socials.youtube} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--gold-bright)] transition-colors">YouTube</a>}
+          {siteConfig.contact.socials.linkedin && <a href={siteConfig.contact.socials.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--gold-bright)] transition-colors">LinkedIn</a>}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-white/55">
+      <p>{copy.footer.pdpaNote}</p>
+      <p class="shrink-0">© {year} {brand.name}. {copy.footer.rights}</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp Widget -->
+<a
+  href={waLink(copy.cta.waFloatingMsg, 'GENERAL')}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={copy.cta.whatsappUs}
+  class="floating-wa lg:hidden fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-[3px] bg-[#168A47] px-4 py-3 text-sm font-semibold text-white shadow-md hover:bg-[#12733B] transition-colors"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18.01.42-.07.66.5.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.12.07.72-.17 1.4Z" />
+  </svg>
+  <span class="hidden sm:inline">{copy.cta.whatsappUs}</span>
+</a>

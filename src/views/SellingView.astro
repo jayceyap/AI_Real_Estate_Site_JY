@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { langUrl, waLink, type Lang } from '../lib/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+
+const pillars = [
+  {
+    enT: 'Pricing Strategy Backed by Bank Value',
+    enD: 'We benchmark panel bank valuations and active competitor units in your KL/PJ development so your listing attracts serious offers without sitting stale.',
+    zhT: '以银行估价为锚点的科学定价',
+    zhD: '对比同盘在售竞品与银行估价，设定既具吸引力又能守住利润的挂牌策略，避免长期滞销。',
+  },
+  {
+    enT: '9:16 Presenter Home Tour Videos',
+    enD: 'Vertical walkthroughs shot for Instagram Reels, TikTok, and Xiaohongshu—turning passive scrollers into pre-qualified viewings.',
+    zhT: '竖屏实拍短视频带看',
+    zhD: '专为 Instagram Reels、TikTok 与小红书打造的高质感带看视频，精准触达高意向自住与投资买家。',
+  },
+  {
+    enT: 'Targeted Paid Ads + Major Portals',
+    enD: 'Simultaneous syndication on PropertyGuru MY, iProperty, and targeted Meta ads reaching buyers actively searching KL & PJ.',
+    zhT: '全渠道曝光与精准付费投放',
+    zhD: '同步上架 PropertyGuru、iProperty，并配合精准 Meta/TikTok 广告锁定正在找房的 KL/PJ 买家。',
+  },
+  {
+    enT: 'Buyer DSR Pre-Screening Before Viewing',
+    enD: 'No time-wasting viewings. We qualify loan readiness and timeline upfront, then coordinate bankers and conveyancing lawyers to closing.',
+    zhT: '看房前买家贷款资质预审',
+    zhD: '拒绝无效带看，提前核实买家 DSR 贷款能力与资金准备，并全程衔接银行与律师直至交割。',
+  },
+];
+
+const waMsg = isZh
+  ? '你好，我计划出售我在吉隆坡/八打灵的房产，想了解你们的专属营销与定价方案。'
+  : 'Hi, I am considering selling my KL/PJ property and would like to discuss your pricing and video marketing plan.';
+---
+
+<BaseLayout
+  lang={lang}
+  title={isZh ? '委托我们高价高效出售吉隆坡与八打灵房产' : 'Sell Your KL & PJ Property Faster & Higher'}
+  description={isZh ? '结合银行估价定位、短视频营销、精准广告与买家贷款预审的马来西亚卖房全流程服务。' : 'Full-stack home selling marketing in Kuala Lumpur & Petaling Jaya: bank-backed pricing, vertical video tours, paid ads, and DSR-screened buyers.'}
+  currentPath="/selling/"
+  breadcrumbs={[
+    { name: isZh ? '首页' : 'Home', path: isZh ? '/zh/' : '/' },
+    { name: isZh ? '委托卖房' : 'Selling', path: isZh ? '/zh/selling/' : '/selling/' },
+  ]}
+>
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
+    <div class="container-site max-w-4xl">
+      <p class="eyebrow">{isZh ? '业主专属售房方案' : 'SELLING WITH US'}</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">
+        {isZh ? '以银行估价、短视频带看与买家预审，帮您卖出理想好价' : 'Sell your KL or PJ home faster with bank-backed pricing and DSR-screened buyers'}
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-[var(--muted)]">
+        {isZh
+          ? '从银行估价定位、9:16 短视频拍摄、全渠道推广到买家贷款预审与议价，每一步都透明汇报。'
+          : 'From valuation positioning and 9:16 video storytelling to pre-qualified viewings and clean SPA completion, every milestone is tracked transparently.'}
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={waLink(waMsg, 'SELL')} target="_blank" rel="noopener noreferrer" class="btn-gold text-sm">
+          {isZh ? 'WhatsApp 预约售房方案沟通 →' : 'Discuss my selling plan on WhatsApp →'}
+        </a>
+        <a href={langUrl(lang, '/valuation/')} class="btn-navy-outline text-sm">
+          {isZh ? '先查免费估价' : 'Check free valuation first'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="container-site max-w-5xl grid gap-5 md:grid-cols-2">
+      {pillars.map((p, idx) => (
+        <div class="card-editorial p-6 space-y-2.5">
+          <span class="font-display text-xs font-extrabold tracking-widest text-[var(--gold)]">0{idx + 1}</span>
+          <h2 class="text-lg font-bold text-[var(--navy)]">{isZh ? p.zhT : p.enT}</h2>
+          <p class="text-sm text-[var(--muted)] leading-relaxed">{isZh ? p.zhD : p.enD}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

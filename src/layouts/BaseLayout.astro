@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DemoModeBar from '../components/DemoModeBar.astro';
+import { siteConfig, getMode, getResolvedTheme, absoluteUrl, url, type Lang } from '../lib/config';
+import { buildPageSchema } from '../lib/schema';
+
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  currentPath: string; // normalized English-base path like '/', '/tools/', '/kl/'
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqItem[];
+}
+
+const { lang, title, description, currentPath, breadcrumbs = [], faqs = [] } = Astro.props;
+const mode = getMode();
+const brand = siteConfig.brand[lang];
+const fullTitle = title.includes(brand.name) ? title : `${title} | ${brand.name}`;
+
+const enPath = currentPath === '/' ? '/' : currentPath;
+const zhPath = currentPath === '/' ? '/zh/' : `/zh${currentPath}`;
+const canonicalPath = lang === 'zh' ? zhPath : enPath;
+
+const canonicalUrl = absoluteUrl(canonicalPath);
+const enUrl = absoluteUrl(enPath);
+const zhUrl = absoluteUrl(zhPath);
+
+const jsonLd = buildPageSchema({
+  lang,
+  pageTitle: fullTitle,
+  pageDescription: description,
+  canonicalPath,
+  breadcrumbs,
+  faqs,
+});
+
+const theme = getResolvedTheme();
+const themeVars = `--navy:${theme.navy};--royal:${theme.royal};--gold:${theme.gold};--gold-hover:${theme.goldHover};--gold-ink:${theme.goldInk};--gold-bright:${theme.goldBright};--gold-soft:${theme.goldSoft};--gold-border:${theme.goldBorder};`;
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-Hans-MY' : 'en-MY'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Bilingual hreflang tags for Google, Bing/ChatGPT, Brave/Claude & Gemini -->
+    <link rel="alternate" hreflang="en-MY" href={enUrl} />
+    <link rel="alternate" hreflang="zh-Hans-MY" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_MY'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts: Newsreader (editorial serif) + Plus Jakarta Sans + Noto Serif/Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data JSON-LD (@graph) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {/* Optional Google Analytics 4 */}
+    {siteConfig.analytics.ga4MeasurementId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.analytics.ga4MeasurementId}`}></script>
+        <script is:inline define:vars={{ gaId: siteConfig.analytics.ga4MeasurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </>
+    )}
+  </head>
+
+  <body data-mode={mode} data-heading-font={theme.headingFont} style={themeVars} class="min-h-screen flex flex-col bg-white text-[var(--ink)] antialiased">
+    <DemoModeBar lang={lang} />
+    <Header lang={lang} currentPath={currentPath} />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+  </body>
+</html>

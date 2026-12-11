@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0C2240;
+  --royal: #173A68;
+  --gold: #B5882B;
+  --gold-bright: #D9B25F;
+  --gold-ink: #8E6718;
+  --gold-hover: #9C7320;
+  --gold-soft: #F9F5EC;
+  --gold-border: #DFC994;
+  --ink: #1A2433;
+  --muted: #526074;
+  --bg: #FFFFFF;
+  --surface: #F4F6F9;
+  --border: #DCE2EC;
+  --border-strong: #C5CFDF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, .font-serif-display {
+    font-family: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", serif;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+
+  body[data-heading-font="sans"] h1,
+  body[data-heading-font="sans"] h2,
+  body[data-heading-font="sans"] .font-serif-display {
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+    color: var(--navy);
+    letter-spacing: -0.015em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Single quiet hero reveal on initial load */
+@keyframes heroQuietFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroQuietFade 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay {
+  animation: heroQuietFade 620ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+}
+
+.container-site {
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Restrained sentence-case section kicker (not tracked-out ALL CAPS chrome) */
+.kicker {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-ink);
+}
+
+.kicker-dark {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+/* Legacy aliases preserved for compatibility with subpages */
+.eyebrow {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-ink);
+}
+
+.eyebrow-dark {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural rectangular buttons (no generic SaaS pill buttons everywhere) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  background-color: var(--navy);
+  color: #FFFFFF;
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 3px;
+  padding: 0.75rem 1.55rem;
+  border: 1px solid var(--navy);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--royal);
+  border-color: var(--royal);
+}
+
+/* Gold primary button (high-contrast navy ink on brushed gold, or crisp accent on dark navy) */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  background-color: var(--gold);
+  color: #FFFFFF;
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 3px;
+  padding: 0.75rem 1.55rem;
+  border: 1px solid var(--gold);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn-gold:hover {
+  background-color: var(--gold-hover);
+  border-color: var(--gold-hover);
+}
+
+.btn-navy-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  background-color: transparent;
+  color: var(--navy);
+  border: 1px solid var(--border-strong);
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 3px;
+  padding: 0.75rem 1.5rem;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.btn-navy-outline:hover {
+  border-color: var(--navy);
+  background-color: var(--surface);
+}
+
+/* Quiet architectural containers (sharp 4px corners, no bouncy SaaS shadows) */
+.card-editorial,
+.card-static {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 180ms ease;
+}
+
+.card-editorial:hover {
+  border-color: var(--navy);
+}
+
+.card-gold-featured {
+  background-color: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  border-radius: 4px;
+}
+
+/* Clean un-cluttered photo plate */
+.photo-frame {
+  overflow: hidden;
+  background-color: #E8EDF4;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .photo-frame img {
+  transform: scale(1.025);
+}
+
+/* Subtle editorial underline link */
+.link-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+.link-editorial:hover {
+  opacity: 0.75;
+}
+
+/* Horizontal nav scroll hide on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Live Solo/Team preview switching (only active when showDemoModeBar is true) */
+body[data-mode="solo"] .mode-team-only {
+  display: none !important;
+}
+body[data-mode="team"] .mode-solo-only {
+  display: none !important;
+}
+
+@media print {
+  header, footer, .no-print, .floating-wa, .demo-mode-bar {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .print-card {
+    border: 1px solid #CCCCCC !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

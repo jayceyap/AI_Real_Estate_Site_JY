@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, getCrmConfig, type Lang } from '../lib/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+const waNumber = siteConfig.contact.whatsappNumber.replace(/[^0-9]/g, '');
+const crm = getCrmConfig();
+
+const pageTitle = isZh ? '吉隆坡与八打灵免费房产估价查询' : 'Free Home Valuation for KL & Petaling Jaya Properties';
+const pageDesc = isZh
+  ? '输入您的吉隆坡或八打灵房产资料，免费获取银行参考估价、近期真实成交方尺价与净售房收益估算。'
+  : 'Request a free indicative bank valuation, recent JPPH transacted PSF benchmark, and net sale proceeds calculation for your KL or PJ property.';
+---
+
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  currentPath="/valuation/"
+  breadcrumbs={[
+    { name: isZh ? '首页' : 'Home', path: isZh ? '/zh/' : '/' },
+    { name: isZh ? '免费估价' : 'Valuation', path: isZh ? '/zh/valuation/' : '/valuation/' },
+  ]}
+>
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
+    <div class="container-site max-w-4xl">
+      <p class="eyebrow">{isZh ? '免费银行估价与行情查询' : 'FREE HOME VALUATION'}</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">
+        {isZh ? '查清您的吉隆坡 / 八打灵房产今天值多少钱' : 'Find out what your KL or PJ home is worth today'}
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-[var(--muted)]">
+        {isZh
+          ? '我们结合主要银行口头估价（Indicative Bank Value）与近期真实成交记录，24 小时内通过 WhatsApp 回复您，无任何强制委托。'
+          : 'We cross-check indicative bank valuations from major Malaysian banks against recent transacted PSF in your development—delivered via WhatsApp within 24 hours with zero obligation.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="container-site max-w-4xl grid gap-8 md:grid-cols-12">
+      <!-- 3 Steps -->
+      <div class="md:col-span-5 space-y-4">
+        <h2 class="text-xl font-bold">{isZh ? '3 步获取估价报告' : 'How it works'}</h2>
+        {[
+          {
+            n: '01',
+            enT: 'Share basic unit details',
+            enD: 'Project/taman name, built-up or land size, and renovation condition.',
+            zhT: '填写基础单位资料',
+            zhD: '输入公寓或花园名称、面积、房型与装修情况。',
+          },
+          {
+            n: '02',
+            enT: 'Bank value + transacted PSF check',
+            enD: 'We check panel bank indicative values and the last 6 months of actual deals.',
+            zhT: '银行估价 + 近期真实成交对比',
+            zhD: '我们为您核对合作银行参考估价与过去 6 个月同区真实成交价。',
+          },
+          {
+            n: '03',
+            enT: 'Receive your net proceeds summary',
+            enD: 'Includes indicative asking range, RPGT check, and upgrade cash-out estimate.',
+            zhT: '获得一页净收益估算',
+            zhD: '包含建议挂牌区间、RPGT 税务检查与卖后可用现金估算。',
+          },
+        ].map((step) => (
+          <div class="rounded-xl border border-[var(--border)] bg-white p-4 flex gap-3.5">
+            <span class="font-display font-extrabold text-[var(--gold)] text-lg">{step.n}</span>
+            <div>
+              <h3 class="font-display font-bold text-sm text-[var(--navy)]">{isZh ? step.zhT : step.enT}</h3>
+              <p class="text-xs text-[var(--muted)] mt-1">{isZh ? step.zhD : step.enD}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- WhatsApp Valuation Form -->
+      <div class="md:col-span-7 rounded-2xl border border-[var(--border)] bg-white p-6 sm:p-7 shadow-xs">
+        <form id="val-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="v-name" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '您的称呼' : 'Your Name'}</label>
+              <input id="v-name" type="text" required placeholder={isZh ? '例如：陈先生' : 'e.g., Jason Lim'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="v-city" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '所在城市' : 'City'}</label>
+              <select id="v-city" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
+                <option value="Kuala Lumpur">Kuala Lumpur (KL)</option>
+                <option value="Petaling Jaya">Petaling Jaya (PJ)</option>
+                <option value="Other Klang Valley">{isZh ? '其他巴生谷地区' : 'Other Klang Valley'}</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="v-project" class="block text-xs font-semibold text-[var(--navy)] mb-1">
+              {isZh ? '公寓名称 / 花园住宅区 (Taman)' : 'Condo / Development / Taman Name'}
+            </label>
+            <input id="v-project" type="text" required placeholder={isZh ? '例如：Arcoris Mont Kiara 或 SS2 排屋' : 'e.g., Arcoris Mont Kiara or BU11 Terrace'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="v-type" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '房产类型' : 'Property Type'}</label>
+              <select id="v-type" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
+                <option value="Condo / Serviced Residence">{isZh ? '公寓 / 服务式公寓' : 'Condo / Serviced Residence'}</option>
+                <option value="Terrace / Link House">{isZh ? '排屋 (Terrace / Link)' : 'Terrace / Link House'}</option>
+                <option value="Semi-D / Bungalow">{isZh ? '半独立 / 独立洋房' : 'Semi-D / Bungalow'}</option>
+                <option value="Commercial / Shop">{isZh ? '商铺 / 商用产业' : 'Commercial / Shop'}</option>
+              </select>
+            </div>
+            <div>
+              <label for="v-size" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '面积 (sqft) & 房型' : 'Size (sqft) & Rooms'}</label>
+              <input id="v-size" type="text" placeholder={isZh ? '例如：1,150 sqft · 3房' : 'e.g., 1,150 sqft · 3 Bed'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="v-timeline" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '计划时间' : 'Your Timeline'}</label>
+            <select id="v-timeline" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
+              <option value="Within 3 months">{isZh ? '3 个月内考虑出售 / 再融资' : 'Selling / refinancing within 3 months'}</option>
+              <option value="3-6 months">{isZh ? '3–6 个月内规划换屋' : 'Planning upgrade in 3–6 months'}</option>
+              <option value="Just checking market value">{isZh ? '先了解最新市场行情' : 'Just checking current market value'}</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-gold w-full text-sm cursor-pointer">
+            {isZh ? '通过 WhatsApp 发送并获取免费估价 →' : 'Send via WhatsApp for Free Valuation →'}
+          </button>
+
+          <p class="text-[0.72rem] text-[var(--muted)] leading-relaxed">
+            {isZh
+              ? 'PDPA 2010 声明：提交即表示您同意我们通过 WhatsApp 与您联系并提供本次房产估价参考，您的资料绝不外泄给无关第三方。'
+              : 'PDPA 2010 Notice: By submitting, you consent to us contacting you on WhatsApp to deliver your requested indicative valuation. Your details are kept strictly confidential.'}
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ waNumber, isZh, appendRefTags: crm.appendRefTags, tagPrefix: crm.tagPrefix }}>
+    document.getElementById('val-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('v-name').value.trim();
+      const city = document.getElementById('v-city').value;
+      const project = document.getElementById('v-project').value.trim();
+      const type = document.getElementById('v-type').value;
+      const size = document.getElementById('v-size').value.trim() || '-';
+      const timeline = document.getElementById('v-timeline').value;
+
+      const msg = isZh
+        ? `你好，我想申请免费房产估价：\n• 称呼：${name}\n• 区域：${city}\n• 项目/花园：${project}\n• 类型：${type}\n• 面积：${size}\n• 计划：${timeline}`
+        : `Hi, I'd like a free KL/PJ home valuation:\n• Name: ${name}\n• City: ${city}\n• Project/Taman: ${project}\n• Type: ${type}\n• Size: ${size}\n• Timeline: ${timeline}`;
+      const finalMsg = appendRefTags ? `${msg}\n[Ref: ${tagPrefix}-VALUATION]` : msg;
+
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(finalMsg)}`, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</BaseLayout>

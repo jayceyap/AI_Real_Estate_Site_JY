@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, langUrl, url, waLink, getFeatures, type Lang } from '../lib/config';
+
+interface Props {
+  lang: Lang;
+  area: 'kl' | 'pj';
+}
+
+const { lang, area } = Astro.props;
+const isZh = lang === 'zh';
+const isKL = area === 'kl';
+
+const data = isKL
+  ? {
+      en: {
+        title: 'Kuala Lumpur (KL) Property Buying & Investment Guide',
+        desc: 'Data-led Kuala Lumpur real estate guide covering KLCC, Mont Kiara, Bangsar South, Desa ParkCity, and Bukit Jalil—indicative PSF, rental yields, MRT/LRT access, and buyer checklists.',
+        eyebrow: 'KUALA LUMPUR LOCAL GUIDE',
+        directAnswer:
+          'Kuala Lumpur is Malaysia’s primary corporate and expatriate rental market, with residential condo prices typically ranging from RM600 psf in Bukit Jalil and Cheras to RM1,450+ psf in KLCC. Buyers targeting liquidity and 4.5%–6.2% gross rental yield usually prioritize transit-linked hubs along MRT Putrajaya, MRT Kajang, and LRT Kelana Jaya lines.',
+        rows: [
+          { area: 'KLCC / Ampang Hilir', type: 'Luxury Condo / Dual-Key', psf: 'RM 1,050 – 1,550', yield: '4.5% – 5.8%', transit: 'MRT Conlay / LRT KLCC', bestFor: 'Expats, corporate lease, MM2H' },
+          { area: 'Mont Kiara', type: 'Freehold Family Condo', psf: 'RM 780 – 1,050', yield: '4.8% – 5.9%', transit: 'SPRINT / DUKE / MRT Shuttle', bestFor: 'International school families & expats' },
+          { area: 'Bangsar South', type: 'Transit Condo / Suites', psf: 'RM 720 – 950', yield: '5.0% – 6.2%', transit: 'LRT Kerinchi & Universiti', bestFor: 'Young professionals & high rental demand' },
+          { area: 'Desa ParkCity', type: 'Master-Planned Condo / Landed', psf: 'RM 1,050 – 1,400', yield: '4.0% – 4.8%', transit: 'LDP / DUKE 2 / MRT Kepong', bestFor: 'Own-stay upgraders & long-term capital hold' },
+          { area: 'Bukit Jalil', type: 'Freehold Value Condo', psf: 'RM 580 – 780', yield: '4.5% – 5.5%', transit: 'LRT Awan Besar & Muhibbah', bestFor: 'First-time buyers & tech-hub commuters' },
+        ],
+        faqs: [
+          {
+            q: 'What is the minimum property price for foreigners buying in Kuala Lumpur?',
+            a: 'In Federal Territory of Kuala Lumpur, the standard foreign buyer minimum threshold is RM1,000,000 for residential properties (subject to state consent and current MM2H rules).',
+          },
+          {
+            q: 'Which Kuala Lumpur areas deliver the strongest condo rental demand?',
+            a: 'Bangsar South, KLCC, Mont Kiara, and transit-linked pockets of Cheras and Bukit Jalil consistently record the fastest tenant absorption thanks to office hubs, international schools, and direct LRT/MRT links.',
+          },
+        ],
+      },
+      zh: {
+        title: '吉隆坡 (KL) 买房与投资实战指南',
+        desc: '涵盖 KLCC、满家乐、孟沙南城、帝沙城市园与武吉加里尔的吉隆坡房产指南：参考方尺价、毛租金回报、MRT/LRT 线路与买房避坑清单。',
+        eyebrow: '吉隆坡深度区域指南',
+        directAnswer:
+          '吉隆坡（KL）是马来西亚核心企业与外派租客市场，公寓参考价从武吉加里尔与蕉赖的约 RM600/方尺到 KLCC 核心区的 RM1,450+/方尺不等。重视流动性与 4.5%–6.2% 毛租金回报的买家，通常会优先筛选紧邻 MRT 布城线、加影线或 LRT 格拉那再也线的优质盘。',
+        rows: [
+          { area: 'KLCC / 安邦希里尔', type: '市中心名宅 / 双钥匙', psf: 'RM 1,050 – 1,550', yield: '4.5% – 5.8%', transit: 'MRT Conlay / LRT KLCC', bestFor: '外派高管、企业长租、MM2H' },
+          { area: '满家乐 Mont Kiara', type: '永久地契家庭公寓', psf: 'RM 780 – 1,050', yield: '4.8% – 5.9%', transit: 'SPRINT / DUKE / 捷运接驳', bestFor: '国际学校家庭与稳定外派租赁' },
+          { area: '孟沙南城 Bangsar South', type: '捷运公寓 / 精品套房', psf: 'RM 720 – 950', yield: '5.0% – 6.2%', transit: 'LRT Kerinchi 与 Universiti', bestFor: '白领通勤与高出租率投资' },
+          { area: '帝沙城市园 Desa ParkCity', type: '规划城镇公寓 / 有地', psf: 'RM 1,050 – 1,400', yield: '4.0% – 4.8%', transit: 'LDP / DUKE 2 / MRT 甲洞', bestFor: '高端自住改善与长期抗跌保值' },
+          { area: '武吉加里尔 Bukit Jalil', type: '高性价比永久地契公寓', psf: 'RM 580 – 780', yield: '4.5% – 5.5%', transit: 'LRT Awan Besar / Muhibbah', bestFor: '首购族与科技园年轻家庭' },
+        ],
+        faqs: [
+          {
+            q: '外国人在吉隆坡买房的最低门槛是多少？',
+            a: '在吉隆坡联邦直辖区，外国人购买住宅房产的常规最低门槛为 RM1,000,000（具体须符合州同意书与最新 MM2H 政策）。',
+          },
+          {
+            q: '吉隆坡哪些区域公寓出租最快？',
+            a: '孟沙南城、KLCC、满家乐以及武吉加里尔/蕉赖的轻快铁/捷运直连社区，因汇聚办公楼、国际学校与轨道交通，租客消化速度长期领先。',
+          },
+        ],
+      },
+    }
+  : {
+      en: {
+        title: 'Petaling Jaya (PJ) Property Buying & Upgrader Guide',
+        desc: 'Data-led Petaling Jaya real estate guide covering Bandar Utama, Damansara Utama, SS2, Ara Damansara, Kelana Jaya, and Tropicana—indicative PSF, landed prices, schools, and MRT/LRT links.',
+        eyebrow: 'PETALING JAYA LOCAL GUIDE',
+        directAnswer:
+          'Petaling Jaya (PJ) is Selangor’s most established family-upgrader market, prized for freehold landed terraces, Chinese and international schools, mature commercial hubs, and direct MRT Kajang, LRT Kelana Jaya, and upcoming LRT3 access. Modern PJ condos average RM580–RM1,050 psf while renovated freehold 2-storey terraces typically start from RM1.2M–RM1.8M.',
+        rows: [
+          { area: 'Bandar Utama (BU)', type: 'Freehold Landed & Condo', psf: 'RM 700 – 1,050', yield: '4.2% – 5.0%', transit: 'MRT Bandar Utama & LRT3', bestFor: 'Family upgraders, 1 Utama & top schools' },
+          { area: 'Damansara Utama (Uptown)', type: 'Prime Landed & Suites', psf: 'RM 780 – 1,050', yield: '4.5% – 5.4%', transit: 'SPRINT / LDP / LRT3 Uptown', bestFor: 'Central PJ convenience & capital preservation' },
+          { area: 'SS2 & Section 14–17', type: 'Mature Freehold Terrace', psf: 'RM 600 – 850', yield: '4.0% – 4.8%', transit: 'LRT Taman Bahagia / Asia Jaya', bestFor: 'Multi-generational own-stay buyers' },
+          { area: 'Ara Damansara', type: 'Transit Freehold Condo', psf: 'RM 620 – 820', yield: '4.8% – 5.6%', transit: 'LRT Ara Damansara / Lembah Subang', bestFor: 'First-time buyers & KL/Subang commuters' },
+          { area: 'Tropicana / Kelana Jaya', type: 'Golf-View & Family Condo', psf: 'RM 600 – 840', yield: '4.5% – 5.3%', transit: 'MRT Surian / LRT Kelana Jaya', bestFor: 'Spacious 3–4 bed layouts & lifestyle parks' },
+        ],
+        faqs: [
+          {
+            q: 'Why do Klang Valley upgraders prefer Petaling Jaya for landed homes?',
+            a: 'Petaling Jaya offers rare central-Klang-Valley freehold terraces within 15–25 minutes of KL City, backed by mature food hubs, established hospitals, top schools, and strong owner-occupier resale resilience.',
+          },
+          {
+            q: 'What is the foreign buyer minimum price in Petaling Jaya (Selangor)?',
+            a: 'Petaling Jaya falls under Selangor Zone 1, where the standard minimum purchase price for foreign buyers is RM2,000,000 (and strata-only restrictions apply under Selangor state rules unless exempted under specific categories).',
+          },
+        ],
+      },
+      zh: {
+        title: '八打灵再也 (PJ) 买房、换屋与有地住宅指南',
+        desc: '涵盖万达镇、白沙罗乌达玛、SS2、阿拉白沙罗、格拉那再也与丽阳镇的八打灵房产指南：方尺价、排屋行情、名校与 MRT/LRT 交通对比。',
+        eyebrow: '八打灵再也深度区域指南',
+        directAnswer:
+          '八打灵再也（PJ）是雪兰莪最成熟的家庭换屋市场，以永久地契双层排屋、优质华小与国际学校、成熟商圈及 MRT 加影线 / LRT 格拉那再也线 / LRT3 交通闻名。现代公寓均价约 RM580–RM1,050/方尺，翻新永久地契双层排屋多介于 RM120万–RM180万。',
+        rows: [
+          { area: '万达镇 Bandar Utama', type: '永久地契有地与公寓', psf: 'RM 700 – 1,050', yield: '4.2% – 5.0%', transit: 'MRT 万达镇站与 LRT3', bestFor: '家庭换屋升级、1 Utama 商圈与名校' },
+          { area: '白沙罗乌达玛 Uptown', type: '核心有地与精品公寓', psf: 'RM 780 – 1,050', yield: '4.5% – 5.4%', transit: 'SPRINT / LDP / LRT3 站', bestFor: 'PJ 中心便利度与长期抗跌保值' },
+          { area: 'SS2 与 14–17 区', type: '成熟永久地契排屋', psf: 'RM 600 – 850', yield: '4.0% – 4.8%', transit: 'LRT Taman Bahagia / Asia Jaya', bestFor: '三代同堂自住与老区翻新买家' },
+          { area: '阿拉白沙罗 Ara Damansara', type: '轻快铁永久地契公寓', psf: 'RM 620 – 820', yield: '4.8% – 5.6%', transit: 'LRT Ara Damansara 直连', bestFor: '首购族及往返 KL/梳邦通勤族' },
+          { area: '丽阳镇 / 格拉那再也', type: '高尔夫景与家庭公寓', psf: 'RM 600 – 840', yield: '4.5% – 5.3%', transit: 'MRT Surian / LRT 格拉那再也', bestFor: '实用三至四房家庭格局与公园环境' },
+        ],
+        faqs: [
+          {
+            q: '为什么巴生谷换屋家庭偏爱在八打灵再也（PJ）买有地住宅？',
+            a: '八打灵再也距离吉隆坡市中心仅 15–25 分钟车程，同时具备稀缺的永久地契排屋、成熟餐饮医疗、优质学区及极高的自住比例，二手市场抗跌性极强。',
+          },
+          {
+            q: '外国人在八打灵再也（雪兰莪）买房的最低门槛是多少？',
+            a: '八打灵再也属于雪兰莪州第一区（Zone 1），外国人购房常规最低门槛为 RM2,000,000，且须符合雪兰莪州分层地契（Strata）等相关州属规定。',
+          },
+        ],
+      },
+    };
+
+const content = data[lang];
+const features = getFeatures();
+const cityCode = isKL ? 'KL' : 'PJ';
+const waMsg = isZh
+  ? `你好，我刚阅读了你的${isKL ? '吉隆坡' : '八打灵再也'}房产指南，想获取该区域最新新盘与二手性价比清单。`
+  : `Hi, I read your ${isKL ? 'Kuala Lumpur' : 'Petaling Jaya'} property guide and would like a curated shortlist for my budget.`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={content.title}
+  description={content.desc}
+  currentPath={`/${area}/`}
+  breadcrumbs={[
+    { name: isZh ? '首页' : 'Home', path: isZh ? '/zh/' : '/' },
+    { name: isKL ? (isZh ? '吉隆坡指南' : 'Kuala Lumpur') : (isZh ? '八打灵指南' : 'Petaling Jaya'), path: isZh ? `/zh/${area}/` : `/${area}/` },
+  ]}
+  faqs={content.faqs}
+>
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
+    <div class="container-site max-w-5xl grid gap-8 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <p class="eyebrow">{content.eyebrow}</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">{content.title}</h1>
+
+        <!-- Extractable 40-60 word direct summary for Google AI Overviews, ChatGPT, Claude & Gemini -->
+        <div class="rounded-xl border border-[var(--gold-border)] bg-[var(--gold-soft)] p-5 text-sm sm:text-base text-[var(--ink)] leading-relaxed">
+          {content.directAnswer}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)] pt-1">
+          <span>
+            <strong class="text-[var(--navy)]">{isZh ? '数据整理：' : 'Compiled by:'}</strong>
+            <span class="mode-solo-only"> {siteConfig.solo.name} ({siteConfig.solo.renNumber})</span>
+            <span class="mode-team-only"> {siteConfig.team.name} ({siteConfig.team.leadRenNumbers})</span>
+          </span>
+          <span>·</span>
+          <span>{isZh ? `最后更新：${siteConfig.site.lastUpdated}` : `Last updated: ${siteConfig.site.lastUpdated}`}</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="aspect-[16/11] rounded-2xl overflow-hidden border border-[var(--border)] shadow-md photo-frame">
+          <img
+            src={url(isKL ? '/images/kl-skyline.jpg' : '/images/pj-landed.jpg')}
+            alt={content.title}
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sub-Area Comparison Table (High-Citation Format for AI Search) -->
+  <section class="py-12">
+    <div class="container-site max-w-5xl space-y-10">
+      <div>
+        <h2 class="text-2xl font-extrabold text-[var(--navy)] mb-4">
+          {isZh ? `${isKL ? '吉隆坡' : '八打灵再也'}核心子区域价格与租金对比表` : `${isKL ? 'Kuala Lumpur' : 'Petaling Jaya'} Sub-Area PSF, Yield & Transit Comparison`}
+        </h2>
+        <div class="overflow-x-auto rounded-xl border border-[var(--border)] bg-white shadow-xs">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead class="bg-[var(--navy)] text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3.5">{isZh ? '热门子区域' : 'Sub-Area'}</th>
+                <th class="px-4 py-3.5">{isZh ? '主力产品' : 'Primary Type'}</th>
+                <th class="px-4 py-3.5">{isZh ? '参考方尺价' : 'Indicative PSF'}</th>
+                <th class="px-4 py-3.5">{isZh ? '毛租金回报' : 'Gross Yield'}</th>
+                <th class="px-4 py-3.5">{isZh ? '核心交通' : 'Key Transit'}</th>
+                <th class="px-4 py-3.5">{isZh ? '最适合人群' : 'Best Fit'}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] text-xs sm:text-sm">
+              {content.rows.map((r) => (
+                <tr class="hover:bg-[var(--surface)]/70">
+                  <td class="px-4 py-3.5 font-bold text-[var(--navy)] whitespace-nowrap">{r.area}</td>
+                  <td class="px-4 py-3.5 text-[var(--ink)]">{r.type}</td>
+                  <td class="px-4 py-3.5 font-semibold text-[var(--royal)] whitespace-nowrap">{r.psf}</td>
+                  <td class="px-4 py-3.5 font-semibold text-[var(--gold)] whitespace-nowrap">{r.yield}</td>
+                  <td class="px-4 py-3.5 text-[var(--muted)]">{r.transit}</td>
+                  <td class="px-4 py-3.5 text-[var(--muted)]">{r.bestFor}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Action Band -->
+      <div class="rounded-2xl bg-[var(--navy)] p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <p class="eyebrow-dark">{isZh ? '下一步行动' : 'NEXT STEP'}</p>
+          <h3 class="text-xl font-bold text-white">
+            {isZh ? `筛选 ${cityCode} 最新新盘，或先测算您的贷款额度` : `Filter live ${cityCode} launches or check your DSR budget`}
+          </h3>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href={waLink(waMsg, cityCode)} target="_blank" rel="noopener noreferrer" class="btn-gold text-xs sm:text-sm">
+            {isZh ? `WhatsApp 获取 ${cityCode} 精选清单 →` : `Get ${cityCode} shortlist on WhatsApp →`}
+          </a>
+          {features.showNewLaunches ? (
+            <a href={langUrl(lang, `/new-launches/?city=${cityCode}`)} class="rounded-[3px] border border-white/30 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 inline-flex items-center min-h-[46px]">
+              {isZh ? `浏览 ${cityCode} 新盘` : `View ${cityCode} launches`}
+            </a>
+          ) : features.showListings ? (
+            <a href={langUrl(lang, '/listings/')} class="rounded-[3px] border border-white/30 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 inline-flex items-center min-h-[46px]">
+              {isZh ? `浏览 ${cityCode} 二手房源` : `View ${cityCode} listings`}
+            </a>
+          ) : null}
+        </div>
+      </div>
+
+      <!-- Area FAQs -->
+      <div class="space-y-3">
+        <h2 class="text-2xl font-extrabold text-[var(--navy)]">
+          {isZh ? `${isKL ? '吉隆坡' : '八打灵再也'}买房常见问题` : `${isKL ? 'Kuala Lumpur' : 'Petaling Jaya'} Buyer FAQs`}
+        </h2>
+        {content.faqs.map((f) => (
+          <div class="rounded-xl border border-[var(--border)] bg-white p-5">
+            <h3 class="font-display font-bold text-[var(--navy)] text-base">{f.q}</h3>
+            <p class="mt-2 text-sm text-[var(--muted)] leading-relaxed">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

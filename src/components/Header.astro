@@ -1,0 +1,112 @@
+---
+import { siteConfig, langUrl, waLink, isTeamMode, getFeatures, type Lang } from '../lib/config';
+import { t } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const copy = t(lang);
+const brand = siteConfig.brand[lang];
+const showJoin = siteConfig.showDemoModeBar || isTeamMode();
+const features = getFeatures();
+
+const navLinks = [
+  { href: '/kl/', label: copy.nav.kl, teamOnly: false },
+  { href: '/pj/', label: copy.nav.pj, teamOnly: false },
+  ...(features.showNewLaunches ? [{ href: '/new-launches/', label: copy.nav.launches, teamOnly: false }] : []),
+  ...(features.showListings ? [{ href: '/listings/', label: copy.nav.listings, teamOnly: false }] : []),
+  { href: '/tools/', label: copy.nav.tools, teamOnly: false },
+  ...(features.showValuationPage ? [{ href: '/valuation/', label: copy.nav.valuation, teamOnly: false }] : []),
+  ...(features.showSellingPage ? [{ href: '/selling/', label: copy.nav.selling, teamOnly: false }] : []),
+  ...(features.showResultsPage ? [{ href: '/results/', label: copy.nav.results, teamOnly: false }] : []),
+  { href: '/about/', label: copy.nav.about, teamOnly: false },
+  ...(showJoin ? [{ href: '/join/', label: copy.nav.join, teamOnly: true }] : []),
+];
+
+const otherLang: Lang = lang === 'en' ? 'zh' : 'en';
+const switchHref = langUrl(otherLang, currentPath);
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--border)] bg-white/95 backdrop-blur-sm">
+  <div class="container-site flex items-center justify-between gap-6 py-4">
+    <!-- Refined Architectural Wordmark (no generic icon badge) -->
+    <a href={langUrl(lang, '/')} class="shrink-0 group flex items-baseline gap-2.5">
+      <span class="font-serif-display text-xl font-semibold tracking-tight text-[var(--navy)] group-hover:text-[var(--royal)] transition-colors">
+        {brand.name}
+      </span>
+      <span class="hidden xl:inline-block h-1.5 w-1.5 rounded-full bg-[var(--gold)]"></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-5 text-[0.86rem] font-medium">
+      {navLinks.map((item) => {
+        const active = currentPath === item.href;
+        return (
+          <a
+            href={langUrl(lang, item.href)}
+            class:list={[
+              'transition-colors whitespace-nowrap py-1',
+              item.teamOnly && 'mode-team-only',
+              active
+                ? 'text-[var(--navy)] font-semibold border-b border-[var(--gold)]'
+                : 'text-[var(--muted)] hover:text-[var(--navy)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-3 shrink-0">
+      <a
+        href={switchHref}
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--navy)] transition-colors px-2 py-1"
+        aria-label={lang === 'en' ? 'Switch to Mandarin Chinese' : 'Switch to English'}
+      >
+        <span class={lang === 'en' ? 'text-[var(--navy)] underline decoration-[var(--gold)] underline-offset-4' : ''}>EN</span>
+        <span class="text-[var(--border-strong)]">/</span>
+        <span class={lang === 'zh' ? 'text-[var(--navy)] underline decoration-[var(--gold)] underline-offset-4' : ''}>中文</span>
+      </a>
+
+      <a
+        href={waLink(copy.cta.waHeroMsg, 'ROADMAP')}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden sm:inline-flex items-center justify-center rounded-[3px] bg-[var(--navy)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--royal)] transition-colors"
+      >
+        {copy.cta.whatsappUs}
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Horizontal Navigation -->
+  <nav
+    aria-label="Mobile quick navigation"
+    class="lg:hidden border-t border-[var(--border)] bg-[var(--surface)] px-5 py-2 overflow-x-auto no-scrollbar"
+  >
+    <div class="flex items-center gap-2 w-max">
+      {navLinks.map((item) => {
+        const active = currentPath === item.href;
+        return (
+          <a
+            href={langUrl(lang, item.href)}
+            class:list={[
+              'inline-flex items-center min-h-[38px] rounded-[3px] px-3 py-1 text-xs font-semibold whitespace-nowrap border transition-colors',
+              item.teamOnly && 'mode-team-only',
+              active
+                ? 'bg-[var(--navy)] text-white border-[var(--navy)]'
+                : 'bg-white text-[var(--navy)] border-[var(--border)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </div>
+  </nav>
+</header>

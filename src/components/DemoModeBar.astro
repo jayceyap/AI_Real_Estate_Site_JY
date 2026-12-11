@@ -1,0 +1,77 @@
+---
+import { siteConfig, getMode, type Lang } from '../lib/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const defaultMode = getMode();
+---
+
+{siteConfig.showDemoModeBar && (
+  <div class="demo-mode-bar bg-[#071426] text-white/90 text-xs border-b border-[var(--gold)]/30">
+    <div class="container-site py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+        <span>
+          {lang === 'zh'
+            ? '模板预览模式 · 在 site.config.json 切换 solo / team，上线前关闭此预览条'
+            : 'Template Preview · Choose Solo or Team mode (lock in site.config.json before launch)'}
+        </span>
+      </div>
+      <div class="inline-flex items-center rounded-full bg-white/10 p-0.5 border border-white/15" role="group" aria-label="Preview mode">
+        <button
+          type="button"
+          data-switch-mode="solo"
+          class:list={[
+            'px-3 py-0.5 rounded-full font-semibold transition-colors cursor-pointer',
+            defaultMode === 'solo' ? 'bg-[var(--gold)] text-[var(--navy)]' : 'text-white/80 hover:text-white',
+          ]}
+        >
+          {lang === 'zh' ? '个人版 Solo' : 'Solo REN'}
+        </button>
+        <button
+          type="button"
+          data-switch-mode="team"
+          class:list={[
+            'px-3 py-0.5 rounded-full font-semibold transition-colors cursor-pointer',
+            defaultMode === 'team' ? 'bg-[var(--gold)] text-[var(--navy)]' : 'text-white/80 hover:text-white',
+          ]}
+        >
+          {lang === 'zh' ? '团队版 Team' : 'Agency Team'}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const storageKey = 'my-realty-demo-mode';
+      const applyMode = (mode) => {
+        document.body.setAttribute('data-mode', mode);
+        document.querySelectorAll('[data-switch-mode]').forEach((btn) => {
+          const isActive = btn.getAttribute('data-switch-mode') === mode;
+          btn.classList.toggle('bg-[var(--gold)]', isActive);
+          btn.classList.toggle('text-[var(--navy)]', isActive);
+          btn.classList.toggle('text-white/80', !isActive);
+        });
+      };
+
+      const saved = localStorage.getItem(storageKey);
+      if (saved === 'solo' || saved === 'team') {
+        applyMode(saved);
+      }
+
+      document.querySelectorAll('[data-switch-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-switch-mode');
+          if (next === 'solo' || next === 'team') {
+            localStorage.setItem(storageKey, next);
+            applyMode(next);
+          }
+        });
+      });
+    })();
+  </script>
+)}

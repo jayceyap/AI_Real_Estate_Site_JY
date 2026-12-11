@@ -1,0 +1,215 @@
+{
+  "site": {
+    "url": "https://example.github.io",
+    "basePath": "/",
+    "customDomain": "",
+    "lastUpdated": "2026-12-11"
+  },
+  "mode": "team",
+  "showDemoModeBar": true,
+  "showResultsPage": true,
+  "features": {
+    "showNewLaunches": true,
+    "showListings": true,
+    "showSellingPage": true,
+    "showValuationPage": true,
+    "showResultsPage": true
+  },
+  "stylePreset": "navy-gold-serif",
+  "theme": {
+    "useCustomColors": false,
+    "navy": "#0C2240",
+    "royal": "#173A68",
+    "gold": "#B5882B",
+    "goldHover": "#9C7320",
+    "goldSoft": "#F9F5EC",
+    "goldBorder": "#DFC994",
+    "ink": "#1A2433",
+    "muted": "#526074",
+    "surface": "#F4F6F9",
+    "border": "#DCE2EC"
+  },
+  "brand": {
+    "en": {
+      "name": "Vanguard KL/PJ Realty",
+      "shortName": "VANGUARD",
+      "tagline": "Numbers-Led Real Estate Advisory for Kuala Lumpur & Petaling Jaya",
+      "agencyName": "Vanguard Realty Sdn Bhd",
+      "agencyReg": "E(1) 1800",
+      "officeAddress": "Level 12, Menara Damansara, Damansara Utama, 47400 Petaling Jaya, Selangor"
+    },
+    "zh": {
+      "name": "先锋吉隆坡与八打灵地产",
+      "shortName": "先锋地产",
+      "tagline": "专注吉隆坡与八打灵再也的数据化房产顾问",
+      "agencyName": "Vanguard Realty Sdn Bhd",
+      "agencyReg": "E(1) 1800",
+      "officeAddress": "Level 12, Menara Damansara, Damansara Utama, 47400 Petaling Jaya, Selangor"
+    }
+  },
+  "contact": {
+    "whatsappNumber": "60123456789",
+    "phoneDisplay": "+60 12-345 6789",
+    "email": "hello@vanguardklpj.com",
+    "crm": {
+      "appendRefTags": false,
+      "tagPrefix": "WEB"
+    },
+    "socials": {
+      "instagram": "https://instagram.com/vanguardklpj",
+      "tiktok": "https://tiktok.com/@vanguardklpj",
+      "xiaohongshu": "https://www.xiaohongshu.com/",
+      "youtube": "https://youtube.com/@vanguardklpj",
+      "linkedin": "https://linkedin.com/company/vanguardklpj",
+      "propertyGuru": "https://www.propertyguru.com.my/",
+      "iProperty": "https://www.iproperty.com.my/",
+      "googleReviews": "https://g.page/r/example"
+    }
+  },
+  "locations": {
+    "primary": [
+      {
+        "slug": "kl",
+        "code": "KL",
+        "en": {
+          "name": "Kuala Lumpur",
+          "short": "KL",
+          "subAreas": ["KLCC", "Mont Kiara", "Bangsar", "Desa ParkCity", "Bukit Jalil", "Cheras", "Sri Petaling"],
+          "headline": "High-liquidity city condos, transit hubs & established enclaves",
+          "typicalPsf": "RM 680 – RM 1,450 psf",
+          "avgYield": "4.5% – 6.2% gross"
+        },
+        "zh": {
+          "name": "吉隆坡",
+          "short": "吉隆坡 KL",
+          "subAreas": ["KLCC 双峰塔", "满家乐 Mont Kiara", "孟沙 Bangsar", "帝沙城市园 Desa ParkCity", "武吉加里尔 Bukit Jalil", "蕉赖 Cheras", "大城堡 Sri Petaling"],
+          "headline": "高流动性市中心公寓、捷运枢纽与成熟社区",
+          "typicalPsf": "RM 680 – RM 1,450 / 方尺",
+          "avgYield": "4.5% – 6.2% 毛租金回报"
+        }
+      },
+      {
+        "slug": "pj",
+        "code": "PJ",
+        "en": {
+          "name": "Petaling Jaya",
+          "short": "PJ",
+          "subAreas": ["Damansara Utama", "Bandar Utama", "Ara Damansara", "Kelana Jaya", "Tropicana", "Section 14–17", "SS2"],
+          "headline": "Family-friendly landed homes, top schools & MRT/LRT townships",
+          "typicalPsf": "RM 580 – RM 1,050 psf",
+          "avgYield": "4.2% – 5.5% gross"
+        },
+        "zh": {
+          "name": "八打灵再也",
+          "short": "八打灵 PJ",
+          "subAreas": ["白沙罗乌达玛 Damansara Utama", "万达镇 Bandar Utama", "阿拉白沙罗 Ara Damansara", "格拉那再也 Kelana Jaya", "丽阳镇 Tropicana", "14–17区", "SS2"],
+          "headline": "宜居有地住宅、名校学区与 MRT/LRT 成熟城镇",
+          "typicalPsf": "RM 580 – RM 1,050 / 方尺",
+          "avgYield": "4.2% – 5.5% 毛租金回报"
+        }
+      }
+    ]
+  },
+  "solo": {
+    "name": "Alex Tan",
+    "zhName": "陈伟明 (Alex Tan)",
+    "renNumber": "REN 12345",
+    "role": {
+      "en": "Senior Real Estate Negotiator · KL & PJ Specialist",
+      "zh": "资深认证房地产经纪 · 吉隆坡与八打灵专员"
+    },
+    "heroEyebrow": {
+      "en": "VANGUARD REALTY · ALEX TAN (REN 12345)",
+      "zh": "先锋地产 · 陈伟明 ALEX TAN (REN 12345)"
+    },
+    "heroTitle": {
+      "en": "Buy or sell KL & PJ property with {exact numbers} first",
+      "zh": "吉隆坡与八打灵买房卖房，先算清{每一笔真账}"
+    },
+    "heroSubtitle": {
+      "en": "Before you pay a single booking fee, I map your bank DSR, MOT stamp duty, legal fees, and 5-year loan plan on one clear page.",
+      "zh": "支付任何定金前，我先在一页纸上为您算清银行 DSR、MOT 印花税、律师费与未来 5 年供款规划。"
+    },
+    "bio": {
+      "en": "With over 8 years focusing exclusively on Kuala Lumpur and Petaling Jaya residential transactions, Alex Tan helps first-time buyers, upgraders, and investors avoid costly financing and entry-price mistakes through transparent numbers.",
+      "zh": "专注吉隆坡与八打灵再也住宅市场超过 8 年，陈伟明以透明数据协助首购族、换屋家庭及投资者避开贷款与入场价陷阱，做出稳健的资产配置。"
+    },
+    "stats": [
+      { "value": "8+", "accent": "yrs", "en": "KL & PJ specialist track record", "zh": "深耕吉隆坡与八打灵" },
+      { "value": "140+", "accent": "", "en": "completed sales & leases", "zh": "累计成交买卖与租赁" },
+      { "value": "5.0", "accent": "★", "en": "Google rating (48 reviews)", "zh": "Google 满分好评 (48条)" },
+      { "value": "RM95M", "accent": "+", "en": "personal transaction volume", "zh": "个人累计成交总额" },
+      { "value": "100%", "accent": "", "en": "LPPEH / BOVAEP registered", "zh": "LPPEH 官方认证经纪" }
+    ]
+  },
+  "team": {
+    "name": "Alex Tan Group",
+    "zhName": "陈伟明顾问团队",
+    "leadRenNumbers": "Led by Alex Tan · REN 12345",
+    "role": {
+      "en": "Team Leader · Vanguard KL/PJ Advisory Group",
+      "zh": "团队总监 · 先锋吉隆坡与八打灵顾问团队"
+    },
+    "heroEyebrow": {
+      "en": "VANGUARD REALTY · ALEX TAN ADVISORY GROUP",
+      "zh": "先锋地产 · 陈伟明房产顾问团队"
+    },
+    "heroTitle": {
+      "en": "Buy or sell KL & PJ property with {exact numbers} first",
+      "zh": "吉隆坡与八打灵买房卖房，先算清{每一笔真账}"
+    },
+    "heroSubtitle": {
+      "en": "Before you pay a single booking fee, our KL & PJ team maps your bank DSR, MOT stamp duty, RPGT, and 5-year loan plan on one clear page.",
+      "zh": "支付任何定金前，我们的吉隆坡与八打灵团队先在一页纸上为您算清银行 DSR、MOT 印花税、RPGT 与未来 5 年供款规划。"
+    },
+    "bio": {
+      "en": "Led by Alex Tan (REN 12345), Vanguard KL/PJ Advisory brings together 38 full-time negotiators across Kuala Lumpur and Petaling Jaya—combining bank-grade loan analysis, short-form video marketing, and AI-powered buyer matching.",
+      "zh": "由陈伟明 (REN 12345) 领军，先锋顾问团队汇聚 38 位全职吉隆坡与八打灵房产顾问，结合银行级贷款评估、短视频行销与 AI 精准配对。"
+    },
+    "stats": [
+      { "value": "6×", "accent": "", "en": "Top Agency Producer Award", "zh": "蝉联年度顶尖团队奖" },
+      { "value": "420+", "accent": "", "en": "KL & PJ deals closed (3 yrs)", "zh": "近3年吉隆坡/八打灵成交" },
+      { "value": "5.0", "accent": "★", "en": "Google rating (112 reviews)", "zh": "Google 满分好评 (112条)" },
+      { "value": "RM320M", "accent": "+", "en": "team transaction volume", "zh": "团队累计成交总额" },
+      { "value": "38", "accent": "", "en": "full-time REN advisors", "zh": "全职认证房产顾问" }
+    ],
+    "members": [
+      {
+        "name": "Alex Tan",
+        "zhName": "陈伟明",
+        "ren": "REN 12345",
+        "initials": "AT",
+        "focusEn": "KLCC, Mont Kiara & Investment Portfolios",
+        "focusZh": "KLCC、满家乐与投资组合规划"
+      },
+      {
+        "name": "Mei Ling Lim",
+        "zhName": "林美玲",
+        "ren": "REN 23456",
+        "initials": "ML",
+        "focusEn": "Bandar Utama, Damansara Utama & Family Upgraders",
+        "focusZh": "万达镇、白沙罗与家庭换屋升级"
+      },
+      {
+        "name": "Daniel Wong",
+        "zhName": "黄俊杰",
+        "ren": "REN 34567",
+        "initials": "DW",
+        "focusEn": "Bangsar, Ara Damansara & Transit-Oriented Launches",
+        "focusZh": "孟沙、阿拉白沙罗与捷运新盘"
+      },
+      {
+        "name": "Siti Nurhaliza Rahman",
+        "zhName": "Siti Rahman",
+        "ren": "REN 45678",
+        "initials": "SR",
+        "focusEn": "Bukit Jalil, Kelana Jaya & First-Time Homebuyers",
+        "focusZh": "武吉加里尔、格拉那再也与首购族"
+      }
+    ]
+  },
+  "analytics": {
+    "ga4MeasurementId": "",
+    "metaPixelId": ""
+  }
+}

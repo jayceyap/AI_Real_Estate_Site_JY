@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, langUrl, waLink, type Lang } from '../lib/config';
+import reviewsData from '../data/reviews.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+const brand = siteConfig.brand[lang];
+
+const pageTitle = isZh ? `成交实绩、荣誉与客户口碑 — ${brand.name}` : `Results, Sold Portfolio & Client Reviews — ${brand.name}`;
+const pageDesc = isZh
+  ? '查看我们在吉隆坡与八打灵的近期真实成交记录、按公寓与有地分类的成交天数、荣誉奖项及 5.0★ Google 客户评价。'
+  : 'Verified Kuala Lumpur and Petaling Jaya completed transactions, days to close, agency awards, and 5.0-star Google client reviews.';
+---
+
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  currentPath="/results/"
+  breadcrumbs={[
+    { name: isZh ? '首页' : 'Home', path: isZh ? '/zh/' : '/' },
+    { name: isZh ? '成交实绩' : 'Results', path: isZh ? '/zh/results/' : '/results/' },
+  ]}
+>
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
+    <div class="container-site max-w-5xl space-y-4">
+      <p class="eyebrow">{isZh ? '成交实绩与口碑验证' : 'VERIFIED TRACK RECORD'}</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">
+        {isZh ? '吉隆坡与八打灵真实成交记录与客户评价' : 'Completed KL & PJ transactions, awards, and 5.0★ client reviews'}
+      </h1>
+      <p class="text-sm sm:text-base text-[var(--muted)] max-w-2xl">
+        {isZh
+          ? '买房卖房看结果说话。以下整理了我们近期在 KL 与 PJ 的代表成交案例、成交周期及 Google 真实口碑。'
+          : 'Numbers matter more than promises. Review our recent Kuala Lumpur and Petaling Jaya closed deals, selling timelines, and verified Google reviews.'}
+      </p>
+      <p class="text-xs text-[var(--muted)]">
+        {isZh ? `数据更新日期：${siteConfig.site.lastUpdated}` : `Last updated: ${siteConfig.site.lastUpdated}`}
+      </p>
+    </div>
+  </section>
+
+  <!-- KPI Summary Strip -->
+  <section class="border-b border-[var(--border)] bg-white py-10">
+    <div class="container-site max-w-5xl">
+      <div class="mode-solo-only grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+        {siteConfig.solo.stats.map((stat) => (
+          <div>
+            <p class="font-display text-3xl font-extrabold text-[var(--navy)] num-tabular">
+              {stat.value}<span class="text-[var(--gold-ink)]">{stat.accent}</span>
+            </p>
+            <p class="mt-1 text-xs font-medium text-[var(--muted)]">{stat[lang]}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mode-team-only grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+        {siteConfig.team.stats.map((stat) => (
+          <div>
+            <p class="font-display text-3xl font-extrabold text-[var(--navy)] num-tabular">
+              {stat.value}<span class="text-[var(--gold-ink)]">{stat.accent}</span>
+            </p>
+            <p class="mt-1 text-xs font-medium text-[var(--muted)]">{stat[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Sold Portfolio -->
+  <section class="py-14 bg-white">
+    <div class="container-site max-w-5xl space-y-14">
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+          <div>
+            <p class="eyebrow">{isZh ? '成交案例库' : 'SOLD PORTFOLIO'}</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--navy)]">
+              {isZh ? '按区域与物业类型筛选近期成交' : 'Filter completed deals by city or property type'}
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-res-filter="ALL" class="res-pill min-h-[38px] rounded-[3px] px-4 py-1.5 text-xs font-semibold border bg-[var(--navy)] text-white border-[var(--navy)] cursor-pointer">
+              {isZh ? '全部' : 'All'}
+            </button>
+            <button type="button" data-res-filter="KL" class="res-pill min-h-[38px] rounded-[3px] px-4 py-1.5 text-xs font-semibold border bg-white text-[var(--navy)] border-[var(--border)] cursor-pointer">
+              KL
+            </button>
+            <button type="button" data-res-filter="PJ" class="res-pill min-h-[38px] rounded-[3px] px-4 py-1.5 text-xs font-semibold border bg-white text-[var(--navy)] border-[var(--border)] cursor-pointer">
+              PJ
+            </button>
+            <button type="button" data-res-filter="Landed" class="res-pill min-h-[38px] rounded-[3px] px-4 py-1.5 text-xs font-semibold border bg-white text-[var(--navy)] border-[var(--border)] cursor-pointer">
+              {isZh ? '有地排屋' : 'Landed'}
+            </button>
+            <button type="button" data-res-filter="Condo" class="res-pill min-h-[38px] rounded-[3px] px-4 py-1.5 text-xs font-semibold border bg-white text-[var(--navy)] border-[var(--border)] cursor-pointer">
+              {isZh ? '公寓' : 'Condo'}
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[var(--border)] shadow-xs">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead class="bg-[var(--navy)] text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3.5">{isZh ? '项目 / 住宅区' : 'Development / Taman'}</th>
+                <th class="px-4 py-3.5">{isZh ? '区域' : 'Location'}</th>
+                <th class="px-4 py-3.5">{isZh ? '类型' : 'Type'}</th>
+                <th class="px-4 py-3.5">{isZh ? '成交价' : 'Transacted Price'}</th>
+                <th class="px-4 py-3.5">{isZh ? '成交周期' : 'Days to Close'}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] text-xs sm:text-sm num-tabular">
+              {reviewsData.soldPortfolio.map((s) => (
+                <tr data-res-row data-city={s.city} data-type={s.type} class="hover:bg-[var(--surface)]/70">
+                  <td class="px-4 py-3.5 font-bold text-[var(--navy)]">{s.project}</td>
+                  <td class="px-4 py-3.5 text-[var(--muted)]">{s.area}</td>
+                  <td class="px-4 py-3.5">{s.type}</td>
+                  <td class="px-4 py-3.5 font-bold text-[var(--royal)]">{s.price}</td>
+                  <td class="px-4 py-3.5 font-semibold text-[var(--gold-ink)]">{s.daysToSell} {isZh ? '天' : 'days'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Awards Timeline -->
+      <div>
+        <p class="eyebrow">{isZh ? '荣誉与认证' : 'AWARDS & RECOGNITION'}</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--navy)] mb-5">
+          {isZh ? '年度业绩与服务荣誉记录' : 'Annual agency milestones'}
+        </h2>
+        <div class="grid gap-4 md:grid-cols-3">
+          {reviewsData.awards.map((a) => (
+            <div class="card-static p-5 space-y-2">
+              <span class="inline-block rounded-full bg-[var(--gold-soft)] border border-[var(--gold-border)] px-3 py-0.5 font-display text-xs font-extrabold text-[var(--navy)] num-tabular">
+                {a.year}
+              </span>
+              <h3 class="font-display text-base font-bold text-[var(--navy)] leading-snug">
+                {isZh ? a.titleZh : a.titleEn}
+              </h3>
+              <p class="text-xs text-[var(--muted)]">{a.org}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Client Reviews -->
+      <div>
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+          <div>
+            <p class="eyebrow">{isZh ? '5.0★ GOOGLE 评价' : '5.0★ GOOGLE REVIEWS'}</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--navy)]">
+              {isZh ? '听听我们 KL 与 PJ 客户怎么说' : 'What our KL & PJ buyers and sellers say'}
+            </h2>
+          </div>
+          {siteConfig.contact.socials.googleReviews && (
+            <a href={siteConfig.contact.socials.googleReviews} target="_blank" rel="noopener noreferrer" class="link-editorial text-xs font-bold text-[var(--gold-ink)]">
+              {isZh ? '在 Google 查看全部评价 ↗' : 'Read all reviews on Google ↗'}
+            </a>
+          )}
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+          {reviewsData.reviews.map((rev) => (
+            <blockquote class="card-static p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <p class="text-[var(--gold-ink)] text-sm tracking-widest" aria-label="5 out of 5 stars">★★★★★</p>
+                <p class="text-sm text-[var(--ink)] leading-relaxed">“{rev[lang]}”</p>
+              </div>
+              <footer class="text-xs text-[var(--muted)] pt-3 border-t border-[var(--border)] flex items-center justify-between">
+                <strong class="text-[var(--navy)]">{rev.author}</strong>
+                <span>{rev.area} · {rev.date}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+
+      <!-- Closing Conversion CTA -->
+      <div class="rounded-[4px] bg-[var(--navy)] border-t-4 border-[var(--gold)] p-8 sm:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-xl">
+          <p class="eyebrow-dark">{isZh ? '预约免费 30 分钟规划' : 'FREE 30-MINUTE SESSION'}</p>
+          <h2 class="text-2xl font-extrabold text-white">
+            {isZh ? '想规划您的下一次吉隆坡或八打灵买卖？' : 'Ready to map your own KL or PJ move on one page?'}
+          </h2>
+          <p class="text-sm text-white/75">
+            {isZh ? '免费测算银行 DSR、MOT 印花税与卖房净收益，零强制推销。' : 'Get your exact bank DSR, MOT stamp duty, and net sale proceeds with zero obligation.'}
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href={waLink(isZh ? '你好，我刚浏览了你们的成交实绩与评价，想预约 30 分钟免费规划。' : 'Hi, I reviewed your KL/PJ results and would like to book my free 30-min property roadmap.', 'RESULTS')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gold text-sm"
+          >
+            {isZh ? '获取我的 1 页规划 →' : 'Get My 1-Page Roadmap →'}
+          </a>
+          <a href={langUrl(lang, '/valuation/')} class="rounded-full border border-white/30 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 inline-flex items-center min-h-[44px]">
+            {isZh ? '先查免费估价' : 'Check My Home Value'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const pills = document.querySelectorAll('[data-res-filter]');
+      const rows = document.querySelectorAll('[data-res-row]');
+      pills.forEach((p) => {
+        p.addEventListener('click', () => {
+          const val = p.getAttribute('data-res-filter');
+          pills.forEach((b) => {
+            const active = b.getAttribute('data-res-filter') === val;
+            b.classList.toggle('bg-[var(--navy)]', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border-[var(--navy)]', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-[var(--navy)]', !active);
+            b.classList.toggle('border-[var(--border)]', !active);
+          });
+          rows.forEach((r) => {
+            const match = val === 'ALL' || r.getAttribute('data-city') === val || r.getAttribute('data-type') === val;
+            r.classList.toggle('hidden', !match);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
