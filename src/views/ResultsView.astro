@@ -27,19 +27,18 @@ const pageDesc = isZh
     { name: isZh ? '成交实绩' : 'Results', path: isZh ? '/zh/results/' : '/results/' },
   ]}
 >
-  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
-    <div class="container-site max-w-5xl space-y-4">
-      <p class="eyebrow">{isZh ? '成交实绩与口碑验证' : 'VERIFIED TRACK RECORD'}</p>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">
-        {isZh ? '吉隆坡与八打灵真实成交记录与客户评价' : 'Completed KL & PJ transactions, awards, and 5.0★ client reviews'}
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-14">
+    <div class="container-site max-w-5xl space-y-3">
+      <h1 class="text-4xl sm:text-[2.75rem] leading-tight text-[var(--navy)]">
+        {isZh ? '吉隆坡与八打灵真实成交记录与客户评价' : 'Completed KL and PJ transactions, milestones, and client reviews'}
       </h1>
-      <p class="text-sm sm:text-base text-[var(--muted)] max-w-2xl">
+      <p class="text-sm sm:text-base text-[var(--muted)] max-w-[64ch]">
         {isZh
           ? '买房卖房看结果说话。以下整理了我们近期在 KL 与 PJ 的代表成交案例、成交周期及 Google 真实口碑。'
-          : 'Numbers matter more than promises. Review our recent Kuala Lumpur and Petaling Jaya closed deals, selling timelines, and verified Google reviews.'}
+          : 'Numbers matter more than promises. Review recent Kuala Lumpur and Petaling Jaya closed deals, selling timelines, and verified Google reviews.'}
       </p>
       <p class="text-xs text-[var(--muted)]">
-        {isZh ? `数据更新日期：${siteConfig.site.lastUpdated}` : `Last updated: ${siteConfig.site.lastUpdated}`}
+        {isZh ? `数据更新日期 ${siteConfig.site.lastUpdated}` : `Updated ${siteConfig.site.lastUpdated}`}
       </p>
     </div>
   </section>
@@ -76,8 +75,7 @@ const pageDesc = isZh
       <div>
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
           <div>
-            <p class="eyebrow">{isZh ? '成交案例库' : 'SOLD PORTFOLIO'}</p>
-            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--navy)]">
+            <h2 class="text-2xl sm:text-3xl text-[var(--navy)]">
               {isZh ? '按区域与物业类型筛选近期成交' : 'Filter completed deals by city or property type'}
             </h2>
           </div>
@@ -101,7 +99,7 @@ const pageDesc = isZh
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-[var(--border)] shadow-xs">
+        <div class="overflow-x-auto rounded-[4px] border border-[var(--border)]">
           <table class="w-full text-left text-sm border-collapse">
             <thead class="bg-[var(--navy)] text-white text-xs uppercase tracking-wider">
               <tr>
@@ -129,17 +127,16 @@ const pageDesc = isZh
 
       <!-- Awards Timeline -->
       <div>
-        <p class="eyebrow">{isZh ? '荣誉与认证' : 'AWARDS & RECOGNITION'}</p>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--navy)] mb-5">
+        <h2 class="text-2xl sm:text-3xl text-[var(--navy)] mb-6">
           {isZh ? '年度业绩与服务荣誉记录' : 'Annual agency milestones'}
         </h2>
-        <div class="grid gap-4 md:grid-cols-3">
+        <div class="grid gap-6 md:grid-cols-3 border-t border-[var(--border)] pt-6">
           {reviewsData.awards.map((a) => (
-            <div class="card-static p-5 space-y-2">
-              <span class="inline-block rounded-full bg-[var(--gold-soft)] border border-[var(--gold-border)] px-3 py-0.5 font-display text-xs font-extrabold text-[var(--navy)] num-tabular">
+            <div class="space-y-1.5">
+              <span class="font-serif-display text-xl text-[var(--gold-ink)] num-tabular">
                 {a.year}
               </span>
-              <h3 class="font-display text-base font-bold text-[var(--navy)] leading-snug">
+              <h3 class="text-base font-semibold text-[var(--navy)] leading-snug">
                 {isZh ? a.titleZh : a.titleEn}
               </h3>
               <p class="text-xs text-[var(--muted)]">{a.org}</p>
@@ -150,29 +147,23 @@ const pageDesc = isZh
 
       <!-- Client Reviews -->
       <div>
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
-          <div>
-            <p class="eyebrow">{isZh ? '5.0★ GOOGLE 评价' : '5.0★ GOOGLE REVIEWS'}</p>
-            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--navy)]">
-              {isZh ? '听听我们 KL 与 PJ 客户怎么说' : 'What our KL & PJ buyers and sellers say'}
-            </h2>
-          </div>
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[var(--border)] mb-6">
+          <h2 class="text-2xl sm:text-3xl text-[var(--navy)]">
+            {isZh ? '听听我们 KL 与 PJ 客户怎么说' : 'What our KL and PJ buyers and sellers say'}
+          </h2>
           {siteConfig.contact.socials.googleReviews && (
-            <a href={siteConfig.contact.socials.googleReviews} target="_blank" rel="noopener noreferrer" class="link-editorial text-xs font-bold text-[var(--gold-ink)]">
-              {isZh ? '在 Google 查看全部评价 ↗' : 'Read all reviews on Google ↗'}
+            <a href={siteConfig.contact.socials.googleReviews} target="_blank" rel="noopener noreferrer" class="link-editorial text-xs font-semibold text-[var(--navy)]">
+              {isZh ? '在 Google 查看全部评价' : 'Read all reviews on Google'}
             </a>
           )}
         </div>
-        <div class="grid gap-5 md:grid-cols-2">
+        <div class="grid gap-8 md:grid-cols-2">
           {reviewsData.reviews.map((rev) => (
-            <blockquote class="card-static p-6 flex flex-col justify-between gap-4">
-              <div class="space-y-2.5">
-                <p class="text-[var(--gold-ink)] text-sm tracking-widest" aria-label="5 out of 5 stars">★★★★★</p>
-                <p class="text-sm text-[var(--ink)] leading-relaxed">“{rev[lang]}”</p>
-              </div>
-              <footer class="text-xs text-[var(--muted)] pt-3 border-t border-[var(--border)] flex items-center justify-between">
+            <blockquote class="border-b border-[var(--border)] pb-6 flex flex-col justify-between gap-4">
+              <p class="font-serif-display text-[1.06rem] text-[var(--ink)] leading-relaxed">“{rev[lang]}”</p>
+              <footer class="text-xs text-[var(--muted)] flex items-center justify-between">
                 <strong class="text-[var(--navy)]">{rev.author}</strong>
-                <span>{rev.area} · {rev.date}</span>
+                <span>{rev.area}, {rev.date}</span>
               </footer>
             </blockquote>
           ))}
@@ -180,13 +171,12 @@ const pageDesc = isZh
       </div>
 
       <!-- Closing Conversion CTA -->
-      <div class="rounded-[4px] bg-[var(--navy)] border-t-4 border-[var(--gold)] p-8 sm:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-1.5 max-w-xl">
-          <p class="eyebrow-dark">{isZh ? '预约免费 30 分钟规划' : 'FREE 30-MINUTE SESSION'}</p>
-          <h2 class="text-2xl font-extrabold text-white">
+      <div class="rounded-[4px] surface-navy border border-[var(--gold)]/35 p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <h2 class="text-2xl sm:text-3xl text-white">
             {isZh ? '想规划您的下一次吉隆坡或八打灵买卖？' : 'Ready to map your own KL or PJ move on one page?'}
           </h2>
-          <p class="text-sm text-white/75">
+          <p class="text-sm text-muted-dark">
             {isZh ? '免费测算银行 DSR、MOT 印花税与卖房净收益，零强制推销。' : 'Get your exact bank DSR, MOT stamp duty, and net sale proceeds with zero obligation.'}
           </p>
         </div>
@@ -197,10 +187,10 @@ const pageDesc = isZh
             rel="noopener noreferrer"
             class="btn-gold text-sm"
           >
-            {isZh ? '获取我的 1 页规划 →' : 'Get My 1-Page Roadmap →'}
+            {isZh ? '获取我的 1 页规划' : 'Get my 1-page roadmap'}
           </a>
-          <a href={langUrl(lang, '/valuation/')} class="rounded-full border border-white/30 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 inline-flex items-center min-h-[44px]">
-            {isZh ? '先查免费估价' : 'Check My Home Value'}
+          <a href={langUrl(lang, '/valuation/')} class="btn-ghost-dark text-sm">
+            {isZh ? '先查免费估价' : 'Check my home value'}
           </a>
         </div>
       </div>

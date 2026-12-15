@@ -104,10 +104,13 @@ const themeVars = `--navy:${theme.navy};--royal:${theme.royal};--gold:${theme.go
   </head>
 
   <body data-mode={mode} data-heading-font={theme.headingFont} style={themeVars} class="min-h-screen flex flex-col bg-white text-[var(--ink)] antialiased">
+    <a href="#main-content" class="skip-link">
+      {lang === 'zh' ? '跳至正文内容' : 'Skip to main content'}
+    </a>
     <DemoModeBar lang={lang} />
     <Header lang={lang} currentPath={currentPath} />
 
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 

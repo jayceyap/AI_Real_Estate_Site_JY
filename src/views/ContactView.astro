@@ -60,52 +60,51 @@ const intents = [
     { name: isZh ? '联系咨询' : 'Contact', path: isZh ? '/zh/contact/' : '/contact/' },
   ]}
 >
-  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
-    <div class="container-site max-w-4xl">
-      <p class="eyebrow">{isZh ? '联系咨询' : 'GET IN TOUCH'}</p>
-      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-14">
+    <div class="container-site max-w-4xl space-y-3">
+      <h1 class="text-4xl sm:text-[2.75rem] leading-tight text-[var(--navy)]">
         {isZh ? '选择您的需求，一键开启 WhatsApp 对话' : 'Pick your topic and start a direct WhatsApp chat'}
       </h1>
-      <p class="mt-2 text-sm sm:text-base text-[var(--muted)]">
+      <p class="text-sm sm:text-base text-[var(--muted)] max-w-[62ch]">
         {isZh
-          ? '我们偏好高效透明的沟通——没有冗长表格，直接与持牌吉隆坡/八打灵顾问对话。'
-          : 'No slow contact forms—choose what you need below and message our KL & PJ advisor directly on WhatsApp.'}
+          ? '我们偏好高效透明的沟通，没有冗长表格，直接与持牌吉隆坡或八打灵顾问对话。'
+          : 'Skip slow contact forms. Choose what you need below and message our licensed KL and PJ advisor directly on WhatsApp.'}
       </p>
     </div>
   </section>
 
-  <section class="py-12">
-    <div class="container-site max-w-4xl space-y-10">
-      <div class="grid gap-4 sm:grid-cols-2">
+  <section class="py-14">
+    <div class="container-site max-w-4xl space-y-12">
+      <div class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
         {intents.map((i) => (
           <a
             href={waLink(isZh ? i.zhMsg : i.enMsg, i.ref)}
             target="_blank"
             rel="noopener noreferrer"
-            class="card-editorial p-6 flex flex-col justify-between gap-4 group"
+            class="group py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3"
           >
             <div>
-              <h2 class="font-display text-lg font-bold text-[var(--navy)] group-hover:text-[var(--gold)] transition-colors">
+              <h2 class="text-xl text-[var(--navy)] group-hover:text-[var(--royal)] transition-colors">
                 {isZh ? i.zhT : i.enT}
               </h2>
               <p class="mt-1.5 text-sm text-[var(--muted)]">{isZh ? i.zhD : i.enD}</p>
             </div>
-            <span class="text-xs font-bold text-[var(--gold)]">
-              {isZh ? 'WhatsApp 立即咨询 →' : 'Chat on WhatsApp →'}
+            <span class="link-editorial text-sm font-semibold text-[var(--gold-ink)] shrink-0">
+              {isZh ? 'WhatsApp 咨询' : 'Chat on WhatsApp'}
             </span>
           </a>
         ))}
       </div>
 
       <!-- Direct Office & Compliance Box -->
-      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 grid sm:grid-cols-2 gap-5 text-sm">
+      <div class="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-6 grid sm:grid-cols-2 gap-6 text-sm">
         <div class="space-y-1.5">
-          <p class="eyebrow">{isZh ? '直接联系方式' : 'DIRECT DETAILS'}</p>
+          <p class="font-semibold text-[var(--navy)]">{isZh ? '直接联系方式' : 'Direct contact'}</p>
           <p><strong>WhatsApp / Call:</strong> <a href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, '')}`} class="text-[var(--royal)] hover:underline">{siteConfig.contact.phoneDisplay}</a></p>
           <p><strong>Email:</strong> <a href={`mailto:${siteConfig.contact.email}`} class="text-[var(--royal)] hover:underline">{siteConfig.contact.email}</a></p>
         </div>
         <div class="space-y-1.5">
-          <p class="eyebrow">{isZh ? '办公地点与注册信息' : 'OFFICE & LICENSING'}</p>
+          <p class="font-semibold text-[var(--navy)]">{isZh ? '办公地点与注册信息' : 'Office and licensing'}</p>
           <p class="text-[var(--ink)]">{brand.agencyName} ({brand.agencyReg})</p>
           <p class="text-xs text-[var(--muted)]">{brand.officeAddress}</p>
         </div>

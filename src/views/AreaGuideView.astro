@@ -132,30 +132,28 @@ const waMsg = isZh
   ]}
   faqs={content.faqs}
 >
-  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
-    <div class="container-site max-w-5xl grid gap-8 lg:grid-cols-12 items-center">
-      <div class="lg:col-span-7 space-y-4">
-        <p class="eyebrow">{content.eyebrow}</p>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">{content.title}</h1>
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-14">
+    <div class="container-site max-w-5xl grid gap-10 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <h1 class="text-4xl sm:text-[2.6rem] leading-tight text-[var(--navy)]">{content.title}</h1>
 
         <!-- Extractable 40-60 word direct summary for Google AI Overviews, ChatGPT, Claude & Gemini -->
-        <div class="rounded-xl border border-[var(--gold-border)] bg-[var(--gold-soft)] p-5 text-sm sm:text-base text-[var(--ink)] leading-relaxed">
+        <div class="rounded-[4px] border border-[var(--gold-border)] bg-[var(--gold-soft)] p-5 text-sm sm:text-base text-[var(--ink)] leading-relaxed">
           {content.directAnswer}
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)] pt-1">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--muted)]">
           <span>
-            <strong class="text-[var(--navy)]">{isZh ? '数据整理：' : 'Compiled by:'}</strong>
-            <span class="mode-solo-only"> {siteConfig.solo.name} ({siteConfig.solo.renNumber})</span>
-            <span class="mode-team-only"> {siteConfig.team.name} ({siteConfig.team.leadRenNumbers})</span>
+            <strong class="text-[var(--navy)]">{isZh ? '数据整理：' : 'Compiled by '}</strong>
+            <span class="mode-solo-only">{siteConfig.solo.name} ({siteConfig.solo.renNumber})</span>
+            <span class="mode-team-only">{siteConfig.team.name} ({siteConfig.team.leadRenNumbers})</span>
           </span>
-          <span>·</span>
-          <span>{isZh ? `最后更新：${siteConfig.site.lastUpdated}` : `Last updated: ${siteConfig.site.lastUpdated}`}</span>
+          <span>{isZh ? `更新于 ${siteConfig.site.lastUpdated}` : `Updated ${siteConfig.site.lastUpdated}`}</span>
         </div>
       </div>
 
       <div class="lg:col-span-5">
-        <div class="aspect-[16/11] rounded-2xl overflow-hidden border border-[var(--border)] shadow-md photo-frame">
+        <div class="aspect-[16/11] rounded-[4px] overflow-hidden border border-[var(--border)] photo-frame">
           <img
             src={url(isKL ? '/images/kl-skyline.jpg' : '/images/pj-landed.jpg')}
             alt={content.title}
@@ -173,7 +171,7 @@ const waMsg = isZh
         <h2 class="text-2xl font-extrabold text-[var(--navy)] mb-4">
           {isZh ? `${isKL ? '吉隆坡' : '八打灵再也'}核心子区域价格与租金对比表` : `${isKL ? 'Kuala Lumpur' : 'Petaling Jaya'} Sub-Area PSF, Yield & Transit Comparison`}
         </h2>
-        <div class="overflow-x-auto rounded-xl border border-[var(--border)] bg-white shadow-xs">
+        <div class="overflow-x-auto rounded-[4px] border border-[var(--border)] bg-white">
           <table class="w-full text-left text-sm border-collapse">
             <thead class="bg-[var(--navy)] text-white text-xs uppercase tracking-wider">
               <tr>
@@ -202,23 +200,22 @@ const waMsg = isZh
       </div>
 
       <!-- Quick Action Band -->
-      <div class="rounded-2xl bg-[var(--navy)] p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div class="rounded-[4px] surface-navy border border-[var(--gold)]/35 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-1.5">
-          <p class="eyebrow-dark">{isZh ? '下一步行动' : 'NEXT STEP'}</p>
-          <h3 class="text-xl font-bold text-white">
-            {isZh ? `筛选 ${cityCode} 最新新盘，或先测算您的贷款额度` : `Filter live ${cityCode} launches or check your DSR budget`}
+          <h3 class="font-serif-display text-2xl text-white">
+            {isZh ? `筛选 ${cityCode} 最新新盘，或先测算您的贷款额度` : `Filter live ${cityCode} options or check your DSR budget`}
           </h3>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
           <a href={waLink(waMsg, cityCode)} target="_blank" rel="noopener noreferrer" class="btn-gold text-xs sm:text-sm">
-            {isZh ? `WhatsApp 获取 ${cityCode} 精选清单 →` : `Get ${cityCode} shortlist on WhatsApp →`}
+            {isZh ? `WhatsApp 获取 ${cityCode} 精选清单` : `Get ${cityCode} shortlist on WhatsApp`}
           </a>
           {features.showNewLaunches ? (
-            <a href={langUrl(lang, `/new-launches/?city=${cityCode}`)} class="rounded-[3px] border border-white/30 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 inline-flex items-center min-h-[46px]">
+            <a href={langUrl(lang, `/new-launches/?city=${cityCode}`)} class="btn-ghost-dark text-xs sm:text-sm">
               {isZh ? `浏览 ${cityCode} 新盘` : `View ${cityCode} launches`}
             </a>
           ) : features.showListings ? (
-            <a href={langUrl(lang, '/listings/')} class="rounded-[3px] border border-white/30 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 inline-flex items-center min-h-[46px]">
+            <a href={langUrl(lang, '/listings/')} class="btn-ghost-dark text-xs sm:text-sm">
               {isZh ? `浏览 ${cityCode} 二手房源` : `View ${cityCode} listings`}
             </a>
           ) : null}
@@ -226,16 +223,18 @@ const waMsg = isZh
       </div>
 
       <!-- Area FAQs -->
-      <div class="space-y-3">
-        <h2 class="text-2xl font-extrabold text-[var(--navy)]">
-          {isZh ? `${isKL ? '吉隆坡' : '八打灵再也'}买房常见问题` : `${isKL ? 'Kuala Lumpur' : 'Petaling Jaya'} Buyer FAQs`}
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl text-[var(--navy)]">
+          {isZh ? `${isKL ? '吉隆坡' : '八打灵再也'}买房常见问题` : `${isKL ? 'Kuala Lumpur' : 'Petaling Jaya'} buyer questions`}
         </h2>
-        {content.faqs.map((f) => (
-          <div class="rounded-xl border border-[var(--border)] bg-white p-5">
-            <h3 class="font-display font-bold text-[var(--navy)] text-base">{f.q}</h3>
-            <p class="mt-2 text-sm text-[var(--muted)] leading-relaxed">{f.a}</p>
-          </div>
-        ))}
+        <div class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+          {content.faqs.map((f) => (
+            <div class="py-5">
+              <h3 class="font-semibold text-[var(--navy)] text-base">{f.q}</h3>
+              <p class="mt-2 text-sm text-[var(--muted)] leading-relaxed max-w-[68ch]">{f.a}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>

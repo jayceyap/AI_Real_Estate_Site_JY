@@ -14,7 +14,7 @@ const features = getFeatures();
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t-2 border-[var(--gold)] bg-[var(--navy)] text-white/80 mt-20">
+<footer class="border-t border-[var(--gold)]/45 surface-navy mt-20">
   <div class="container-site py-16">
     <div class="grid gap-12 md:grid-cols-12">
       <!-- Brand & Licensing -->
@@ -23,13 +23,13 @@ const year = new Date().getFullYear();
           <p class="font-serif-display text-2xl text-white">{brand.name}</p>
           <p class="text-sm text-[var(--gold-bright)] mt-1">{brand.tagline}</p>
         </div>
-        <p class="text-sm text-white/70 leading-relaxed max-w-md">
+        <p class="text-sm text-muted-dark leading-relaxed max-w-md">
           <span class="mode-solo-only">{siteConfig.solo.bio[lang]}</span>
           <span class="mode-team-only">{siteConfig.team.bio[lang]}</span>
         </p>
-        <div class="pt-3 border-t border-white/15 text-xs text-white/65 space-y-1.5">
+        <div class="pt-3 border-t border-white/15 text-xs text-muted-dark space-y-1.5">
           <p>
-            <strong class="text-white/90">{copy.footer.compliancePrefix}:</strong> {brand.agencyName} ({brand.agencyReg})
+            <strong class="text-white">{copy.footer.compliancePrefix}:</strong> {brand.agencyName} ({brand.agencyReg})
           </p>
           <p class="mode-solo-only">
             <strong class="text-[var(--gold-bright)]">LPPEH / BOVAEP:</strong> {siteConfig.solo.name}, {siteConfig.solo.renNumber}

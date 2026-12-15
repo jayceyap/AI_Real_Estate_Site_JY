@@ -29,16 +29,15 @@ const pageDesc = isZh
   ]}
 >
   <!-- Dark Navy & Gold Recruitment Hero -->
-  <section class="bg-gradient-to-b from-[#0B1F3A] to-[#132E55] text-white py-16 border-b border-[var(--gold)]/30">
-    <div class="container-site max-w-4xl space-y-5">
-      <p class="eyebrow-dark">{isZh ? '团队版专属 · 房产经纪招募' : 'FOR ASPIRING & EXPERIENCED RENs'}</p>
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
-        {isZh ? '用 AI 与系统化打法，在吉隆坡与八打灵建立真正可持续的房产事业' : 'Build a real, system-driven real estate business in KL & PJ'}
+  <section class="surface-navy py-16 border-b border-[var(--gold)]/30">
+    <div class="container-site max-w-4xl space-y-4">
+      <h1 class="text-4xl sm:text-5xl text-white leading-tight">
+        {isZh ? '用 AI 与系统化打法，在吉隆坡与八打灵建立真正可持续的房产事业' : 'Build a real, system-driven real estate business in KL and PJ'}
       </h1>
-      <p class="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
+      <p class="text-sm sm:text-base text-muted-dark leading-relaxed max-w-[64ch]">
         {isZh
           ? '不再单打独斗发冷传单。加入我们即享 AI 个人网站模板、短视频脚本库、精准广告获客训练、每周银行与新盘实战课，以及全程 NCC / REN 持牌辅导。'
-          : 'Stop relying on cold flyers and guesswork. We equip our negotiators with AI-ready personal websites, short-form video playbooks, Meta/TikTok lead systems, weekly KL/PJ project clinics, and full NCC/REN onboarding.'}
+          : 'We equip our negotiators with AI-ready personal websites, short-form video playbooks, Meta and TikTok lead systems, weekly KL/PJ project clinics, and full NCC/REN onboarding.'}
       </p>
     </div>
   </section>
@@ -47,13 +46,10 @@ const pageDesc = isZh
   <section class="py-14 bg-[var(--surface)]">
     <div class="container-site max-w-5xl grid gap-8 lg:grid-cols-2">
       <!-- 1. Malaysia Income Goal Reverse-Engineer Calculator -->
-      <div class="rounded-2xl border border-[var(--border)] bg-white p-6 sm:p-7 space-y-5 shadow-xs">
-        <div>
-          <p class="eyebrow">{isZh ? '收入反推工具' : 'COMMISSION REVERSE-ENGINEER'}</p>
-          <h2 class="mt-1 text-2xl font-extrabold text-[var(--navy)]">
-            {isZh ? '你的年度佣金目标，需要多少成交？' : 'Map your annual RM income goal to weekly activity'}
-          </h2>
-        </div>
+      <div class="rounded-[4px] border border-[var(--border)] bg-white p-6 sm:p-8 space-y-5">
+        <h2 class="text-2xl text-[var(--navy)]">
+          {isZh ? '你的年度佣金目标，需要多少成交？' : 'Map your annual RM income goal to weekly activity'}
+        </h2>
 
         <div class="space-y-3.5 text-sm">
           <div>
@@ -78,34 +74,31 @@ const pageDesc = isZh
           </div>
         </div>
 
-        <div class="rounded-xl bg-[var(--navy)] text-white p-5 grid grid-cols-3 gap-3 text-center">
+        <div class="rounded-[4px] surface-navy p-5 grid grid-cols-3 gap-3 text-center num-tabular">
           <div>
-            <p class="text-[0.68rem] uppercase text-white/65">{isZh ? '每年需成交' : 'Deals / Year'}</p>
-            <p id="j-out-deals" class="font-display text-2xl font-extrabold text-[var(--gold)] mt-1">12</p>
+            <p class="text-xs text-muted-dark">{isZh ? '每年需成交' : 'Deals / year'}</p>
+            <p id="j-out-deals" class="font-serif-display text-2xl text-[var(--gold-bright)] mt-1">12</p>
           </div>
           <div>
-            <p class="text-[0.68rem] uppercase text-white/65">{isZh ? '每月成交' : 'Deals / Mo'}</p>
-            <p id="j-out-mo" class="font-display text-2xl font-extrabold text-white mt-1">1.0</p>
+            <p class="text-xs text-muted-dark">{isZh ? '每月成交' : 'Deals / mo'}</p>
+            <p id="j-out-mo" class="font-serif-display text-2xl text-white mt-1">1.0</p>
           </div>
           <div>
-            <p class="text-[0.68rem] uppercase text-white/65">{isZh ? '每周约看数' : 'Viewings / Wk'}</p>
-            <p id="j-out-view" class="font-display text-2xl font-extrabold text-white mt-1">2–3</p>
+            <p class="text-xs text-muted-dark">{isZh ? '每周约看数' : 'Viewings / wk'}</p>
+            <p id="j-out-view" class="font-serif-display text-2xl text-white mt-1">2–3</p>
           </div>
         </div>
 
         <a id="j-calc-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold w-full text-xs sm:text-sm">
-          {isZh ? 'WhatsApp 聊聊如何达成这个目标 →' : 'Walk through this target with our leaders →'}
+          {isZh ? 'WhatsApp 聊聊如何达成这个目标' : 'Walk through this target with our leaders'}
         </a>
       </div>
 
       <!-- 2. 1-Minute REN Readiness Quiz -->
-      <div class="rounded-2xl border border-[var(--border)] bg-white p-6 sm:p-7 space-y-5 shadow-xs">
-        <div>
-          <p class="eyebrow">{isZh ? '1 分钟适配测试' : '1-MINUTE FIT CHECK'}</p>
-          <h2 class="mt-1 text-2xl font-extrabold text-[var(--navy)]">
-            {isZh ? '找到最适合你的发展跑道' : 'Find your best-fit track with us'}
-          </h2>
-        </div>
+      <div class="rounded-[4px] border border-[var(--border)] bg-white p-6 sm:p-8 space-y-5">
+        <h2 class="text-2xl text-[var(--navy)]">
+          {isZh ? '找到最适合你的发展跑道' : 'Find your best-fit track with us'}
+        </h2>
 
         <form id="join-quiz" class="space-y-3.5 text-sm">
           <div>
@@ -147,9 +140,16 @@ const pageDesc = isZh
             <input id="q-name" type="text" required placeholder={isZh ? '例如：Kevin' : 'e.g., Kevin'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2" />
           </div>
 
-          <button type="submit" class="btn-navy-outline w-full text-xs sm:text-sm cursor-pointer">
-            {isZh ? '通过 WhatsApp 预约 1 对 1 咖啡聊 →' : 'Send answers & book a 1-on-1 coffee chat →'}
+          <button type="submit" class="btn-primary w-full text-xs sm:text-sm cursor-pointer">
+            {isZh ? '通过 WhatsApp 预约 1 对 1 咖啡聊' : 'Send answers and book a 1-on-1 chat'}
           </button>
+
+          <p id="join-confirm" role="status" aria-live="polite" class="hidden rounded-[3px] border border-[var(--gold-border)] bg-[var(--gold-soft)] p-3 text-xs text-[var(--navy)]">
+            {isZh ? '已为您打开 WhatsApp。若未自动跳转，请点击：' : 'WhatsApp opened with your quiz summary. If a new tab did not open, '}
+            <a id="join-fallback" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold">
+              {isZh ? '手动打开 WhatsApp' : 'open WhatsApp manually'}
+            </a>
+          </p>
         </form>
       </div>
     </div>
@@ -191,7 +191,12 @@ const pageDesc = isZh
         const msg = isZh
           ? `你好，我是 ${name}，刚完成了团队 1 分钟测试：\n• 经验：${exp}\n• 模式：${commit}\n• 兴趣：${focus}\n想预约聊聊加入团队！`
           : `Hi, I'm ${name} and completed the 1-minute team fit check:\n• Experience: ${exp}\n• Commitment: ${commit}\n• Focus: ${focus}\nWould love to book a quick coffee chat!`;
-        window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(withRef(msg, 'JOIN-QUIZ'))}`, '_blank', 'noopener,noreferrer');
+        const href = `https://wa.me/${waNumber}?text=${encodeURIComponent(withRef(msg, 'JOIN-QUIZ'))}`;
+        const fallback = document.getElementById('join-fallback');
+        const confirmBox = document.getElementById('join-confirm');
+        if (fallback) fallback.setAttribute('href', href);
+        if (confirmBox) confirmBox.classList.remove('hidden');
+        window.open(href, '_blank', 'noopener,noreferrer');
       });
     })();
   </script>

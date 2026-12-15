@@ -23,52 +23,41 @@ const brand = siteConfig.brand[lang];
     { name: isZh ? '关于与口碑' : 'About & Results', path: isZh ? '/zh/about/' : '/about/' },
   ]}
 >
-  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-14">
     <div class="container-site max-w-4xl space-y-4">
-      <p class="eyebrow">{isZh ? '关于与成交记录' : 'ABOUT & TRACK RECORD'}</p>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">
+      <h1 class="text-4xl sm:text-[2.75rem] leading-tight text-[var(--navy)]">
         <span class="mode-solo-only">
-          {isZh ? `${siteConfig.solo.zhName} · ${siteConfig.solo.renNumber}` : `${siteConfig.solo.name} · ${siteConfig.solo.renNumber}`}
+          {isZh ? `${siteConfig.solo.zhName} (${siteConfig.solo.renNumber})` : `${siteConfig.solo.name}, ${siteConfig.solo.renNumber}`}
         </span>
         <span class="mode-team-only">
-          {isZh ? `${brand.name} · 吉隆坡与八打灵专业团队` : `${brand.name} · Numbers-Led KL & PJ Team`}
+          {isZh ? `${brand.name} — 吉隆坡与八打灵专业团队` : `${brand.name}, Kuala Lumpur & Petaling Jaya`}
         </span>
       </h1>
-      <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+      <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed max-w-[66ch]">
         <span class="mode-solo-only">{siteConfig.solo.bio[lang]}</span>
         <span class="mode-team-only">{siteConfig.team.bio[lang]}</span>
       </p>
-      <div class="flex flex-wrap gap-3 pt-1 text-xs font-semibold text-[var(--navy)]">
-        <span class="rounded-full bg-white border border-[var(--border)] px-3 py-1">
-          {brand.agencyName} ({brand.agencyReg})
-        </span>
-        <span class="mode-solo-only rounded-full bg-[var(--gold-soft)] border border-[var(--gold-border)] px-3 py-1">
-          LPPEH / BOVAEP: {siteConfig.solo.renNumber}
-        </span>
-        <span class="mode-team-only rounded-full bg-[var(--gold-soft)] border border-[var(--gold-border)] px-3 py-1">
-          LPPEH / BOVAEP: {siteConfig.team.leadRenNumbers}
-        </span>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 pt-3 border-t border-[var(--border)] text-xs font-semibold text-[var(--navy)]">
+        <span>{brand.agencyName} ({brand.agencyReg})</span>
+        <span class="mode-solo-only text-[var(--gold-ink)]">LPPEH / BOVAEP: {siteConfig.solo.renNumber}</span>
+        <span class="mode-team-only text-[var(--gold-ink)]">LPPEH / BOVAEP: {siteConfig.team.leadRenNumbers}</span>
       </div>
     </div>
   </section>
 
   <!-- Team Roster (Team Mode Only) -->
   {showTeamRoster && (
-    <section class="mode-team-only py-12 bg-white border-b border-[var(--border)]">
+    <section class="mode-team-only py-14 bg-white border-b border-[var(--border)]">
       <div class="container-site max-w-5xl">
-        <p class="eyebrow">{isZh ? '核心顾问团队' : 'ADVISORY TEAM'}</p>
-        <h2 class="mt-2 text-2xl font-extrabold text-[var(--navy)] mb-6">
-          {isZh ? '认识专注吉隆坡与八打灵的持牌顾问' : 'Meet our KL & PJ registered negotiators'}
+        <h2 class="text-2xl sm:text-3xl text-[var(--navy)] mb-8">
+          {isZh ? '认识专注吉隆坡与八打灵的持牌顾问' : 'Registered KL and PJ negotiators'}
         </h2>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 border-t border-[var(--border)] pt-6">
           {siteConfig.team.members.map((m) => (
-            <div class="card-editorial p-5 text-center space-y-2">
-              <div class="mx-auto h-14 w-14 rounded-full bg-[var(--navy)] text-[var(--gold)] font-display font-extrabold text-lg flex items-center justify-center border border-[var(--gold)]/40">
-                {m.initials}
-              </div>
-              <h3 class="font-display font-bold text-base text-[var(--navy)]">{isZh ? m.zhName : m.name}</h3>
-              <p class="text-xs font-bold text-[var(--gold)]">{m.ren}</p>
-              <p class="text-xs text-[var(--muted)]">{isZh ? m.focusZh : m.focusEn}</p>
+            <div class="space-y-1.5">
+              <p class="text-xs font-semibold text-[var(--gold-ink)]">{m.ren}</p>
+              <h3 class="font-semibold text-base text-[var(--navy)]">{isZh ? m.zhName : m.name}</h3>
+              <p class="text-xs text-[var(--muted)] leading-relaxed">{isZh ? m.focusZh : m.focusEn}</p>
             </div>
           ))}
         </div>
@@ -77,14 +66,13 @@ const brand = siteConfig.brand[lang];
   )}
 
   <!-- Sold Portfolio (Selectable Text Table for Google & AI Trust) -->
-  <section class="py-12 bg-white">
-    <div class="container-site max-w-5xl space-y-12">
+  <section class="py-14 bg-white">
+    <div class="container-site max-w-5xl space-y-14">
       <div>
-        <p class="eyebrow">{isZh ? '近期代表成交记录' : 'RECENT TRACK RECORD'}</p>
-        <h2 class="mt-2 text-2xl font-extrabold text-[var(--navy)] mb-5">
-          {isZh ? '吉隆坡与八打灵精选成交案例' : 'Selected KL & PJ completed transactions'}
+        <h2 class="text-2xl sm:text-3xl text-[var(--navy)] mb-5">
+          {isZh ? '吉隆坡与八打灵精选成交案例' : 'Selected KL and PJ completed transactions'}
         </h2>
-        <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <div class="overflow-x-auto rounded-[4px] border border-[var(--border)]">
           <table class="w-full text-left text-sm border-collapse">
             <thead class="bg-[var(--navy)] text-white text-xs uppercase tracking-wider">
               <tr>
@@ -95,14 +83,14 @@ const brand = siteConfig.brand[lang];
                 <th class="px-4 py-3">{isZh ? '成交周期' : 'Days to Close'}</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[var(--border)] text-xs sm:text-sm">
+            <tbody class="divide-y divide-[var(--border)] text-xs sm:text-sm num-tabular">
               {reviewsData.soldPortfolio.map((s) => (
                 <tr class="hover:bg-[var(--surface)]/70">
-                  <td class="px-4 py-3 font-bold text-[var(--navy)]">{s.project}</td>
+                  <td class="px-4 py-3 font-semibold text-[var(--navy)]">{s.project}</td>
                   <td class="px-4 py-3 text-[var(--muted)]">{s.area}</td>
                   <td class="px-4 py-3">{s.type}</td>
-                  <td class="px-4 py-3 font-bold text-[var(--royal)]">{s.price}</td>
-                  <td class="px-4 py-3 font-semibold text-[var(--gold)]">{s.daysToSell} {isZh ? '天' : 'days'}</td>
+                  <td class="px-4 py-3 font-semibold text-[var(--royal)]">{s.price}</td>
+                  <td class="px-4 py-3 font-semibold text-[var(--gold-ink)]">{s.daysToSell} {isZh ? '天' : 'days'}</td>
                 </tr>
               ))}
             </tbody>
@@ -112,43 +100,37 @@ const brand = siteConfig.brand[lang];
 
       <!-- Selectable HTML Google Reviews -->
       <div>
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
-          <div>
-            <p class="eyebrow">{isZh ? '真实客户评价' : 'CLIENT REVIEWS'}</p>
-            <h2 class="mt-2 text-2xl font-extrabold text-[var(--navy)]">
-              {isZh ? '5.0★ Google 客户口碑精选' : 'What our KL & PJ clients say (5.0★)'}
-            </h2>
-          </div>
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[var(--border)] mb-6">
+          <h2 class="text-2xl sm:text-3xl text-[var(--navy)]">
+            {isZh ? '5.0★ Google 客户口碑精选' : 'Client reviews (5.0-star Google rating)'}
+          </h2>
           {siteConfig.contact.socials.googleReviews && (
-            <a href={siteConfig.contact.socials.googleReviews} target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[var(--gold)] hover:underline">
-              {isZh ? '在 Google 查看全部评价 ↗' : 'View all reviews on Google ↗'}
+            <a href={siteConfig.contact.socials.googleReviews} target="_blank" rel="noopener noreferrer" class="link-editorial text-xs font-semibold text-[var(--navy)]">
+              {isZh ? '在 Google 查看全部评价' : 'View all reviews on Google'}
             </a>
           )}
         </div>
-        <div class="grid gap-5 md:grid-cols-2">
+        <div class="grid gap-8 md:grid-cols-2">
           {reviewsData.reviews.map((rev) => (
-            <blockquote class="card-editorial p-6 flex flex-col justify-between gap-4">
-              <div class="space-y-2">
-                <p class="text-[var(--gold)] text-sm tracking-widest" aria-label="5 out of 5 stars">★★★★★</p>
-                <p class="text-sm text-[var(--ink)] leading-relaxed">“{rev[lang]}”</p>
-              </div>
-              <footer class="text-xs text-[var(--muted)] pt-3 border-t border-[var(--border)] flex items-center justify-between">
+            <blockquote class="border-b border-[var(--border)] pb-6 flex flex-col justify-between gap-4">
+              <p class="font-serif-display text-[1.06rem] text-[var(--ink)] leading-relaxed">“{rev[lang]}”</p>
+              <footer class="text-xs text-[var(--muted)] flex items-center justify-between">
                 <strong class="text-[var(--navy)]">{rev.author}</strong>
-                <span>{rev.area} · {rev.date}</span>
+                <span>{rev.area}, {rev.date}</span>
               </footer>
             </blockquote>
           ))}
         </div>
       </div>
 
-      <div class="text-center pt-2">
+      <div class="pt-2">
         <a
           href={waLink(isZh ? '你好，我刚浏览了你们的成交案例与评价，想预约一次免费房产咨询。' : 'Hi, I read your track record and reviews and would like to book a consultation.', 'CONSULT')}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-gold text-sm"
+          class="btn-primary text-sm"
         >
-          {isZh ? 'WhatsApp 预约免费咨询 →' : 'Book a free consultation on WhatsApp →'}
+          {isZh ? 'WhatsApp 预约免费咨询' : 'Book a free consultation on WhatsApp'}
         </a>
       </div>
     </div>

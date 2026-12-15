@@ -27,60 +27,61 @@ const pageDesc = isZh
     { name: isZh ? '免费估价' : 'Valuation', path: isZh ? '/zh/valuation/' : '/valuation/' },
   ]}
 >
-  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-12">
-    <div class="container-site max-w-4xl">
-      <p class="eyebrow">{isZh ? '免费银行估价与行情查询' : 'FREE HOME VALUATION'}</p>
-      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--navy)]">
+  <section class="bg-[var(--surface)] border-b border-[var(--border)] py-14">
+    <div class="container-site max-w-4xl space-y-3">
+      <h1 class="text-4xl sm:text-[2.75rem] leading-tight text-[var(--navy)]">
         {isZh ? '查清您的吉隆坡 / 八打灵房产今天值多少钱' : 'Find out what your KL or PJ home is worth today'}
       </h1>
-      <p class="mt-2 text-sm sm:text-base text-[var(--muted)]">
+      <p class="text-sm sm:text-base text-[var(--muted)] max-w-[64ch]">
         {isZh
           ? '我们结合主要银行口头估价（Indicative Bank Value）与近期真实成交记录，24 小时内通过 WhatsApp 回复您，无任何强制委托。'
-          : 'We cross-check indicative bank valuations from major Malaysian banks against recent transacted PSF in your development—delivered via WhatsApp within 24 hours with zero obligation.'}
+          : 'We cross-check indicative bank valuations from major Malaysian banks against recent transacted PSF in your development, delivered via WhatsApp within 24 hours with zero obligation.'}
       </p>
     </div>
   </section>
 
-  <section class="py-12">
-    <div class="container-site max-w-4xl grid gap-8 md:grid-cols-12">
+  <section class="py-14">
+    <div class="container-site max-w-4xl grid gap-10 md:grid-cols-12">
       <!-- 3 Steps -->
-      <div class="md:col-span-5 space-y-4">
-        <h2 class="text-xl font-bold">{isZh ? '3 步获取估价报告' : 'How it works'}</h2>
-        {[
-          {
-            n: '01',
-            enT: 'Share basic unit details',
-            enD: 'Project/taman name, built-up or land size, and renovation condition.',
-            zhT: '填写基础单位资料',
-            zhD: '输入公寓或花园名称、面积、房型与装修情况。',
-          },
-          {
-            n: '02',
-            enT: 'Bank value + transacted PSF check',
-            enD: 'We check panel bank indicative values and the last 6 months of actual deals.',
-            zhT: '银行估价 + 近期真实成交对比',
-            zhD: '我们为您核对合作银行参考估价与过去 6 个月同区真实成交价。',
-          },
-          {
-            n: '03',
-            enT: 'Receive your net proceeds summary',
-            enD: 'Includes indicative asking range, RPGT check, and upgrade cash-out estimate.',
-            zhT: '获得一页净收益估算',
-            zhD: '包含建议挂牌区间、RPGT 税务检查与卖后可用现金估算。',
-          },
-        ].map((step) => (
-          <div class="rounded-xl border border-[var(--border)] bg-white p-4 flex gap-3.5">
-            <span class="font-display font-extrabold text-[var(--gold)] text-lg">{step.n}</span>
-            <div>
-              <h3 class="font-display font-bold text-sm text-[var(--navy)]">{isZh ? step.zhT : step.enT}</h3>
-              <p class="text-xs text-[var(--muted)] mt-1">{isZh ? step.zhD : step.enD}</p>
-            </div>
-          </div>
-        ))}
+      <div class="md:col-span-5 space-y-6">
+        <h2 class="text-2xl text-[var(--navy)]">{isZh ? '3 步获取估价报告' : 'How it works'}</h2>
+        <ol class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+          {[
+            {
+              n: '1',
+              enT: 'Share basic unit details',
+              enD: 'Project or taman name, built-up or land size, and renovation condition.',
+              zhT: '填写基础单位资料',
+              zhD: '输入公寓或花园名称、面积、房型与装修情况。',
+            },
+            {
+              n: '2',
+              enT: 'Bank value and transacted PSF check',
+              enD: 'We check panel bank indicative values and the last 6 months of actual deals.',
+              zhT: '银行估价与近期真实成交对比',
+              zhD: '我们为您核对合作银行参考估价与过去 6 个月同区真实成交价。',
+            },
+            {
+              n: '3',
+              enT: 'Receive your net proceeds summary',
+              enD: 'Includes indicative asking range, RPGT check, and upgrade cash-out estimate.',
+              zhT: '获得一页净收益估算',
+              zhD: '包含建议挂牌区间、RPGT 税务检查与卖后可用现金估算。',
+            },
+          ].map((step) => (
+            <li class="py-4 flex gap-3.5">
+              <span class="font-serif-display text-xl text-[var(--gold-ink)] num-tabular">{step.n}.</span>
+              <div>
+                <h3 class="font-semibold text-sm text-[var(--navy)]">{isZh ? step.zhT : step.enT}</h3>
+                <p class="text-xs text-[var(--muted)] mt-1 leading-relaxed">{isZh ? step.zhD : step.enD}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
 
       <!-- WhatsApp Valuation Form -->
-      <div class="md:col-span-7 rounded-2xl border border-[var(--border)] bg-white p-6 sm:p-7 shadow-xs">
+      <div class="md:col-span-7 rounded-[4px] border border-[var(--border)] bg-white p-6 sm:p-8">
         <form id="val-form" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-3.5">
             <div>
@@ -129,9 +130,16 @@ const pageDesc = isZh
             </select>
           </div>
 
-          <button type="submit" class="btn-gold w-full text-sm cursor-pointer">
-            {isZh ? '通过 WhatsApp 发送并获取免费估价 →' : 'Send via WhatsApp for Free Valuation →'}
+          <button type="submit" class="btn-primary w-full text-sm cursor-pointer">
+            {isZh ? '通过 WhatsApp 发送并获取免费估价' : 'Send on WhatsApp for free valuation'}
           </button>
+
+          <p id="val-confirm" role="status" aria-live="polite" class="hidden rounded-[3px] border border-[var(--gold-border)] bg-[var(--gold-soft)] p-3 text-xs text-[var(--navy)]">
+            {isZh ? '已为您打开 WhatsApp。若未自动跳转，请点击：' : 'WhatsApp opened with your property details. If a new tab did not open, '}
+            <a id="val-fallback" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold">
+              {isZh ? '手动打开 WhatsApp' : 'open WhatsApp manually'}
+            </a>
+          </p>
 
           <p class="text-[0.72rem] text-[var(--muted)] leading-relaxed">
             {isZh
@@ -157,8 +165,13 @@ const pageDesc = isZh
         ? `你好，我想申请免费房产估价：\n• 称呼：${name}\n• 区域：${city}\n• 项目/花园：${project}\n• 类型：${type}\n• 面积：${size}\n• 计划：${timeline}`
         : `Hi, I'd like a free KL/PJ home valuation:\n• Name: ${name}\n• City: ${city}\n• Project/Taman: ${project}\n• Type: ${type}\n• Size: ${size}\n• Timeline: ${timeline}`;
       const finalMsg = appendRefTags ? `${msg}\n[Ref: ${tagPrefix}-VALUATION]` : msg;
+      const href = `https://wa.me/${waNumber}?text=${encodeURIComponent(finalMsg)}`;
+      const fallback = document.getElementById('val-fallback');
+      const confirmBox = document.getElementById('val-confirm');
+      if (fallback) fallback.setAttribute('href', href);
+      if (confirmBox) confirmBox.classList.remove('hidden');
 
-      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(finalMsg)}`, '_blank', 'noopener,noreferrer');
+      window.open(href, '_blank', 'noopener,noreferrer');
     });
   </script>
 </BaseLayout>

@@ -28,7 +28,6 @@ const pageDesc = isZh
 >
   <section class="bg-[var(--surface)] border-b border-[var(--border)] py-14">
     <div class="container-site max-w-4xl space-y-3">
-      <p class="kicker">{isZh ? '吉隆坡与八打灵精选新盘' : 'Kuala Lumpur & Petaling Jaya new launches'}</p>
       <h1 class="text-4xl sm:text-[2.75rem] leading-tight text-[var(--navy)]">
         {isZh ? '按区域、预算、永久地契与捷运筛选新盘' : 'Compare KL and PJ new launches on real numbers'}
       </h1>
@@ -96,6 +95,21 @@ const pageDesc = isZh
       <p id="launch-count" class="text-xs font-medium text-[var(--muted)] mb-8">
         {isZh ? `显示 ${launches.length} 个精选新盘` : `Showing ${launches.length} curated developments`}
       </p>
+
+      <!-- Empty State with Direct Recovery Action -->
+      <div id="launch-empty" class="hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-10 text-center space-y-4">
+        <p class="font-serif-display text-2xl text-[var(--navy)]">
+          {isZh ? '当前筛选条件暂无匹配新盘' : 'No launches match this exact filter combination'}
+        </p>
+        <p class="text-sm text-[var(--muted)] max-w-md mx-auto">
+          {isZh
+            ? '试试放宽预算或地契条件，或重置筛选查看全部吉隆坡与八打灵精选新盘。'
+            : 'Relax the budget or tenure filter, or reset all filters to inspect every curated KL and PJ development.'}
+        </p>
+        <button id="launch-reset-btn" type="button" class="btn-primary text-xs cursor-pointer">
+          {isZh ? '重置全部筛选条件' : 'Reset all filters'}
+        </button>
+      </div>
 
       <!-- Architectural Project Gallery -->
       <div id="launch-grid" class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
@@ -178,6 +192,8 @@ const pageDesc = isZh
       const sortSel = document.getElementById('sort-launches');
       const grid = document.getElementById('launch-grid');
       const countEl = document.getElementById('launch-count');
+      const emptyEl = document.getElementById('launch-empty');
+      const resetBtn = document.getElementById('launch-reset-btn');
 
       function updatePillStyles() {
         cityBtns.forEach((b) => {
@@ -227,7 +243,18 @@ const pageDesc = isZh
         });
 
         countEl.textContent = isZh ? `显示 ${visible} 个符合条件的新盘` : `Showing ${visible} matching developments`;
+        emptyEl.classList.toggle('hidden', visible > 0);
+        grid.classList.toggle('hidden', visible === 0);
       }
+
+      resetBtn.addEventListener('click', () => {
+        activeCity = 'ALL';
+        activeBudget = 'ALL';
+        chkFreehold.checked = false;
+        chkTransit.checked = false;
+        sortSel.value = 'price-asc';
+        applyFilters();
+      });
 
       cityBtns.forEach((b) =>
         b.addEventListener('click', () => {
