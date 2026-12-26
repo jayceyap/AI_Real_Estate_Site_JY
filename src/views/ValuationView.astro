@@ -162,14 +162,23 @@ const pageDesc = isZh ? '示范如何将估价申请保存到 LEAD AI Plus。' :
       const fields={lang:isZh?'zh':'en',consent:document.getElementById('v-consent').checked,timeline:document.getElementById('v-timeline').value};
       busy=true; send.disabled=true;
       notice.textContent=isZh?'正在保存…':'Saving…';
+      let ref='N1';
       try {
         const res=await fetch('/api/valuation',{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({...fields,token}),signal:AbortSignal.timeout(20000)});
-        if (!res.ok || (await res.json()).ok!==true) throw Error();
+        ref='HTTP '+res.status;
+        const receipt=await res.json();
+        if (!res.ok || receipt.ok!==true) {
+          if (/^[CVR][1-5]$/.test(receipt.code)) ref=receipt.code;
+          throw Error();
+        }
         notice.textContent=isZh?'已保存。请在 LEAD AI Plus 的 Leads 搜索 Demo Owner。':'Saved. Search for Demo Owner in LEAD AI Plus under Leads.';
         document.getElementById('v-consent').checked=false;
       } catch {
-        notice.textContent=isZh?'未能确认保存，请查看 CRM 后再重试。':'Save unconfirmed. Check the CRM before trying again.';
+        const message=ref.startsWith('V')
+          ? (isZh?'安全验证未通过，请刷新网页再试。':'Security check failed. Refresh the page and try again.')
+          : (isZh?'未能确认保存，请查看 CRM 后再重试。':'Save unconfirmed. Check the CRM before trying again.');
+        notice.textContent=message+' ('+ref+')';
       } finally {
         busy=false; notice.focus(); window.turnstile?.reset();
       }
