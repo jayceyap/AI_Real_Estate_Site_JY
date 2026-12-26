@@ -8,7 +8,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const isZh = lang === 'zh';
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+// This public widget ID is restricted to the workshop preview hostname.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAHCqhYVKi4nb7L52';
+const checkOnly = import.meta.env.PUBLIC_ENABLE_VALUATION !== 'true';
 const waNumber = siteConfig.contact.whatsappNumber.replace(/[^0-9]/g, '');
 const showWhatsApp = /^\d{9,15}$/.test(waNumber) && waNumber !== '60123456789';
 
@@ -87,6 +89,7 @@ const pageDesc = isZh
           <div id="workshop-hint" class="hidden rounded-lg p-3 text-sm font-semibold bg-[var(--gold-soft)] text-[var(--navy)]">
             {isZh ? '工作坊示范。请用虚构资料，切勿输入客户资料。' : 'Workshop demo. Use sample details only. Please leave client information out.'}
           </div>
+          <fieldset disabled={checkOnly} class="space-y-4 min-w-0">
           <div class="grid sm:grid-cols-2 gap-3.5">
             <div>
               <label for="v-name" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '您的称呼' : 'Your Name'}</label>
@@ -143,9 +146,10 @@ const pageDesc = isZh
             <input id="v-consent" type="checkbox" required class="mt-1"/>
             <span>{isZh ? '我同意团队将资料保存到客户管理系统，并通过 WhatsApp 跟进本次估价申请。' : 'I agree to the team saving these details in its CRM and contacting me on WhatsApp about this valuation.'}</span>
           </label>
-          {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="valuation" data-size="flexible"></div>}
-          {!siteKey && <p role="status">{isZh ? '此预览尚未开放提交。' : 'Enquiries are closed in this preview.'}</p>}
-          <button id="v-send" type="submit" disabled={!siteKey} class="btn-primary w-full text-sm cursor-pointer disabled:opacity-60">
+          </fieldset>
+          {checkOnly && <p class="text-sm" role="status">{isZh ? '正在设置 CRM，暂不接受申请。' : 'Submissions are paused while we connect the CRM.'}</p>}
+          <div class="cf-turnstile" data-sitekey={siteKey} data-action={checkOnly ? 'workshop_check' : 'valuation'} data-size="flexible" data-callback={checkOnly ? 'checkWidget' : undefined}></div>
+          <button id="v-send" type="submit" disabled={checkOnly} class="btn-primary w-full text-sm cursor-pointer disabled:opacity-60">
             {isZh ? '申请免费估价' : 'Request my free valuation'}
           </button>
           <div role="status" aria-live="polite" tabindex="-1" id="val-confirm" class="text-sm font-semibold text-[var(--navy)]"></div>
@@ -156,7 +160,19 @@ const pageDesc = isZh
       </div>
     </div>
   </section>
-  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  {checkOnly && <script is:inline define:vars={{isZh}}>
+    window.checkWidget=async(token)=>{
+      const status=document.getElementById('val-confirm');
+      try {
+        const res=await fetch('/api/valuation/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),signal:AbortSignal.timeout(10000)});
+        if (!res.ok || (await res.json()).ok!==true) throw Error();
+        status.textContent=isZh?'安全验证成功，未提交任何申请。':'Security check passed. No enquiry was submitted.';
+      } catch {
+        status.textContent=isZh?'未能完成安全验证，请重新加载。':'Security check could not be confirmed. Please reload.';
+      }
+    };
+  </script>}
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script is:inline define:vars={{ isZh }}>
     const form=document.getElementById('val-form');
     const send=document.getElementById('v-send');
