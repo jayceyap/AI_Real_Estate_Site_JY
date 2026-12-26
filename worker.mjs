@@ -47,11 +47,13 @@ export default {
       const {timeline,lang,consent}=form
       const id=crypto.randomUUID(), name='Demo Owner', phone='+12025550123'
       const city='Petaling Jaya', project='SS2 Demo Terrace', type='Terrace / Link House', size='1,700 sq ft · 4 rooms'
+      // Do not follow redirects with the private key. This Worker predates fetch_redirect_error.
       const response=await fetch(crm,{
-        method:'POST', redirect:'error', signal:AbortSignal.timeout(9000),
+        method:'POST', redirect:'manual', signal:AbortSignal.timeout(9000),
         headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},
         body:JSON.stringify({id,name,phone,city,project,type,size,timeline,lang,consent})
       })
+      if (response.status>=300 && response.status<400) return result(503,'R6')
       if (response.status===422) return result(422,'R2')
       if (response.status===401) return result(503,'R3')
       if (!response.ok) return result(503,'R4')
