@@ -19,26 +19,29 @@ async function readSmall(request) {
 export default {
   async fetch(request,env) {
     const url = new URL(request.url)
-    const checkOnly = url.pathname === formPath + '/check' && url.hostname === 'valuation-demo-ai-real-estate-site.jayceyap.workers.dev'
-    if (!checkOnly && url.pathname !== formPath) return env.ASSETS.fetch(request)
+    if (url.pathname !== formPath) return env.ASSETS.fetch(request)
+    if (url.hostname !== 'valuation-demo-ai-real-estate-site.jayceyap.workers.dev') return result(403)
     if (request.method !== 'POST') return result(405)
     if (request.headers.get('Origin') !== url.origin || url.hostname !== env.FORM_HOST) return result(403)
     if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') return result(415)
     if (!env.TURNSTILE_SECRET) return result(503)
-    if (!checkOnly && (!env.WEBSITE_LEAD_KEY || env.WEBSITE_LEAD_KEY.length < 32 || !env.CRM_ORIGIN)) return result(503)
+    if (!/^[a-f0-9]{64}$/.test(env.WEBSITE_LEAD_KEY || '') || !env.CRM_ORIGIN) return result(503)
     const form = await readSmall(request).catch(()=>null)
-    if (!form || (!checkOnly && form.consent !== true) || typeof form.token !== 'string' || !form.token || form.token.length>2048) return result(400)
+    if (!form || form.consent !== true || typeof form.token !== 'string' || !form.token || form.token.length>2048) return result(400)
+    if (!['en','zh'].includes(form.lang) || !['Within 3 months','3-6 months','Just checking market value'].includes(form.timeline) ||
+        Object.keys(form).some(k=>!['lang','consent','token','timeline'].includes(k))) return result(422)
     try {
       const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
         method:'POST', body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:form.token}),
         signal:AbortSignal.timeout(6000)
       })
       const proof = await check.json()
-      if (!check.ok || !proof.success || proof.hostname!==url.hostname || proof.action!==(checkOnly ? 'workshop_check' : 'valuation')) return result(403)
-      if (checkOnly) return result(200)
+      if (!check.ok || !proof.success || proof.hostname!==url.hostname || proof.action!=='valuation') return result(403)
       const crm = new URL('/api/website/valuation',env.CRM_ORIGIN)
       if (crm.protocol !== 'https:' || crm.origin!==env.CRM_ORIGIN) return result(503)
-      const {id,name,phone,city,project,type,size,timeline,lang,consent}=form
+      const {timeline,lang,consent}=form
+      const id=crypto.randomUUID(), name='Demo Owner', phone='+12025550123'
+      const city='Petaling Jaya', project='SS2 Demo Terrace', type='Terrace / Link House', size='1,700 sq ft · 4 rooms'
       const response=await fetch(crm,{
         method:'POST', redirect:'error', signal:AbortSignal.timeout(9000),
         headers:{'Authorization':'Bearer '+env.WEBSITE_LEAD_KEY,'Content-Type':'application/json'},

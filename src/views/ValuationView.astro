@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig, type Lang } from '../lib/config';
+import { type Lang } from '../lib/config';
 
 interface Props {
   lang: Lang;
@@ -10,14 +10,8 @@ const { lang } = Astro.props;
 const isZh = lang === 'zh';
 // This public widget ID is restricted to the workshop preview hostname.
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAHCqhYVKi4nb7L52';
-const checkOnly = import.meta.env.PUBLIC_ENABLE_VALUATION !== 'true';
-const waNumber = siteConfig.contact.whatsappNumber.replace(/[^0-9]/g, '');
-const showWhatsApp = /^\d{9,15}$/.test(waNumber) && waNumber !== '60123456789';
-
-const pageTitle = isZh ? '吉隆坡与八打灵免费房产估价查询' : 'Free Home Valuation for KL & Petaling Jaya Properties';
-const pageDesc = isZh
-  ? '输入您的吉隆坡或八打灵房产资料，免费获取银行参考估价、近期真实成交方尺价与净售房收益估算。'
-  : 'Request a free indicative bank valuation, recent JPPH transacted PSF benchmark, and net sale proceeds calculation for your KL or PJ property.';
+const pageTitle = isZh ? '工作坊示范 · 房产估价申请' : 'Workshop demo · Home valuation request';
+const pageDesc = isZh ? '示范如何将估价申请保存到 LEAD AI Plus。' : 'See how a sample valuation request appears in LEAD AI Plus.';
 ---
 
 <BaseLayout
@@ -33,12 +27,12 @@ const pageDesc = isZh
   <section class="bg-[var(--surface)] border-b border-[var(--border)] py-14">
     <div class="container-site max-w-4xl space-y-3">
       <h1 class="text-4xl sm:text-[2.75rem] leading-tight text-[var(--navy)]">
-        {isZh ? '查清您的吉隆坡 / 八打灵房产今天值多少钱' : 'Find out what your KL or PJ home is worth today'}
+        {isZh ? '房产估价申请' : 'Request a home valuation'}
       </h1>
       <p class="text-sm sm:text-base text-[var(--muted)] max-w-[64ch]">
         {isZh
-          ? '我们结合主要银行口头估价（Indicative Bank Value）与近期真实成交记录，24 小时内通过 WhatsApp 回复您，无任何强制委托。'
-          : 'We cross-check indicative bank valuations from major Malaysian banks against recent transacted PSF in your development, delivered via WhatsApp within 24 hours with zero obligation.'}
+          ? '工作坊示范 · 请选择虚构屋主的卖房时间，查看申请如何进入 LEAD AI Plus。'
+          : 'Workshop demo · Choose when the sample owner plans to sell, then see how the enquiry appears in LEAD AI Plus.'}
       </p>
     </div>
   </section>
@@ -47,29 +41,23 @@ const pageDesc = isZh
     <div class="container-site max-w-4xl grid gap-10 md:grid-cols-12">
       <!-- 3 Steps -->
       <div class="md:col-span-5 space-y-6">
-        <h2 class="text-2xl text-[var(--navy)]">{isZh ? '3 步获取估价报告' : 'How it works'}</h2>
+        <h2 class="text-2xl text-[var(--navy)]">{isZh ? '示范步骤' : 'How it works'}</h2>
         <ol class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
           {[
             {
-              n: '1',
-              enT: 'Share basic unit details',
-              enD: 'Project or taman name, built-up or land size, and renovation condition.',
-              zhT: '填写基础单位资料',
-              zhD: '输入公寓或花园名称、面积、房型与装修情况。',
+              n: '1', enT: 'Choose a timeline', zhT: '选择卖房时间',
+              enD: 'The sample seller owns a terrace house in SS2, Petaling Jaya. All contact and property details are fixed.',
+              zhD: '虚构屋主在八打灵再也 SS2 拥有一间排屋。联系方式和房产资料已预填并锁定。'
             },
             {
-              n: '2',
-              enT: 'Bank value and transacted PSF check',
-              enD: 'We check panel bank indicative values and the last 6 months of actual deals.',
-              zhT: '银行估价与近期真实成交对比',
-              zhD: '我们为您核对合作银行参考估价与过去 6 个月同区真实成交价。',
+              n: '2', enT: 'Submit the sample request', zhT: '提交示范申请',
+              enD: 'The website saves the enquiry in the CRM. No WhatsApp message is sent.',
+              zhD: '网站会将申请保存到 CRM，不会发送 WhatsApp 消息。'
             },
             {
-              n: '3',
-              enT: 'Receive your net proceeds summary',
-              enD: 'Includes indicative asking range, RPGT check, and upgrade cash-out estimate.',
-              zhT: '获得一页净收益估算',
-              zhD: '包含建议挂牌区间、RPGT 税务检查与卖后可用现金估算。',
+              n: '3', enT: 'Find the seller in Leads', zhT: '在 Leads 查看屋主资料',
+              enD: 'Search for Demo Owner in LEAD AI Plus. A new timeline is added to the same seller’s notes.',
+              zhD: '在 LEAD AI Plus 搜索 Demo Owner。新的卖房时间将记录在同一位屋主的备注中。'
             },
           ].map((step) => (
             <li class="py-4 flex gap-3.5">
@@ -86,20 +74,20 @@ const pageDesc = isZh
       <!-- Valuation request -->
       <div class="md:col-span-7 rounded-[4px] border border-[var(--border)] bg-white p-6 sm:p-8">
         <form id="val-form" class="space-y-4" method="post" action="/api/valuation">
-          <div id="workshop-hint" class="hidden rounded-lg p-3 text-sm font-semibold bg-[var(--gold-soft)] text-[var(--navy)]">
-            {isZh ? '工作坊示范。请用虚构资料，切勿输入客户资料。' : 'Workshop demo. Use sample details only. Please leave client information out.'}
+          <div id="workshop-hint" class="rounded-lg p-3 text-sm font-semibold bg-[var(--gold-soft)] text-[var(--navy)]">
+            {isZh ? '仅供示范 · 以下为虚构资料。' : 'Sample details only · No real enquiries'}
           </div>
-          <fieldset disabled={checkOnly} class="space-y-4 min-w-0">
+          <fieldset disabled class="space-y-4 min-w-0">
           <div class="grid sm:grid-cols-2 gap-3.5">
             <div>
               <label for="v-name" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '您的称呼' : 'Your Name'}</label>
-              <input id="v-name" autocomplete="name" maxlength="80" type="text" required placeholder={isZh ? '例如：陈先生' : 'e.g., Jason Lim'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+              <input id="v-name" value="Demo Owner" readonly autocomplete="off" maxlength="80" type="text" required placeholder={isZh ? '例如：陈先生' : 'e.g., Jason Lim'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
             </div>
             <div>
               <label for="v-city" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '所在城市' : 'City'}</label>
               <select id="v-city" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
                 <option value="Kuala Lumpur">Kuala Lumpur (KL)</option>
-                <option value="Petaling Jaya">Petaling Jaya (PJ)</option>
+                <option value="Petaling Jaya" selected>Petaling Jaya (PJ)</option>
                 <option value="Other Klang Valley">{isZh ? '其他巴生谷地区' : 'Other Klang Valley'}</option>
               </select>
             </div>
@@ -107,14 +95,14 @@ const pageDesc = isZh
 
           <div>
             <label for="v-phone" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '您的 WhatsApp 号码' : 'Your WhatsApp number'}</label>
-            <input id="v-phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="012-XXX XXXX" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            <input id="v-phone" value="+12025550123" readonly type="tel" autocomplete="off" required maxlength="30" placeholder="012-XXX XXXX" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
           </div>
 
           <div>
             <label for="v-project" class="block text-xs font-semibold text-[var(--navy)] mb-1">
               {isZh ? '公寓名称 / 花园住宅区 (Taman)' : 'Condo / Development / Taman Name'}
             </label>
-            <input id="v-project" maxlength="120" type="text" required placeholder={isZh ? '例如：Arcoris Mont Kiara 或 SS2 排屋' : 'e.g., Arcoris Mont Kiara or BU11 Terrace'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            <input id="v-project" value="SS2 Demo Terrace" readonly maxlength="120" type="text" required placeholder={isZh ? '例如：Arcoris Mont Kiara 或 SS2 排屋' : 'e.g., Arcoris Mont Kiara or BU11 Terrace'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
           </div>
 
           <div class="grid sm:grid-cols-2 gap-3.5">
@@ -122,17 +110,18 @@ const pageDesc = isZh
               <label for="v-type" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '房产类型' : 'Property Type'}</label>
               <select id="v-type" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
                 <option value="Condo / Serviced Residence">{isZh ? '公寓 / 服务式公寓' : 'Condo / Serviced Residence'}</option>
-                <option value="Terrace / Link House">{isZh ? '排屋 (Terrace / Link)' : 'Terrace / Link House'}</option>
+                <option value="Terrace / Link House" selected>{isZh ? '排屋 (Terrace / Link)' : 'Terrace / Link House'}</option>
                 <option value="Semi-D / Bungalow">{isZh ? '半独立 / 独立洋房' : 'Semi-D / Bungalow'}</option>
                 <option value="Commercial / Shop">{isZh ? '商铺 / 商用产业' : 'Commercial / Shop'}</option>
               </select>
             </div>
             <div>
-              <label for="v-size" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '面积 (sqft) & 房型' : 'Size (sqft) & Rooms'}</label>
-              <input id="v-size" maxlength="80" type="text" placeholder={isZh ? '例如：1,150 sqft · 3房' : 'e.g., 1,150 sqft · 3 Bed'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+              <label for="v-size" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '面积 (sqft) & 房型' : 'Size (sq ft) & Rooms'}</label>
+              <input id="v-size" value="1,700 sq ft · 4 rooms" readonly maxlength="80" type="text" placeholder={isZh ? '例如：1,150 sqft · 3房' : 'e.g., 1,150 sqft · 3 Bed'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
             </div>
           </div>
 
+          </fieldset>
           <div>
             <label for="v-timeline" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '计划时间' : 'Your Timeline'}</label>
             <select id="v-timeline" class="w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm bg-white">
@@ -144,79 +133,47 @@ const pageDesc = isZh
 
           <label class="flex gap-2 items-start text-sm leading-relaxed">
             <input id="v-consent" type="checkbox" required class="mt-1"/>
-            <span>{isZh ? '我同意团队将资料保存到客户管理系统，并通过 WhatsApp 跟进本次估价申请。' : 'I agree to the team saving these details in its CRM and contacting me on WhatsApp about this valuation.'}</span>
+            <span>{isZh ? '我确认将此虚构申请保存到示范 CRM。' : 'Save this fictional enquiry in the workshop CRM.'}</span>
           </label>
-          </fieldset>
-          {checkOnly && <p class="text-sm" role="status">{isZh ? '正在设置 CRM，暂不接受申请。' : 'Submissions are paused while we connect the CRM.'}</p>}
-          <div class="cf-turnstile" data-sitekey={siteKey} data-action={checkOnly ? 'workshop_check' : 'valuation'} data-size="flexible" data-callback={checkOnly ? 'checkWidget' : undefined}></div>
-          <button id="v-send" type="submit" disabled={checkOnly} class="btn-primary w-full text-sm cursor-pointer disabled:opacity-60">
-            {isZh ? '申请免费估价' : 'Request my free valuation'}
+          <div class="cf-turnstile" data-sitekey={siteKey} data-action="valuation" data-size="flexible" data-callback="demoReady" data-expired-callback="demoExpired" data-error-callback="demoExpired"></div>
+          <button id="v-send" type="submit" disabled class="btn-primary w-full text-sm cursor-pointer disabled:opacity-60">
+            {isZh ? '提交示范申请' : 'Submit sample request'}
           </button>
           <div role="status" aria-live="polite" tabindex="-1" id="val-confirm" class="text-sm font-semibold text-[var(--navy)]"></div>
-          {showWhatsApp && <a hidden id="val-fallback" rel="noopener noreferrer" target="_blank" class="underline font-semibold" href={'https://wa.me/'+waNumber}>
-            {isZh ? '继续在 WhatsApp 聊天' : 'Continue on WhatsApp'}
-          </a>}
         </form>
       </div>
     </div>
   </section>
-  {checkOnly && <script is:inline define:vars={{isZh}}>
-    window.checkWidget=async(token)=>{
-      const status=document.getElementById('val-confirm');
-      try {
-        const res=await fetch('/api/valuation/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),signal:AbortSignal.timeout(10000)});
-        if (!res.ok || (await res.json()).ok!==true) throw Error();
-        status.textContent=isZh?'安全验证成功，未提交任何申请。':'Security check passed. No enquiry was submitted.';
-      } catch {
-        status.textContent=isZh?'未能完成安全验证，请重新加载。':'Security check could not be confirmed. Please reload.';
-      }
-    };
-  </script>}
-  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script is:inline define:vars={{ isZh }}>
     const form=document.getElementById('val-form');
     const send=document.getElementById('v-send');
     const notice=document.getElementById('val-confirm');
-    const demo=window.location.hostname.startsWith('valuation-demo-');
-    if (demo) {
-      document.getElementById('workshop-hint').classList.remove('hidden');
-      document.querySelectorAll('a[href^="https://wa.me/60123456789"]').forEach(a=>a.removeAttribute('href'));
-    }
-    const regular=send.textContent;
-    let busy=false, previous='', requestId='';
-    const read=(k)=>document.getElementById('v-'+k).value.trim();
+    const demo=window.location.hostname==='valuation-demo-ai-real-estate-site.jayceyap.workers.dev';
+    document.querySelectorAll('a[href^="https://wa.me/60123456789"]').forEach(a=>a.removeAttribute('href'));
+    let busy=false;
+    window.demoReady=()=>{if(demo && !busy) send.disabled=false};
+    window.demoExpired=()=>{send.disabled=true};
+    if(!demo) notice.textContent=isZh?'此页面暂停提交。':'This form is closed.';
     form.addEventListener('submit',async(event)=>{
       event.preventDefault();
-      if (busy || send.disabled || !form.reportValidity()) return;
-      const fields={lang:isZh?'zh':'en',consent:document.getElementById('v-consent').checked};
-      for(const k of ['name','phone','city','project','type','size','timeline']) fields[k]=read(k);
-      if (!fields.name || !fields.project || !fields.consent) {
-        notice.textContent=isZh?'请填写姓名和项目名称，并确认同意。':'Please enter your name and property, then tick the consent box.'; return;
-      }
+      if (!demo || busy || send.disabled || !form.reportValidity()) return;
       const token=form.querySelector('[name="cf-turnstile-response"]')?.value;
       if (!token) { notice.textContent=isZh?'请先完成安全验证。':'Please complete the security check first.'; return; }
-      const snapshot=JSON.stringify(fields);
-      if (snapshot!==previous) { requestId=crypto.randomUUID(); previous=snapshot; }
-      busy=true; send.disabled=true; notice.textContent='';
-      send.textContent=isZh?'提交中…':'Sending…';
+      const fields={lang:isZh?'zh':'en',consent:document.getElementById('v-consent').checked,timeline:document.getElementById('v-timeline').value};
+      busy=true; send.disabled=true;
+      notice.textContent=isZh?'正在保存…':'Saving…';
       try {
         const res=await fetch('/api/valuation',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({...fields,id:requestId,token}),signal:AbortSignal.timeout(20000)});
-        if (res.status===422) {
-          notice.textContent=isZh?'请检查手机号码和房产资料。':'Check your mobile number and property details. Use + and the country code for overseas numbers.'; return;
-        }
+          body:JSON.stringify({...fields,token}),signal:AbortSignal.timeout(20000)});
         if (!res.ok || (await res.json()).ok!==true) throw Error();
-        notice.textContent=isZh?'已收到您的估价申请，团队会通过 WhatsApp 跟进。':'We’ve received your valuation request. We’ll follow up on WhatsApp.';
-        if(demo) notice.textContent=isZh?'示范申请已保存，请查看 CRM。':'Demo saved. Check Leads in your CRM.';
-        form.reset(); previous=''; requestId='';
-        const link=document.getElementById('val-fallback');
-        if(link) link.hidden=false;
+        notice.textContent=isZh?'已保存。请在 LEAD AI Plus 的 Leads 搜索 Demo Owner。':'Saved. Search for Demo Owner in LEAD AI Plus under Leads.';
+        document.getElementById('v-consent').checked=false;
       } catch {
-        notice.textContent=isZh?'未能确认是否收到申请，请再次尝试。':'We couldn’t confirm your request. Please try again.';
+        notice.textContent=isZh?'未能确认保存，请查看 CRM 后再重试。':'Save unconfirmed. Check the CRM before trying again.';
       } finally {
-        busy=false; send.disabled=false; send.textContent=regular; notice.focus();
-        window.turnstile?.reset();
+        busy=false; notice.focus(); window.turnstile?.reset();
       }
     });
   </script>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </BaseLayout>
