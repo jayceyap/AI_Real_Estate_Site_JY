@@ -1,0 +1,20 @@
+{
+  "name": "ai-real-estate-site",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "vars": {
+    "FORM_HOST": "ai-real-estate-site.jayceyap.workers.dev"
+  },
+  "previews": {
+    "vars": {
+      "FORM_HOST": "valuation-demo-ai-real-estate-site.jayceyap.workers.dev"
+    }
+  }
+}

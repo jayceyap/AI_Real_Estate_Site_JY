@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig, getCrmConfig, type Lang } from '../lib/config';
+import { siteConfig, type Lang } from '../lib/config';
 
 interface Props {
   lang: Lang;
@@ -8,8 +8,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const isZh = lang === 'zh';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 const waNumber = siteConfig.contact.whatsappNumber.replace(/[^0-9]/g, '');
-const crm = getCrmConfig();
+const showWhatsApp = /^\d{9,15}$/.test(waNumber) && waNumber !== '60123456789';
 
 const pageTitle = isZh ? '吉隆坡与八打灵免费房产估价查询' : 'Free Home Valuation for KL & Petaling Jaya Properties';
 const pageDesc = isZh
@@ -80,13 +81,16 @@ const pageDesc = isZh
         </ol>
       </div>
 
-      <!-- WhatsApp Valuation Form -->
+      <!-- Valuation request -->
       <div class="md:col-span-7 rounded-[4px] border border-[var(--border)] bg-white p-6 sm:p-8">
-        <form id="val-form" class="space-y-4">
+        <form id="val-form" class="space-y-4" method="post" action="/api/valuation">
+          <div id="workshop-hint" class="hidden rounded-lg p-3 text-sm font-semibold bg-[var(--gold-soft)] text-[var(--navy)]">
+            {isZh ? '工作坊示范。请用虚构资料，切勿输入客户资料。' : 'Workshop demo. Use sample details only. Please leave client information out.'}
+          </div>
           <div class="grid sm:grid-cols-2 gap-3.5">
             <div>
               <label for="v-name" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '您的称呼' : 'Your Name'}</label>
-              <input id="v-name" type="text" required placeholder={isZh ? '例如：陈先生' : 'e.g., Jason Lim'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+              <input id="v-name" autocomplete="name" maxlength="80" type="text" required placeholder={isZh ? '例如：陈先生' : 'e.g., Jason Lim'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
             </div>
             <div>
               <label for="v-city" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '所在城市' : 'City'}</label>
@@ -99,10 +103,15 @@ const pageDesc = isZh
           </div>
 
           <div>
+            <label for="v-phone" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '您的 WhatsApp 号码' : 'Your WhatsApp number'}</label>
+            <input id="v-phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="012-XXX XXXX" class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+          </div>
+
+          <div>
             <label for="v-project" class="block text-xs font-semibold text-[var(--navy)] mb-1">
               {isZh ? '公寓名称 / 花园住宅区 (Taman)' : 'Condo / Development / Taman Name'}
             </label>
-            <input id="v-project" type="text" required placeholder={isZh ? '例如：Arcoris Mont Kiara 或 SS2 排屋' : 'e.g., Arcoris Mont Kiara or BU11 Terrace'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+            <input id="v-project" maxlength="120" type="text" required placeholder={isZh ? '例如：Arcoris Mont Kiara 或 SS2 排屋' : 'e.g., Arcoris Mont Kiara or BU11 Terrace'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
           </div>
 
           <div class="grid sm:grid-cols-2 gap-3.5">
@@ -117,7 +126,7 @@ const pageDesc = isZh
             </div>
             <div>
               <label for="v-size" class="block text-xs font-semibold text-[var(--navy)] mb-1">{isZh ? '面积 (sqft) & 房型' : 'Size (sqft) & Rooms'}</label>
-              <input id="v-size" type="text" placeholder={isZh ? '例如：1,150 sqft · 3房' : 'e.g., 1,150 sqft · 3 Bed'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
+              <input id="v-size" maxlength="80" type="text" placeholder={isZh ? '例如：1,150 sqft · 3房' : 'e.g., 1,150 sqft · 3 Bed'} class="w-full rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm" />
             </div>
           </div>
 
@@ -130,48 +139,68 @@ const pageDesc = isZh
             </select>
           </div>
 
-          <button type="submit" class="btn-primary w-full text-sm cursor-pointer">
-            {isZh ? '通过 WhatsApp 发送并获取免费估价' : 'Send on WhatsApp for free valuation'}
+          <label class="flex gap-2 items-start text-sm leading-relaxed">
+            <input id="v-consent" type="checkbox" required class="mt-1"/>
+            <span>{isZh ? '我同意团队将资料保存到客户管理系统，并通过 WhatsApp 跟进本次估价申请。' : 'I agree to the team saving these details in its CRM and contacting me on WhatsApp about this valuation.'}</span>
+          </label>
+          {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="valuation" data-size="flexible"></div>}
+          {!siteKey && <p role="status">{isZh ? '此预览尚未开放提交。' : 'Enquiries are closed in this preview.'}</p>}
+          <button id="v-send" type="submit" disabled={!siteKey} class="btn-primary w-full text-sm cursor-pointer disabled:opacity-60">
+            {isZh ? '申请免费估价' : 'Request my free valuation'}
           </button>
-
-          <p id="val-confirm" role="status" aria-live="polite" class="hidden rounded-[3px] border border-[var(--gold-border)] bg-[var(--gold-soft)] p-3 text-xs text-[var(--navy)]">
-            {isZh ? '已为您打开 WhatsApp。若未自动跳转，请点击：' : 'WhatsApp opened with your property details. If a new tab did not open, '}
-            <a id="val-fallback" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold">
-              {isZh ? '手动打开 WhatsApp' : 'open WhatsApp manually'}
-            </a>
-          </p>
-
-          <p class="text-[0.72rem] text-[var(--muted)] leading-relaxed">
-            {isZh
-              ? 'PDPA 2010 声明：提交即表示您同意我们通过 WhatsApp 与您联系并提供本次房产估价参考，您的资料绝不外泄给无关第三方。'
-              : 'PDPA 2010 Notice: By submitting, you consent to us contacting you on WhatsApp to deliver your requested indicative valuation. Your details are kept strictly confidential.'}
-          </p>
+          <div role="status" aria-live="polite" tabindex="-1" id="val-confirm" class="text-sm font-semibold text-[var(--navy)]"></div>
+          {showWhatsApp && <a hidden id="val-fallback" rel="noopener noreferrer" target="_blank" class="underline font-semibold" href={'https://wa.me/'+waNumber}>
+            {isZh ? '继续在 WhatsApp 聊天' : 'Continue on WhatsApp'}
+          </a>}
         </form>
       </div>
     </div>
   </section>
-
-  <script is:inline define:vars={{ waNumber, isZh, appendRefTags: crm.appendRefTags, tagPrefix: crm.tagPrefix }}>
-    document.getElementById('val-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const name = document.getElementById('v-name').value.trim();
-      const city = document.getElementById('v-city').value;
-      const project = document.getElementById('v-project').value.trim();
-      const type = document.getElementById('v-type').value;
-      const size = document.getElementById('v-size').value.trim() || '-';
-      const timeline = document.getElementById('v-timeline').value;
-
-      const msg = isZh
-        ? `你好，我想申请免费房产估价：\n• 称呼：${name}\n• 区域：${city}\n• 项目/花园：${project}\n• 类型：${type}\n• 面积：${size}\n• 计划：${timeline}`
-        : `Hi, I'd like a free KL/PJ home valuation:\n• Name: ${name}\n• City: ${city}\n• Project/Taman: ${project}\n• Type: ${type}\n• Size: ${size}\n• Timeline: ${timeline}`;
-      const finalMsg = appendRefTags ? `${msg}\n[Ref: ${tagPrefix}-VALUATION]` : msg;
-      const href = `https://wa.me/${waNumber}?text=${encodeURIComponent(finalMsg)}`;
-      const fallback = document.getElementById('val-fallback');
-      const confirmBox = document.getElementById('val-confirm');
-      if (fallback) fallback.setAttribute('href', href);
-      if (confirmBox) confirmBox.classList.remove('hidden');
-
-      window.open(href, '_blank', 'noopener,noreferrer');
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script is:inline define:vars={{ isZh }}>
+    const form=document.getElementById('val-form');
+    const send=document.getElementById('v-send');
+    const notice=document.getElementById('val-confirm');
+    const demo=window.location.hostname.startsWith('valuation-demo-');
+    if (demo) {
+      document.getElementById('workshop-hint').classList.remove('hidden');
+      document.querySelectorAll('a[href^="https://wa.me/60123456789"]').forEach(a=>a.removeAttribute('href'));
+    }
+    const regular=send.textContent;
+    let busy=false, previous='', requestId='';
+    const read=(k)=>document.getElementById('v-'+k).value.trim();
+    form.addEventListener('submit',async(event)=>{
+      event.preventDefault();
+      if (busy || send.disabled || !form.reportValidity()) return;
+      const fields={lang:isZh?'zh':'en',consent:document.getElementById('v-consent').checked};
+      for(const k of ['name','phone','city','project','type','size','timeline']) fields[k]=read(k);
+      if (!fields.name || !fields.project || !fields.consent) {
+        notice.textContent=isZh?'请填写姓名和项目名称，并确认同意。':'Please enter your name and property, then tick the consent box.'; return;
+      }
+      const token=form.querySelector('[name="cf-turnstile-response"]')?.value;
+      if (!token) { notice.textContent=isZh?'请先完成安全验证。':'Please complete the security check first.'; return; }
+      const snapshot=JSON.stringify(fields);
+      if (snapshot!==previous) { requestId=crypto.randomUUID(); previous=snapshot; }
+      busy=true; send.disabled=true; notice.textContent='';
+      send.textContent=isZh?'提交中…':'Sending…';
+      try {
+        const res=await fetch('/api/valuation',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({...fields,id:requestId,token}),signal:AbortSignal.timeout(20000)});
+        if (res.status===422) {
+          notice.textContent=isZh?'请检查手机号码和房产资料。':'Check your mobile number and property details. Use + and the country code for overseas numbers.'; return;
+        }
+        if (!res.ok || (await res.json()).ok!==true) throw Error();
+        notice.textContent=isZh?'已收到您的估价申请，团队会通过 WhatsApp 跟进。':'We’ve received your valuation request. We’ll follow up on WhatsApp.';
+        if(demo) notice.textContent=isZh?'示范申请已保存，请查看 CRM。':'Demo saved. Check Leads in your CRM.';
+        form.reset(); previous=''; requestId='';
+        const link=document.getElementById('val-fallback');
+        if(link) link.hidden=false;
+      } catch {
+        notice.textContent=isZh?'未能确认是否收到申请，请再次尝试。':'We couldn’t confirm your request. Please try again.';
+      } finally {
+        busy=false; send.disabled=false; send.textContent=regular; notice.focus();
+        window.turnstile?.reset();
+      }
     });
   </script>
 </BaseLayout>
